@@ -29,6 +29,15 @@ Copy `.env.example` to `.env.local`. The contact form sends through [Brevo](http
 
 **Security headers** (CSP, HSTS, nosniff, frame-ancestors, referrer + permissions policy) are set in `next.config.ts` for production builds only. The CSP keeps `'unsafe-inline'` for scripts on purpose — see the note in `next.config.ts`.
 
+### Orbit AI content reports
+
+Orbit sends confirmed reports to `POST /api/orbit/reports`. The route validates the report, sends a plain-text email using Brevo, and returns a report ID after Brevo accepts the request. Brevo deduplicates retries with the same report ID during its 30-minute idempotency window.
+
+- In the hosting environment, configure `BREVO_API_KEY` and verify the sender. `ORBIT_REPORT_FROM_EMAIL` defaults to `business@rosmox.com` and `ORBIT_REPORT_NOTIFY_EMAIL` defaults to `admin@rosmox.com`.
+- On Vercel, configure a fixed-window rate limit for requests whose path equals `/api/orbit/reports`. Start with **10 requests per IP per 10 minutes** and HTTP 429. Orbit also limits each app installation to three successful reports per UTC day. The app limit resets when its data is cleared and applies only to clients using the app.
+- Restrict moderation inbox access and set up daily deletion of report emails after 30 days, including any trash folder where the inbox retains deleted messages. Use the subject "Orbit AI content report" or a dedicated inbox to apply retention only to these messages. Review incoming reports regularly and handle deletion requests by report ID.
+- After deploying, send a test report from chat and a second one from the floating bubble. Confirm that both arrive in the inbox and that the app displays matching report IDs. Verify that the fourth successful submission in one UTC day is blocked in the app, the edge rule returns HTTP 429, and a failed delivery shows an error.
+
 ## Structure
 
 | Path | What |

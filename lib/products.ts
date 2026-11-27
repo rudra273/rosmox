@@ -298,6 +298,7 @@ export const PRODUCTS: Product[] = [
     ],
     highlights: [],
     gallery: [],
+    privacyPolicyPath: "/products/orbit-ai/privacy-policy",
   },
 ];
 
