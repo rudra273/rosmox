@@ -18,7 +18,9 @@ import { NAV_CTA, NAV_LINKS, PRIMARY_CTA, SITE } from "@/lib/site";
 
    · Theme-aware: reads data-theme of the section behind the bar
      and switches cleanly between dark and light surfaces.
-   · Always sticky at the top of the viewport (no hide-on-scroll).
+   · Always sticky at the top of the viewport; opens taller (h-18 / 72px)
+     at the top of the page and squeezes smoothly to h-16 (64px) on scroll
+     using GPU translateY transforms only (no height reflow).
    · Scrollspy: active section/route gets a bottom hairline indicator.
    · Services opens a full-width panel directly beneath the bar
      (click, hover with close delay, or keyboard).
@@ -27,6 +29,9 @@ import { NAV_CTA, NAV_LINKS, PRIMARY_CTA, SITE } from "@/lib/site";
 type Theme = "dark" | "light";
 
 const CLOSE_DELAY = 160; // ms — hover-intent grace period
+const SCROLL_THRESHOLD = 24; // px before the bar condenses
+const SQUEEZE = 8; // px — 72px (h-18) at top → 64px (h-16) scrolled
+const SQUEEZE_TRANSITION = { duration: DURATION.slow, ease: EASE_OUT } as const;
 
 /* Theme of the surface at (x, y), skipping header chrome */
 function themeAt(x: number, y: number): Theme {
@@ -58,7 +63,7 @@ function useSurface(pathname: string) {
     const read = () => {
       raf = 0;
       const x = window.innerWidth / 2;
-      setScrolled(window.scrollY > 8);
+      setScrolled(window.scrollY > SCROLL_THRESHOLD);
       setTheme(themeAt(x, 32));
       setActive(
         pathname === "/"
@@ -185,15 +190,15 @@ export default function Navbar() {
   const isDark = theme === "dark";
   const barSurface = isDark
     ? servicesOpen || mobileOpen
-      ? "border-white/10 bg-ink/95 text-white"
+      ? "border-white/10 bg-ink/95"
       : scrolled
-        ? "border-white/10 bg-ink/85 text-white"
-        : "border-white/10 bg-ink/70 text-white"
+        ? "border-white/10 bg-ink/90"
+        : "border-white/10 bg-ink/70"
     : servicesOpen || mobileOpen
-      ? "border-ink/10 bg-paper/95 text-ink"
+      ? "border-ink/10 bg-paper/95"
       : scrolled
-        ? "border-ink/10 bg-paper/90 text-ink"
-        : "border-ink/10 bg-paper/80 text-ink";
+        ? "border-ink/10 bg-paper/90"
+        : "border-ink/10 bg-paper/80";
 
   const panelSurface = isDark
     ? "border-white/10 bg-ink/95 text-white"
@@ -218,13 +223,18 @@ export default function Navbar() {
 
   const activeBar = (
     <m.span
-      layoutId="nav-active"
-      transition={SPRING}
+      initial={false}
+      animate={{ y: scrolled ? 0 : SQUEEZE / 2 }}
+      transition={SQUEEZE_TRANSITION}
       aria-hidden
-      className={`absolute inset-x-3.5 bottom-0 h-0.5 ${
-        isDark ? "bg-white" : "bg-ink"
-      }`}
-    />
+      className="pointer-events-none absolute inset-x-3.5 bottom-0 h-0.5"
+    >
+      <m.span
+        layoutId="nav-active"
+        transition={SPRING}
+        className={`block h-full w-full ${isDark ? "bg-white" : "bg-ink"}`}
+      />
+    </m.span>
   );
 
   return (
@@ -232,9 +242,28 @@ export default function Navbar() {
       <header
         ref={headerRef}
         data-site-header
-        className={`fixed inset-x-0 top-0 z-50 w-full border-b backdrop-blur-md transition-colors duration-300 ${barSurface}`}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50"
       >
-        <div className="container-page flex h-16 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <m.div
+          initial={false}
+          animate={{ y: scrolled ? -SQUEEZE : 0 }}
+          transition={SQUEEZE_TRANSITION}
+          className={`pointer-events-auto relative flex h-18 w-full items-center transition-colors duration-300 ${
+            isDark ? "text-white" : "text-ink"
+          }`}
+        >
+          {/* Surface + bottom hairline kept as a sibling of the Services panel so backdrop-blur never nests */}
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-0 -z-10 border-b backdrop-blur-md transition-colors duration-300 ${barSurface}`}
+          />
+
+          <m.div
+            initial={false}
+            animate={{ y: scrolled ? SQUEEZE / 2 : 0 }}
+            transition={SQUEEZE_TRANSITION}
+            className="container-page flex h-16 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]"
+          >
           {/* ── Logo ── */}
           <Link
             href="/"
@@ -345,57 +374,58 @@ export default function Navbar() {
               />
             </span>
           </button>
-        </div>
+          </m.div>
 
-        {/* ── Full-width Services panel (desktop) ── */}
-        <AnimatePresence>
-          {servicesOpen && (
-            <m.div
-              id="nav-services-menu"
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: DURATION.base, ease: EASE_OUT }}
-              onMouseEnter={cancelClose}
-              onMouseLeave={scheduleClose}
-              className={`absolute inset-x-0 top-full hidden border-b backdrop-blur-md lg:block ${panelSurface}`}
-            >
-              <div className="container-page grid grid-cols-4 gap-8 py-8">
-                {SERVICES.map((service) => (
-                  <div key={service.slug} className="flex flex-col">
-                    <Link
-                      href={service.href}
-                      onClick={() => setServicesOpen(false)}
-                      className={`group/svc flex items-center justify-between gap-2 border-b pb-3 text-sm font-semibold transition-colors duration-200 ${divider}`}
-                    >
-                      <span>{service.title}</span>
-                      <IconArrowUpRight
-                        aria-hidden
-                        className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/svc:-translate-y-px group-hover/svc:translate-x-px ${
-                          isDark ? "text-glow" : "text-primary-ink"
-                        }`}
-                      />
-                    </Link>
+          {/* ── Full-width Services panel (desktop) ── */}
+          <AnimatePresence>
+            {servicesOpen && (
+              <m.div
+                id="nav-services-menu"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: DURATION.base, ease: EASE_OUT }}
+                onMouseEnter={cancelClose}
+                onMouseLeave={scheduleClose}
+                className={`absolute inset-x-0 top-full hidden border-b backdrop-blur-md lg:block ${panelSurface}`}
+              >
+                <div className="container-page grid grid-cols-4 gap-8 py-8">
+                  {SERVICES.map((service) => (
+                    <div key={service.slug} className="flex flex-col">
+                      <Link
+                        href={service.href}
+                        onClick={() => setServicesOpen(false)}
+                        className={`group/svc flex items-center justify-between gap-2 border-b pb-3 text-sm font-semibold transition-colors duration-200 ${divider}`}
+                      >
+                        <span>{service.title}</span>
+                        <IconArrowUpRight
+                          aria-hidden
+                          className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/svc:-translate-y-px group-hover/svc:translate-x-px ${
+                            isDark ? "text-glow" : "text-primary-ink"
+                          }`}
+                        />
+                      </Link>
 
-                    <ul className="mt-3 flex flex-col gap-2">
-                      {service.deliverables.map((d) => (
-                        <li key={d.title}>
-                          <Link
-                            href={service.href}
-                            onClick={() => setServicesOpen(false)}
-                            className={`block text-sm transition-colors duration-200 ${mutedText}`}
-                          >
-                            {d.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </m.div>
-          )}
-        </AnimatePresence>
+                      <ul className="mt-3 flex flex-col gap-2">
+                        {service.deliverables.map((d) => (
+                          <li key={d.title}>
+                            <Link
+                              href={service.href}
+                              onClick={() => setServicesOpen(false)}
+                              className={`block text-sm transition-colors duration-200 ${mutedText}`}
+                            >
+                              {d.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </m.div>
+            )}
+          </AnimatePresence>
+        </m.div>
       </header>
 
       {/* ── Desktop Services backdrop scrim ── */}
@@ -423,9 +453,9 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: DURATION.base, ease: EASE_OUT }}
-            className={`fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto lg:hidden ${
-              isDark ? "bg-ink text-white" : "bg-paper text-ink"
-            }`}
+            className={`fixed inset-x-0 bottom-0 z-40 overflow-y-auto lg:hidden ${
+              scrolled ? "top-16" : "top-18"
+            } ${isDark ? "bg-ink text-white" : "bg-paper text-ink"}`}
           >
             <nav
               id="mobile-menu"
