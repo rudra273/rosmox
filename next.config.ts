@@ -53,6 +53,9 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   /* the old per-discipline service pages, folded into the
      four service categories */
   async redirects() {

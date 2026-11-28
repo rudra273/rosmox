@@ -3,7 +3,7 @@ import type { PrivacyPolicyContent } from "@/lib/policy";
 export const ORBIT_PRIVACY: PrivacyPolicyContent = {
   "product": "Orbit AI",
   "effectiveDate": "November 27, 2026",
-  "intro": "This policy covers the Orbit AI Android app (com.orbit) from ROSMOX. Orbit works without an Orbit account. Downloaded AI models run on your device. Optional online features and actions you hand to other apps can send information to those services.",
+  "intro": "This policy covers the Orbit AI Android app (com.orbitai) from ROSMOX. Orbit works without an Orbit account. Downloaded AI models run on your device. Optional online features and actions you hand to other apps can send information to those services.",
   "sections": [
     {
       "title": "Chats, Spaces and local storage",
