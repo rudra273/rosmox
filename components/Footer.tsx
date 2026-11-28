@@ -65,7 +65,7 @@ export default function Footer() {
         >
           {/* Brand blurb */}
           <Reveal className="col-span-2 md:col-span-1">
-            <Logo className="text-2xl" />
+            <Logo className="h-6" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               We design and build AI-native products, platforms and the
               experiences around them.
