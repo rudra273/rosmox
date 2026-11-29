@@ -69,7 +69,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     tab: "Breaksmith",
     theme: "dark",
     surface: "obsidian",
-    backgroundSrc: "/hero/charcoal-paper.webp",
+    backgroundSrc: "/hero/breaksmith-code-path.webp",
     headline: ["Meet your autonomous QA agent."],
     lead: "Breaksmith explores your app, reviews pull requests, and shows your team what it found, with evidence for each bug.",
     primaryCta: { label: "Explore Breaksmith", href: "/products/breaksmith" },
