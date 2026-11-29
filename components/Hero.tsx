@@ -6,33 +6,37 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type ReactNode,
   type TouchEvent,
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useIsPresent, useReducedMotion } from "framer-motion";
 
-import AiFlowVisual from "@/components/AiFlowVisual";
+import BreaksmithWorkflow from "@/components/BreaksmithWorkflow";
+import AiParticleField from "@/components/AiParticleField";
 import { IconArrowRight, IconPause, IconPlay } from "@/components/icons";
 import {
   HERO_SLIDE_DURATION_MS,
   HERO_SLIDES,
+  QA_DURATION_MS,
+  QA_STEPS,
   type HeroSlide,
   type HeroStage,
   type HeroSurface,
 } from "@/lib/hero";
-import { cssDelay, DURATION, EASE_OUT } from "@/lib/motion";
+import { DURATION, EASE_IN_OUT } from "@/lib/motion";
 
 /* ──────────────────────────────────────────────────────────
    Hero — four-slide editorial showcase across four calibrated
    Apple HIG neutral surfaces & distinct layouts:
-     01 Enterprise AI      · Matte obsidian · Full-width editorial type
-     02 Breaksmith         · Pure white     · Product UI showcase
+     01 Enterprise AI      · Obsidian       · Full-width editorial type over photography
+     02 Breaksmith         · Obsidian       · Illustrated QA walkthrough
      03 Business Solutions · Soft mist      · Editorial image showcase
-     04 Applied AI         · Deep graphite  · Live coded AI flow (video-ready)
+     04 Applied AI         · Pure white     · 3D morphing particle sculpture (video-ready)
 
-   · Zero eyebrows, zero blur orbs, zero particle fillers.
-   · Slide 01 paints immediately with CSS first-paint reveals so
+   · Zero eyebrows, zero blur orbs, zero boxed diagram clutter.
+   · Slide 01 paints immediately with all copy visible so
      LCP never waits for Framer Motion hydration.
    · Switching slides updates `data-theme` on `<section id="hero">`;
      Navbar observes that attribute and syncs dark/light cleanly.
@@ -47,11 +51,43 @@ const SURFACE_BG: Record<HeroSurface, string> = {
 
 const SWIPE_THRESHOLD = 48; // px
 
+const panelMotion = {
+  enter: (direction: number) => ({ x: direction > 0 ? "100%" : "-100%" }),
+  center: { x: "0%" },
+  exit: (direction: number) => ({ x: direction > 0 ? "-100%" : "100%" }),
+};
+
+function SlidePanel({ slide, direction, reduced, children }: {
+  slide: HeroSlide;
+  direction: number;
+  reduced: boolean;
+  children: ReactNode;
+}) {
+  const present = useIsPresent();
+  return (
+    <m.div
+      id={present ? "hero-slide-panel" : undefined}
+      role="tabpanel"
+      aria-labelledby={`hero-tab-${slide.id}`}
+      inert={!present}
+      custom={direction}
+      variants={panelMotion}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      transition={{ duration: reduced ? 0 : DURATION.reveal, ease: EASE_IN_OUT }}
+      className={`relative isolate col-start-1 row-start-1 row-span-2 grid min-w-0 grid-rows-subgrid ${SURFACE_BG[slide.surface]}`}
+    >
+      {children}
+    </m.div>
+  );
+}
+
 export default function Hero() {
   const reduceMotion = useReducedMotion() ?? false;
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [hasSwitched, setHasSwitched] = useState(false);
+  const [direction, setDirection] = useState(1);
   const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focusedWithin, setFocusedWithin] = useState(false);
@@ -67,13 +103,11 @@ export default function Hero() {
   const slide = HERO_SLIDES[activeIndex];
   const isDark = slide.theme === "dark";
   const isFullWidth = slide.stage.kind === "editorial";
+  const isWorkflow = slide.stage.kind === "qa-workflow";
+  const [qaStep, setQaStep] = useState(0);
+  const canAnimate = !reduceMotion && !userPaused && inView && !docHidden;
   const isRunning =
-    !reduceMotion &&
-    !userPaused &&
-    !hovered &&
-    !focusedWithin &&
-    inView &&
-    !docHidden;
+    canAnimate && (isWorkflow || (!hovered && !focusedWithin));
 
   const goToSlide = useCallback((nextIndex: number) => {
     const normalized =
@@ -83,9 +117,10 @@ export default function Hero() {
     if (progressRef.current) {
       progressRef.current.style.transform = "scaleX(0)";
     }
-    setHasSwitched(true);
+    setDirection(nextIndex >= activeIndex ? 1 : -1);
+    setQaStep(0);
     setActiveIndex(normalized);
-  }, []);
+  }, [activeIndex]);
 
   /* Pause auto-advance when scrolled out of viewport */
   useEffect(() => {
@@ -109,6 +144,7 @@ export default function Hero() {
   /* GPU-composited progress bar & auto-advance loop */
   useEffect(() => {
     if (!isRunning) return;
+    const duration = isWorkflow ? QA_DURATION_MS : HERO_SLIDE_DURATION_MS;
     let raf = 0;
     let last = performance.now();
 
@@ -117,18 +153,17 @@ export default function Hero() {
       last = now;
       elapsedRef.current += dt;
 
-      const ratio = Math.min(1, elapsedRef.current / HERO_SLIDE_DURATION_MS);
+      const ratio = Math.min(1, elapsedRef.current / duration);
+      if (isWorkflow && qaStep + 1 < QA_STEPS.length && elapsedRef.current >= QA_STEPS[qaStep + 1].start) {
+        setQaStep(qaStep + 1);
+      }
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${ratio})`;
       }
 
-      if (elapsedRef.current >= HERO_SLIDE_DURATION_MS) {
-        elapsedRef.current = 0;
-        if (progressRef.current) {
-          progressRef.current.style.transform = "scaleX(0)";
-        }
-        setHasSwitched(true);
-        setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      if (elapsedRef.current >= duration) {
+        if (hovered || focusedWithin) return;
+        goToSlide(activeIndex + 1);
         return;
       }
 
@@ -137,7 +172,7 @@ export default function Hero() {
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isRunning, activeIndex]);
+  }, [isRunning, activeIndex, isWorkflow, qaStep, hovered, focusedWithin, goToSlide]);
 
   /* Keyboard navigation for the WAI-ARIA tablist */
   const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
@@ -150,7 +185,7 @@ export default function Hero() {
 
     if (target !== null) {
       e.preventDefault();
-      goToSlide(target);
+      goToSlide(e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : target);
       tabRefs.current[target]?.focus();
     }
   };
@@ -177,9 +212,6 @@ export default function Hero() {
   const primaryBtn = isDark
     ? "bg-white text-ink hover:bg-white/90"
     : "bg-ink text-white hover:bg-ink/90";
-  const secondaryLink = isDark
-    ? "text-primary hover:text-accent"
-    : "text-primary-ink hover:text-ink";
   const accentText = isDark ? "text-primary" : "text-primary-ink";
   const accentBar = isDark ? "bg-primary" : "bg-primary-ink";
 
@@ -201,107 +233,95 @@ export default function Hero() {
       }}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      className={`relative flex min-h-svh flex-col justify-between transition-colors duration-500 ease-out ${SURFACE_BG[slide.surface]}`}
+      className={`relative isolate grid min-h-svh grid-cols-1 grid-rows-[1fr_auto] overflow-clip ${SURFACE_BG[slide.surface]}`}
     >
-      {/* ── Main stage ── */}
-      <div className="container-page flex flex-1 items-center pt-28 pb-10 lg:pt-32 lg:pb-12">
-        <div
-          id="hero-slide-panel"
-          role="tabpanel"
-          aria-labelledby={`hero-tab-${slide.id}`}
-          className="w-full"
-        >
-          <AnimatePresence initial={false} mode="wait">
-            <m.div
-              key={slide.id}
-              initial={
-                hasSwitched
-                  ? { opacity: 0, y: reduceMotion ? 0 : 12 }
-                  : false
-              }
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
-              transition={{ duration: DURATION.slow, ease: EASE_OUT }}
-              className={
-                isFullWidth
-                  ? "max-w-3xl"
-                  : "grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12"
-              }
-            >
-              {/* Copy column */}
-              <div className={isFullWidth ? "" : "lg:col-span-6"}>
-                <h1
-                  className={`font-display font-semibold tracking-tight ${
-                    isFullWidth ? "text-hero" : "text-display"
-                  }`}
+      <AnimatePresence initial={false} custom={direction}>
+        <SlidePanel key={slide.id} slide={slide} direction={direction} reduced={reduceMotion}>
+          {slide.backgroundSrc && (
+            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+              <Image
+                src={slide.backgroundSrc}
+                alt=""
+                fill
+                sizes="100vw"
+                loading="eager"
+                fetchPriority="high"
+                className="object-cover object-right opacity-40 sm:opacity-60 lg:opacity-100"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-ink via-transparent to-ink/40" />
+            </div>
+          )}
+
+          {/* ── Main stage ── */}
+          <div className="container-page flex items-center pt-28 pb-10 lg:pt-32 lg:pb-12">
+              <div
+                  className={
+                    isFullWidth
+                      ? "w-full max-w-3xl"
+                      : "grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12"
+                  }
                 >
-                  {slide.headline.map((line, i) =>
-                    !hasSwitched ? (
-                      <span key={line} className="line-mask">
-                        <span className="line" style={cssDelay(60 + i * 80)}>
-                          {line}
-                        </span>
-                      </span>
-                    ) : (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ),
+                  {/* Copy column */}
+                  <div className={isFullWidth ? "" : isWorkflow ? "lg:col-span-5" : "lg:col-span-6"}>
+                    <h1
+                      className={`font-display font-semibold tracking-tight ${
+                        isWorkflow ? "text-3xl leading-tight text-balance lg:text-4xl" : isFullWidth ? "text-hero" : "text-display"
+                      }`}
+                    >
+                      {slide.headline.map((line) => <span key={line} className="block">{line}</span>)}
+                    </h1>
+
+                    <p
+                      className={`${isWorkflow ? "mt-4 max-w-md text-base leading-relaxed" : "mt-6 text-lead"} ${
+                        isWorkflow ? "" : isFullWidth ? "max-w-2xl" : "max-w-xl"
+                      } ${leadColor}`}
+                    >
+                      {slide.lead}
+                    </p>
+
+                    <div
+                      className={`${isWorkflow ? "mt-6" : "mt-8 lg:mt-10"} flex`}
+                    >
+                      <Link
+                        href={slide.primaryCta.href}
+                        className={`group/cta inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-sm px-6 text-sm font-semibold transition-colors duration-200 ${primaryBtn}`}
+                      >
+                        {slide.primaryCta.label}
+                        <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Optional visual / media stage (Slides 02, 03, 04) */}
+                  {isWorkflow && (
+                    <BreaksmithWorkflow
+                      step={qaStep}
+                      paused={!canAnimate}
+                      onSelect={(index) => {
+                        elapsedRef.current = QA_STEPS[index].start;
+                        setQaStep(index);
+                        if (progressRef.current && !reduceMotion) {
+                          progressRef.current.style.transform = `scaleX(${elapsedRef.current / QA_DURATION_MS})`;
+                        }
+                      }}
+                    />
                   )}
-                </h1>
-
-                <p
-                  className={`${
-                    !hasSwitched ? "reveal-rise " : ""
-                  }mt-6 text-lead ${
-                    isFullWidth ? "max-w-2xl" : "max-w-xl"
-                  } ${leadColor}`}
-                  style={!hasSwitched ? cssDelay(220) : undefined}
-                >
-                  {slide.lead}
-                </p>
-
-                <div
-                  className={`${
-                    !hasSwitched ? "reveal-rise " : ""
-                  }mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-10`}
-                  style={!hasSwitched ? cssDelay(320) : undefined}
-                >
-                  <Link
-                    href={slide.primaryCta.href}
-                    className={`group/cta inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-sm px-6 text-sm font-semibold transition-colors duration-200 ${primaryBtn}`}
-                  >
-                    {slide.primaryCta.label}
-                    <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
-                  </Link>
-
-                  <Link
-                    href={slide.secondaryCta.href}
-                    className={`group/sec link-underline inline-flex items-center gap-1.5 py-1 text-sm font-medium transition-colors duration-200 ${secondaryLink}`}
-                  >
-                    {slide.secondaryCta.label}
-                    <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/sec:translate-x-0.5" />
-                  </Link>
-                </div>
+                  {!isFullWidth && !isWorkflow && (
+                    <div className="lg:col-span-6">
+                      <SlideStage
+                        slide={slide}
+                        stage={slide.stage}
+                        active={inView && !docHidden && !reduceMotion}
+                      />
+                    </div>
+                  )}
               </div>
-
-              {/* Optional visual / media stage (Slides 02, 03, 04) */}
-              {!isFullWidth && (
-                <div className="lg:col-span-6">
-                  <SlideStage
-                    slide={slide}
-                    stage={slide.stage}
-                    active={inView && !docHidden && !reduceMotion}
-                  />
-                </div>
-              )}
-            </m.div>
-          </AnimatePresence>
-        </div>
-      </div>
+          </div>
+        </SlidePanel>
+      </AnimatePresence>
 
       {/* ── Bottom 4-tab chapter rail ── */}
-      <div className="container-page pb-6 lg:pb-8">
+      <div className="container-page relative z-10 col-start-1 row-start-2 pb-6 lg:pb-8">
         <div
           className={`flex flex-col gap-4 border-t pt-4 sm:flex-row sm:items-stretch sm:justify-between sm:gap-6 sm:pt-0 ${hairline}`}
         >
@@ -410,8 +430,8 @@ function SlideStage({
 }) {
   const isDark = slide.theme === "dark";
 
-  if (stage.kind === "ai-flow") {
-    return <AiFlowVisual active={active} />;
+  if (stage.kind === "ai-particles") {
+    return <AiParticleField active={active} theme={slide.theme} />;
   }
 
   if (stage.kind === "video") {

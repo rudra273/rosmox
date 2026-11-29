@@ -1,0 +1,82 @@
+.graph {
+  background-image: radial-gradient(ellipse at 54% 54%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 75%),
+    radial-gradient(circle, color-mix(in srgb, var(--color-primary-ink) 24%, transparent) .055rem, transparent .065rem);
+  background-size: auto, 1rem 1rem;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-.5rem);
+  transition: transform var(--base) var(--out), opacity var(--base) var(--out);
+}
+
+.scene[data-active="true"] { opacity: 1; transform: none; }
+
+.node {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  border: thin solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-paper);
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+.node span { width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--color-accent); }
+.appBody { position: relative; flex: 1; overflow: hidden; container-type: inline-size; }
+.projectList, .projectForm { position: absolute; inset: 0; background: var(--color-paper); padding: 1rem; }
+.projectList { opacity: 0; }
+.newButton, .submit {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding-inline: .75rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+.newButton { position: absolute; top: 1rem; right: 1rem; }
+.typed { position: relative; overflow: hidden; opacity: 0; }
+.typed::after { content: ""; position: absolute; inset: 0; background: var(--color-paper); }
+.pointer { position: absolute; top: 0; left: 0; transform: translate(4rem, 8.5rem); display: flex; align-items: end; }
+.pointer span { margin-top: 1rem; border-radius: var(--radius-sm); background: var(--color-primary-ink); padding: .15rem .4rem; color: var(--color-paper); font-size: var(--text-label); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-active="true"] :is(.node, .land) { animation: land var(--slow) var(--out) backwards; }
+    .console[data-paused="false"] [data-active="true"] .pointer { animation: point var(--trace) var(--in-out) both; }
+  .console[data-paused="false"] [data-active="true"] .projectList { animation: openList var(--trace) both; }
+  .console[data-paused="false"] [data-active="true"] .projectForm { animation: openForm var(--trace) both; }
+  .console[data-paused="false"] [data-active="true"] .typed { animation: clearName var(--trace) both; }
+  .console[data-paused="false"] [data-active="true"] .typed::after { animation: enterName var(--trace) steps(5) both; }
+  .console[data-paused="false"] [data-active="true"] .submit { animation: press var(--trace) both; }
+  .console[data-paused="false"] [data-active="true"] .observation { animation: observe var(--trace) both; }
+  [data-active="true"] .code::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-paper);
+    animation: typeLine var(--slow) steps(32) var(--line-delay) both;
+  }
+  .console[data-paused="true"] :is(.node, .land, .pointer) { animation: none; }
+  .console[data-paused="true"] .code::after { display: none; }
+}
+
+@keyframes land { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: none; } }
+@keyframes point {
+  0% { opacity: 0; transform: translate(45cqw, 7rem); }
+  15%, 23% { opacity: 1; transform: translate(calc(100cqw - 6rem), 2rem); }
+  42%, 62% { transform: translate(4rem, 5.6rem); }
+  79%, 100% { transform: translate(4rem, 8.5rem); }
+}
+@keyframes openList { 0%, 22% { opacity: 1; } 29%, 100% { opacity: 0; } }
+@keyframes openForm { 0%, 22% { opacity: 0; transform: translateX(.6rem); } 32%, 100% { opacity: 1; transform: none; } }
+@keyframes clearName { 0%, 40%, 68%, 100% { opacity: 0; } 42%, 66% { opacity: 1; } }
+@keyframes enterName { 0%, 42% { transform: none; } 60%, 100% { transform: translateX(100%); } }
+@keyframes press { 0%, 77%, 86%, 100% { transform: none; } 81% { transform: scale(.95); } }
+@keyframes observe { 0%, 83% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes typeLine { to { transform: translateX(101%); } }
+@media (prefers-reduced-motion: reduce) { .scene { transition: none; } }

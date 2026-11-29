@@ -2,10 +2,10 @@
    Hero slides — components/Hero.tsx
 
    Four distinct Apple HIG neutral surfaces & compositions:
-     01 Enterprise AI      · Matte black · Full-width editorial typography
-     02 Breaksmith         · Pure white  · Real product UI showcase
+     01 Enterprise AI      · Obsidian  · Full-width editorial type over photography
+     02 Breaksmith         · Obsidian    · Illustrated QA walkthrough
      03 Business Solutions · Soft mist   · Editorial visual showcase (swappable image)
-     04 Applied AI         · Graphite    · Live coded AI execution flow (video-ready)
+     04 Applied AI         · Pure white  · 3D morphing particle sculpture (video-ready)
 
    All copy is grounded in real ROSMOX capabilities, products,
    and services (no invented stats or testimonials).
@@ -23,7 +23,8 @@ export type HeroStage =
       width: number;
       height: number;
     }
-  | { kind: "ai-flow" }
+  | { kind: "qa-workflow" }
+  | { kind: "ai-particles" }
   | {
       kind: "video";
       src: string;
@@ -38,14 +39,16 @@ export type HeroSlide = {
   tab: string;
   theme: "dark" | "light";
   surface: HeroSurface;
+  backgroundSrc?: string;
   headline: readonly string[];
   lead: string;
   primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
   stage: HeroStage;
 };
 
 export const HERO_SLIDE_DURATION_MS = 6500;
+
+const FIBER_BACKGROUND = "/hero/fiber-optic-current.webp";
 
 export const HERO_SLIDES: readonly HeroSlide[] = [
   {
@@ -54,30 +57,23 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     tab: "Enterprise AI",
     theme: "dark",
     surface: "obsidian",
+    backgroundSrc: FIBER_BACKGROUND,
     headline: ["Enterprise AI, engineered", "for real business outcomes."],
     lead: "We partner with organizations to build production AI systems, custom digital platforms, and reliable software around how your teams actually work.",
     primaryCta: { label: "Discuss your project", href: "/contact" },
-    secondaryCta: { label: "Explore services", href: "/#services" },
     stage: { kind: "editorial" },
   },
   {
     id: "breaksmith",
     index: "02",
     tab: "Breaksmith",
-    theme: "light",
-    surface: "white",
-    headline: ["AI that breaks your app", "before your users do."],
-    lead: "Autonomous QA that explores your application, maps APIs, reviews pull requests, and hands your team every bug with proof.",
+    theme: "dark",
+    surface: "obsidian",
+    backgroundSrc: "/hero/charcoal-paper.webp",
+    headline: ["Meet your autonomous QA agent."],
+    lead: "Breaksmith explores your app, reviews pull requests, and shows your team what it found, with evidence for each bug.",
     primaryCta: { label: "Explore Breaksmith", href: "/products/breaksmith" },
-    secondaryCta: { label: "Testing & QA", href: "/services/software-testing-qa" },
-    stage: {
-      kind: "image",
-      src: "/products/breaksmith/breaksmith-overview.webp",
-      alt: "Breaksmith workspace showing the software map of files, routes, and connections",
-      caption: "Breaksmith — Software map & automated QA",
-      width: 2940,
-      height: 1604,
-    },
+    stage: { kind: "qa-workflow" },
   },
   {
     id: "business-solutions",
@@ -88,7 +84,6 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     headline: ["Websites, billing, and", "automation that work together."],
     lead: "From search-ready business websites to GST billing, Google Workspace, and automated WhatsApp follow-ups — one team, built around how you work.",
     primaryCta: { label: "Explore solutions", href: "/solutions" },
-    secondaryCta: { label: "See Storely", href: "/products/storely" },
     stage: {
       kind: "image",
       src: "/products/storely/storely-banner.webp",
@@ -102,12 +97,21 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     id: "applied-ai",
     index: "04",
     tab: "Applied AI",
-    theme: "dark",
-    surface: "graphite",
+    theme: "light",
+    surface: "white",
     headline: ["Practical AI grounded in", "your workflows and data."],
     lead: "Assistants, workflow automation, and custom mobile and web products — designed with clear guardrails, human review, and full ownership.",
     primaryCta: { label: "Explore AI services", href: "/services/artificial-intelligence" },
-    secondaryCta: { label: "Explore Orbit AI", href: "/products/orbit-ai" },
-    stage: { kind: "ai-flow" },
+    stage: { kind: "ai-particles" },
   },
 ] as const;
+
+export const QA_STEPS = [
+  { label: "Graph", title: "Map the codebase", start: 0 },
+  { label: "API", title: "Check the endpoint", start: 1650 },
+  { label: "Interface", title: "Submit the form", start: 2900 },
+  { label: "Tests", title: "Write unit tests", start: 6400 },
+  { label: "Report", title: "Collect the evidence", start: 7900 },
+] as const;
+
+export const QA_DURATION_MS = 9800;
