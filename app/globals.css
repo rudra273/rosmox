@@ -4,20 +4,22 @@
    Single source of truth. Components use these tokens — no
    one-off hex values, px font sizes or radii in classNames. */
 @theme {
-  /* Dark surfaces */
-  --color-ink: #04060d; /* page base */
-  --color-surface: #0a0f1e; /* raised dark */
-  --color-elevated: #0d1424; /* cards on dark */
+  /* Dark surfaces — Apple HIG neutral base / raised / elevated */
+  --color-ink: #09090b; /* clean matte obsidian */
+  --color-surface: #141416; /* raised dark */
+  --color-elevated: #1c1c1e; /* cards & panels on dark */
+  --color-graphite: #16181d; /* secondary dark architectural tone */
+  --color-graphite-elevated: #1f2229; /* elevated panel on graphite */
 
-  /* Light surfaces */
-  --color-paper: #fff; /* white sections */
-  --color-paper-2: #fff; /* secondary light surface */
+  /* Light surfaces — Apple HIG primary / secondary */
+  --color-paper: #ffffff; /* editorial white */
+  --color-paper-2: #f5f5f7; /* neutral light mist */
 
-  /* Brand */
-  --color-primary: #4da2ff; /* key blue — fills, accents on dark */
-  --color-accent: #62adff; /* primary hover */
-  --color-glow: #82beff; /* particles / glows */
-  --color-primary-ink: #1a66d1; /* blue text on light surfaces (AA) */
+  /* Brand — Apple Web / HIG calibrated blues (AA+ on dark & light) */
+  --color-primary: #2997ff; /* blue accents on dark (6.5:1 vs ink) */
+  --color-accent: #52acff; /* dark hover highlight */
+  --color-glow: #52acff; /* secondary dark highlight */
+  --color-primary-ink: #0066cc; /* blue text & controls on light (5.7:1 vs white) */
   --color-storely: #f5a623; /* retail app */
   --color-vidya: #34d399; /* learning app */
 
@@ -27,17 +29,17 @@
   --radius-lg: 20px; /* panels, sheets, large frames */
 
   /* Type scale — fluid. Mono labels never go below 12px. */
-  --text-hero: clamp(2.5rem, 7vw, 6.25rem); /* homepage hero h1 only */
-  --text-hero--line-height: 0.98;
-  --text-hero--letter-spacing: -0.045em;
+  --text-hero: clamp(2.125rem, 3.8vw, 3.5rem); /* homepage hero h1 (34px → 56px) */
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.03em;
 
   --text-label: 0.75rem;
   --text-label--line-height: 1rem;
   --text-label--letter-spacing: 0.18em;
 
-  --text-display: clamp(2.5rem, 4.4vw, 4.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
+  --text-display: clamp(2rem, 3.4vw, 3.125rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.028em;
 
   --text-statement: clamp(2rem, 4.2vw, 4rem);
   --text-statement--line-height: 1.18;
@@ -60,9 +62,9 @@
 }
 
 @theme inline {
-  --font-display: var(--font-space-grotesk);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-geist);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
 }
 
 /* ── Layout ───────────────────────────────────────────── */
@@ -313,7 +315,7 @@ body {
 
 /* Card spotlight: a soft blue light under the pointer (--mx/--my) */
 .tile-spot {
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(77 162 255 / 0.1), transparent 65%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 65%);
   opacity: 0;
   transition: opacity 0.4s var(--ease-out-expo);
 }
@@ -343,7 +345,7 @@ body {
   transition: opacity 0.2s var(--ease-out-expo);
 }
 .btn-fx-on-light {
-  --btn-pill: rgb(4 6 13 / 0.06);
+  --btn-pill: rgb(9 9 11 / 0.06);
 }
 .btn-fx-on-primary {
   --btn-pill: rgb(255 255 255 / 0.22);

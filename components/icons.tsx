@@ -182,3 +182,20 @@ export function IconChevronDown(props: IconProps) {
     </Base>
   );
 }
+
+export function IconPlay(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M8 5.5 19 12 8 18.5V5.5Z" />
+    </Base>
+  );
+}
+
+export function IconPause(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="M9 5.5v13" />
+      <path d="M15 5.5v13" />
+    </Base>
+  );
+}

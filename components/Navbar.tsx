@@ -89,9 +89,16 @@ function useSurface(pathname: string) {
     read();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    const mo = new MutationObserver(schedule);
+    mo.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      mo.disconnect();
       cancelAnimationFrame(raf);
     };
   }, [pathname]);
