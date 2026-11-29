@@ -233,7 +233,7 @@ export default function Hero() {
       }}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      className={`relative isolate grid min-h-svh grid-cols-1 grid-rows-[1fr_auto] overflow-clip ${SURFACE_BG[slide.surface]}`}
+      className={`relative isolate grid h-svh grid-cols-1 grid-rows-[minmax(0,1fr)_auto] overflow-clip lg:h-auto lg:min-h-svh lg:grid-rows-[1fr_auto] ${SURFACE_BG[slide.surface]}`}
     >
       <AnimatePresence initial={false} custom={direction}>
         <SlidePanel key={slide.id} slide={slide} direction={direction} reduced={reduceMotion}>
@@ -257,14 +257,14 @@ export default function Hero() {
           )}
 
           {/* ── Main stage ── */}
-          <div className="container-page flex items-center pt-28 pb-10 lg:pt-32 lg:pb-12">
+          <div className="container-page mt-20 flex min-h-0 overflow-y-auto py-4 lg:mt-0 lg:items-center lg:overflow-visible lg:pt-32 lg:pb-12">
               <div
                   className={
                     isFullWidth
-                      ? "w-full max-w-3xl"
+                      ? "my-auto w-full max-w-3xl"
                       : hasVideoBackground
-                        ? "w-full max-w-4xl"
-                        : "grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12"
+                        ? "my-auto w-full max-w-4xl"
+                        : "my-auto grid w-full items-center gap-5 lg:grid-cols-12 lg:gap-12"
                   }
                 >
                   {/* Copy column */}
@@ -294,7 +294,7 @@ export default function Hero() {
                     </p>
 
                     <div
-                      className={`${hasVideoBackground ? "mt-6 lg:mt-8" : isWorkflow ? "mt-8" : "mt-8 lg:mt-10"} flex`}
+                      className={`${hasVideoBackground ? "mt-6 lg:mt-8" : isWorkflow ? "mt-5 lg:mt-8" : "mt-8 lg:mt-10"} flex`}
                     >
                       <Link
                         href={slide.primaryCta.href}
@@ -334,7 +334,7 @@ export default function Hero() {
         </SlidePanel>
       </AnimatePresence>
 
-      <div className="container-page relative z-10 col-start-1 row-start-2 pb-6 lg:pb-8">
+      <div className="container-page relative z-10 col-start-1 row-start-2 pb-4 lg:pb-8">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <div role="tablist" aria-label="Hero chapters" className="flex min-w-0">
@@ -467,7 +467,7 @@ function VideoBackground({
   }, [active]);
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <video
         ref={videoRef}
         src={stage.src}
@@ -476,7 +476,7 @@ function VideoBackground({
         loop
         playsInline
         preload="auto"
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover lg:origin-top-left lg:scale-115 lg:object-top-left"
       />
       <div className="absolute inset-0 bg-ink/70 lg:bg-linear-to-r lg:from-ink/90 lg:via-ink/65 lg:to-ink/10 lg:bg-transparent" />
       <div className="absolute inset-0 bg-linear-to-t from-ink/65 via-transparent to-transparent" />

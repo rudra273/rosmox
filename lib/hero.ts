@@ -79,7 +79,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     tab: "Business Solutions",
     theme: "dark",
     surface: "obsidian",
-    headline: ["Websites, billing, and automation", "that work together."],
+    headline: ["Keep your business", "running smoothly."],
     lead: "From search-ready business websites to GST billing, Google Workspace, and automated WhatsApp follow-ups — one team, built around how you work.",
     primaryCta: { label: "Explore solutions", href: "/solutions" },
     stage: {
