@@ -35,7 +35,7 @@ function CodeGraph() {
   </div>;
 }
 
-const page = "relative w-full px-5 pt-6 sm:px-9";
+const page = "relative w-full px-4 py-4 sm:px-6";
 const file = "mb-5 font-mono text-sm font-semibold text-primary-ink";
 const row = "flex items-center justify-between border-t border-ink/10 py-3 text-sm";
 
@@ -101,7 +101,7 @@ export default function BreaksmithWorkflow({ step, paused, onSelect }: {
   onSelect: (step: number) => void;
 }) {
   return (
-    <figure className={`${styles.console} min-w-0 overflow-hidden rounded-md bg-paper text-left text-ink shadow-lg lg:col-span-7`}
+    <figure className={`${styles.console} min-w-0 overflow-hidden rounded-md bg-paper text-left text-ink shadow-lg lg:col-span-6`}
       data-paused={paused}
       style={{
         "--base": `${DURATION.base}s`, "--slow": `${DURATION.slow}s`,
@@ -114,7 +114,7 @@ export default function BreaksmithWorkflow({ step, paused, onSelect }: {
       <div id="breaksmith-scene" className="relative">
         <div className="flex items-baseline gap-3 border-b border-ink/10 px-4 py-3 sm:px-6"><span className="shrink-0 font-mono text-xs text-primary-ink">0{step + 1} / 05</span>
           <h2 className="font-display text-base font-semibold">{QA_STEPS[step].title}</h2></div>
-        <div className="relative h-56 sm:h-64">
+        <div className="relative h-56">
           {scenes.map((Scene, i) => <div key={QA_STEPS[i].label} aria-hidden={step !== i} data-active={step === i}
             className={styles.scene}><Scene /></div>)}
         </div>

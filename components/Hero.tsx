@@ -15,7 +15,7 @@ import { AnimatePresence, m, useIsPresent, useReducedMotion } from "framer-motio
 
 import BreaksmithWorkflow from "@/components/BreaksmithWorkflow";
 import AiParticleField from "@/components/AiParticleField";
-import { IconArrowRight, IconPause, IconPlay } from "@/components/icons";
+import { IconArrowRight, IconChevronDown, IconPause, IconPlay } from "@/components/icons";
 import {
   HERO_SLIDE_DURATION_MS,
   HERO_SLIDES,
@@ -32,7 +32,7 @@ import { DURATION, EASE_IN_OUT } from "@/lib/motion";
    Apple HIG neutral surfaces & distinct layouts:
      01 Enterprise AI      · Obsidian       · Full-width editorial type over photography
      02 Breaksmith         · Obsidian       · Illustrated QA walkthrough
-     03 Business Solutions · Soft mist      · Editorial image showcase
+     03 Business Solutions · Obsidian       · Full-slide video background
      04 Applied AI         · Pure white     · 3D morphing particle sculpture (video-ready)
 
    · Zero eyebrows, zero blur orbs, zero boxed diagram clutter.
@@ -103,6 +103,7 @@ export default function Hero() {
   const slide = HERO_SLIDES[activeIndex];
   const isDark = slide.theme === "dark";
   const isFullWidth = slide.stage.kind === "editorial";
+  const hasVideoBackground = slide.stage.kind === "video";
   const isWorkflow = slide.stage.kind === "qa-workflow";
   const [qaStep, setQaStep] = useState(0);
   const canAnimate = !reduceMotion && !userPaused && inView && !docHidden;
@@ -114,13 +115,13 @@ export default function Hero() {
       ((nextIndex % HERO_SLIDES.length) + HERO_SLIDES.length) %
       HERO_SLIDES.length;
     elapsedRef.current = 0;
-    if (progressRef.current) {
+    if (progressRef.current && !reduceMotion) {
       progressRef.current.style.transform = "scaleX(0)";
     }
     setDirection(nextIndex >= activeIndex ? 1 : -1);
     setQaStep(0);
     setActiveIndex(normalized);
-  }, [activeIndex]);
+  }, [activeIndex, reduceMotion]);
 
   /* Pause auto-advance when scrolled out of viewport */
   useEffect(() => {
@@ -207,14 +208,13 @@ export default function Hero() {
     }
   };
 
-  const leadColor = isDark ? "text-white/65" : "text-ink/65";
-  const hairline = isDark ? "border-white/10" : "border-ink/10";
+  const leadColor = hasVideoBackground ? "text-paper/85" : isDark ? "text-white/65" : "text-ink/65";
+  const controlClass = `grid size-10 shrink-0 place-items-center rounded-full border shadow-sm backdrop-blur-xl hover:bg-current/10 ${isDark
+    ? "border-paper/20 bg-paper/10 text-paper"
+    : "border-ink/15 bg-paper/70 text-ink"}`;
   const primaryBtn = isDark
     ? "bg-white text-ink hover:bg-white/90"
     : "bg-ink text-white hover:bg-ink/90";
-  const accentText = isDark ? "text-primary" : "text-primary-ink";
-  const accentBar = isDark ? "bg-primary" : "bg-primary-ink";
-
   return (
     <section
       ref={sectionRef}
@@ -237,6 +237,9 @@ export default function Hero() {
     >
       <AnimatePresence initial={false} custom={direction}>
         <SlidePanel key={slide.id} slide={slide} direction={direction} reduced={reduceMotion}>
+          {slide.stage.kind === "video" && (
+            <VideoBackground stage={slide.stage} active={canAnimate} />
+          )}
           {slide.backgroundSrc && (
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
               <Image
@@ -248,6 +251,7 @@ export default function Hero() {
                 fetchPriority="high"
                 className="object-cover object-right opacity-40 sm:opacity-60 lg:opacity-100"
               />
+              {isWorkflow && <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/80 to-transparent" />}
               <div className="absolute inset-0 bg-linear-to-t from-ink via-transparent to-ink/40" />
             </div>
           )}
@@ -258,29 +262,39 @@ export default function Hero() {
                   className={
                     isFullWidth
                       ? "w-full max-w-3xl"
-                      : "grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12"
+                      : hasVideoBackground
+                        ? "w-full max-w-4xl"
+                        : "grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12"
                   }
                 >
                   {/* Copy column */}
-                  <div className={isFullWidth ? "" : isWorkflow ? "lg:col-span-5" : "lg:col-span-6"}>
+                  <div className={isFullWidth ? "" : "min-w-0 lg:col-span-6"}>
                     <h1
                       className={`font-display font-semibold tracking-tight ${
-                        isWorkflow ? "text-3xl leading-tight text-balance lg:text-4xl" : isFullWidth ? "text-hero" : "text-display"
+                        isWorkflow ? "text-display text-balance" : isFullWidth ? "text-hero" : "text-display"
                       }`}
                     >
-                      {slide.headline.map((line) => <span key={line} className="block">{line}</span>)}
+                      {slide.headline.map((line) => (
+                        <span key={line} className={hasVideoBackground ? "lg:block" : "block"}>
+                          {line}{hasVideoBackground && " "}
+                        </span>
+                      ))}
                     </h1>
 
                     <p
-                      className={`${isWorkflow ? "mt-4 max-w-md text-base leading-relaxed" : "mt-6 text-lead"} ${
-                        isWorkflow ? "" : isFullWidth ? "max-w-2xl" : "max-w-xl"
+                      className={`${
+                        isWorkflow
+                          ? "mt-3 max-w-md text-base leading-relaxed"
+                          : hasVideoBackground
+                            ? "mt-4 max-w-lg text-lead"
+                            : `mt-6 text-lead ${isFullWidth ? "max-w-2xl" : "max-w-xl"}`
                       } ${leadColor}`}
                     >
                       {slide.lead}
                     </p>
 
                     <div
-                      className={`${isWorkflow ? "mt-6" : "mt-8 lg:mt-10"} flex`}
+                      className={`${hasVideoBackground ? "mt-6 lg:mt-8" : isWorkflow ? "mt-8" : "mt-8 lg:mt-10"} flex`}
                     >
                       <Link
                         href={slide.primaryCta.href}
@@ -292,7 +306,7 @@ export default function Hero() {
                     </div>
                   </div>
 
-                  {/* Optional visual / media stage (Slides 02, 03, 04) */}
+                  {/* Optional visual / media stage (Slides 02 and 04) */}
                   {isWorkflow && (
                     <BreaksmithWorkflow
                       step={qaStep}
@@ -306,7 +320,7 @@ export default function Hero() {
                       }}
                     />
                   )}
-                  {!isFullWidth && !isWorkflow && (
+                  {(slide.stage.kind === "image" || slide.stage.kind === "ai-particles") && (
                     <div className="lg:col-span-6">
                       <SlideStage
                         slide={slide}
@@ -320,97 +334,57 @@ export default function Hero() {
         </SlidePanel>
       </AnimatePresence>
 
-      {/* ── Bottom 4-tab chapter rail ── */}
       <div className="container-page relative z-10 col-start-1 row-start-2 pb-6 lg:pb-8">
-        <div
-          className={`flex flex-col gap-4 border-t pt-4 sm:flex-row sm:items-stretch sm:justify-between sm:gap-6 sm:pt-0 ${hairline}`}
-        >
-          <div
-            role="tablist"
-            aria-label="Hero chapters"
-            className="grid flex-1 grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4 sm:gap-6"
-          >
-            {HERO_SLIDES.map((item, i) => {
-              const isActive = i === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  ref={(el) => {
-                    tabRefs.current[i] = el;
-                  }}
-                  id={`hero-tab-${item.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls="hero-slide-panel"
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => goToSlide(i)}
-                  onKeyDown={(e) => handleTabKeyDown(e, i)}
-                  className={`group relative flex flex-col items-start gap-1 py-3 text-left transition-colors duration-200 sm:pt-4 sm:pb-2 ${
-                    isActive
-                      ? isDark
-                        ? "text-paper-2"
-                        : "text-ink"
-                      : isDark
-                        ? "text-white/45 hover:text-white/80"
-                        : "text-ink/45 hover:text-ink/80"
-                  }`}
-                >
-                  {/* Active progress hairline */}
-                  <span
-                    aria-hidden
-                    className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 overflow-hidden ${
-                      isDark ? "bg-white/10" : "bg-ink/10"
-                    } ${isActive ? "opacity-100" : "opacity-0"}`}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <div role="tablist" aria-label="Hero chapters" className="flex min-w-0">
+              {HERO_SLIDES.map((item, i) => {
+                const isActive = i === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    ref={(el) => { tabRefs.current[i] = el; }}
+                    id={`hero-tab-${item.id}`}
+                    type="button"
+                    role="tab"
+                    aria-label={`Slide ${i + 1} of ${HERO_SLIDES.length}, ${item.tab}`}
+                    aria-selected={isActive}
+                    aria-controls="hero-slide-panel"
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => goToSlide(i)}
+                    onKeyDown={(e) => handleTabKeyDown(e, i)}
+                    className="group flex h-11 w-6 min-w-0 items-center rounded-sm px-0.5 sm:w-8"
                   >
-                    {isActive && (
-                      <span
-                        ref={progressRef}
-                        className={`block h-full w-full origin-left ${accentBar}`}
-                        style={{
-                          transform: reduceMotion ? "scaleX(1)" : "scaleX(0)",
-                        }}
-                      />
-                    )}
-                  </span>
+                    <span
+                      aria-hidden
+                      className={`h-1 w-full overflow-hidden rounded-full ${isActive ? "bg-current/55" : "bg-current/25 group-hover:bg-current/45"}`}
+                    >
+                      {isActive && (
+                        <span
+                          ref={progressRef}
+                          className="block size-full origin-left bg-current"
+                          style={{ transform: reduceMotion ? "scaleX(1)" : "scaleX(0)" }}
+                        />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-                  <span
-                    className={`font-mono text-xs tracking-wider transition-colors duration-200 ${
-                      isActive
-                        ? accentText
-                        : isDark
-                          ? "text-white/35 group-hover:text-white/60"
-                          : "text-ink/35 group-hover:text-ink/60"
-                    }`}
-                  >
-                    {item.index}
-                  </span>
-                  <span className="text-sm font-medium">{item.tab}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Play / pause control */}
-          <div className="flex items-center justify-end sm:pt-3">
-            <button
-              type="button"
-              onClick={() => setUserPaused((p) => !p)}
-              aria-label={userPaused ? "Play slides" : "Pause slides"}
-              aria-pressed={userPaused}
-              className={`flex h-9 w-9 items-center justify-center rounded-sm border transition-colors duration-200 ${
-                isDark
-                  ? "border-white/15 text-white/70 hover:border-white/30 hover:text-white"
-                  : "border-ink/15 text-ink/70 hover:border-ink/30 hover:text-ink"
-              }`}
-            >
-              {userPaused || reduceMotion ? (
-                <IconPlay className="h-3.5 w-3.5" />
-              ) : (
-                <IconPause className="h-3.5 w-3.5" />
-              )}
+            <button type="button" aria-label="Previous slide" onClick={() => goToSlide(activeIndex - 1)} className={controlClass}>
+              <IconChevronDown className="size-4 rotate-90" />
+            </button>
+            <button type="button" aria-label="Next slide" onClick={() => goToSlide(activeIndex + 1)} className={controlClass}>
+              <IconChevronDown className="size-4 -rotate-90" />
             </button>
           </div>
+          {!reduceMotion && (
+            <button type="button" onClick={() => setUserPaused((p) => !p)}
+              aria-label={userPaused ? "Play slides" : "Pause slides"} className={controlClass}>
+              {userPaused ? <IconPlay className="size-3.5" /> : <IconPause className="size-3.5" />}
+            </button>
+          )}
         </div>
       </div>
     </section>
@@ -432,10 +406,6 @@ function SlideStage({
 
   if (stage.kind === "ai-particles") {
     return <AiParticleField active={active} theme={slide.theme} />;
-  }
-
-  if (stage.kind === "video") {
-    return <VideoStage stage={stage} isDark={isDark} active={active} />;
   }
 
   if (stage.kind === "image") {
@@ -477,14 +447,11 @@ function SlideStage({
   return null;
 }
 
-/* Future-ready muted video stage (auto-pauses off-slide / reduced motion) */
-function VideoStage({
+function VideoBackground({
   stage,
-  isDark,
   active,
 }: {
   stage: Extract<HeroStage, { kind: "video" }>;
-  isDark: boolean;
   active: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -500,35 +467,19 @@ function VideoStage({
   }, [active]);
 
   return (
-    <figure
-      className={`overflow-hidden rounded-md border p-2.5 md:p-3 ${
-        isDark
-          ? "border-white/10 bg-graphite-elevated"
-          : "border-ink/10 bg-paper-2"
-      }`}
-    >
-      <div className="relative aspect-video overflow-hidden rounded-sm border border-white/10 bg-ink">
-        <video
-          ref={videoRef}
-          src={stage.src}
-          poster={stage.poster}
-          aria-label={stage.alt}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="h-full w-full object-cover"
-        />
-      </div>
-      {stage.caption && (
-        <figcaption
-          className={`mt-2.5 px-1 text-xs ${
-            isDark ? "text-white/55" : "text-ink/55"
-          }`}
-        >
-          {stage.caption}
-        </figcaption>
-      )}
-    </figure>
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <video
+        ref={videoRef}
+        src={stage.src}
+        poster={stage.poster}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-ink/70 lg:bg-linear-to-r lg:from-ink/90 lg:via-ink/65 lg:to-ink/10 lg:bg-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-ink/65 via-transparent to-transparent" />
+    </div>
   );
 }

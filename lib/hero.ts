@@ -4,7 +4,7 @@
    Four distinct Apple HIG neutral surfaces & compositions:
      01 Enterprise AI      · Obsidian  · Full-width editorial type over photography
      02 Breaksmith         · Obsidian    · Illustrated QA walkthrough
-     03 Business Solutions · Soft mist   · Editorial visual showcase (swappable image)
+     03 Business Solutions · Obsidian    · Full-slide video background
      04 Applied AI         · Pure white  · 3D morphing particle sculpture (video-ready)
 
    All copy is grounded in real ROSMOX capabilities, products,
@@ -28,9 +28,7 @@ export type HeroStage =
   | {
       kind: "video";
       src: string;
-      poster: string;
-      alt: string;
-      caption?: string;
+      poster?: string;
     };
 
 export type HeroSlide = {
@@ -70,7 +68,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     theme: "dark",
     surface: "obsidian",
     backgroundSrc: "/hero/breaksmith-code-path.webp",
-    headline: ["Meet your autonomous QA agent."],
+    headline: ["Meet Breaksmith,", "your autonomous QA agent."],
     lead: "Breaksmith explores your app, reviews pull requests, and shows your team what it found, with evidence for each bug.",
     primaryCta: { label: "Explore Breaksmith", href: "/products/breaksmith" },
     stage: { kind: "qa-workflow" },
@@ -79,18 +77,14 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     id: "business-solutions",
     index: "03",
     tab: "Business Solutions",
-    theme: "light",
-    surface: "mist",
-    headline: ["Websites, billing, and", "automation that work together."],
+    theme: "dark",
+    surface: "obsidian",
+    headline: ["Websites, billing, and automation", "that work together."],
     lead: "From search-ready business websites to GST billing, Google Workspace, and automated WhatsApp follow-ups — one team, built around how you work.",
     primaryCta: { label: "Explore solutions", href: "/solutions" },
     stage: {
-      kind: "image",
-      src: "/products/storely/storely-banner.webp",
-      alt: "Storely retail app screens showing inventory, sales dashboard, and GST billing",
-      caption: "Connected operations — Websites, billing & automation",
-      width: 1920,
-      height: 1080,
+      kind: "video",
+      src: "/hero/Businesses_working_after_dusk_86bf3bfc_1080p.mp4",
     },
   },
   {
