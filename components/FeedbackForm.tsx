@@ -24,7 +24,7 @@ const EMPTY_FIELDS: Record<FeedbackField, string> = {
   couldImprove: "",
 };
 const CONTROL =
-  "w-full rounded-sm border border-ink/35 bg-paper px-3 py-2.5 text-base aria-invalid:border-ink";
+  "w-full rounded-sm border border-ink/35 bg-paper px-3 py-2 text-base aria-invalid:border-ink";
 
 export default function FeedbackForm() {
   const [state, action, pending] = useActionState(sendFeedback, INITIAL);
@@ -72,8 +72,8 @@ export default function FeedbackForm() {
 
   return (
     <form action={action} ref={formRef} onReset={(event) => event.preventDefault()}>
-      <fieldset disabled={pending} className="grid min-w-0 gap-x-5 gap-y-5 sm:grid-cols-2">
-        <legend className="mb-4 text-sm text-ink/70">* Required fields</legend>
+      <fieldset disabled={pending} className="grid min-w-0 gap-x-5 gap-y-4 sm:grid-cols-2">
+        <legend className="mb-3 text-sm text-ink/70">* Required fields</legend>
         <div hidden>
           <label>
             Leave this field empty
@@ -94,10 +94,10 @@ export default function FeedbackForm() {
           <FeedbackSelect {...inputProps("referral")} options={REFERRAL_OPTIONS} />
         </Field>
         <Field id={`${id}-wentWell`} label="What went well?" error={errors?.wentWell} wide>
-          <textarea {...inputProps("wentWell")} rows={3} maxLength={FEEDBACK_LIMITS.wentWell} className={`${CONTROL} resize-y`} />
+          <textarea {...inputProps("wentWell")} rows={3} maxLength={FEEDBACK_LIMITS.wentWell} className={`${CONTROL} resize-y leading-5`} />
         </Field>
         <Field id={`${id}-couldImprove`} label="What could be better?" error={errors?.couldImprove} wide>
-          <textarea {...inputProps("couldImprove")} rows={3} maxLength={FEEDBACK_LIMITS.couldImprove} className={`${CONTROL} resize-y`} />
+          <textarea {...inputProps("couldImprove")} rows={3} maxLength={FEEDBACK_LIMITS.couldImprove} className={`${CONTROL} resize-y leading-5`} />
         </Field>
 
         <label className="flex items-start gap-3 text-sm leading-relaxed sm:col-span-2">
@@ -151,7 +151,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div className={`flex min-w-0 flex-col gap-2${wide ? " sm:col-span-2" : ""}`}>
+    <div className={`flex min-w-0 flex-col gap-1.5${wide ? " sm:col-span-2" : ""}`}>
       <label htmlFor={id} className="text-sm font-semibold">
         {label}{required && <span aria-hidden="true"> *</span>}
       </label>

@@ -14,9 +14,9 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   if (isFeedback) {
     return (
       <div className="flex min-h-svh flex-col bg-paper scheme-light">
-        <header>
+        <header className="border-b border-ink/10">
           <div className="container-page">
-            <div className="mx-auto flex h-16 max-w-5xl items-center">
+            <div className="mx-auto flex h-14 max-w-5xl items-center">
               <Link href="/" aria-label="ROSMOX home" className="rounded-sm py-2">
                 <Logo tone="light" />
               </Link>
