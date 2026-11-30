@@ -5,14 +5,15 @@ import FeedbackForm from "@/components/FeedbackForm";
 import { IconMail } from "@/components/icons";
 import { SITE } from "@/lib/site";
 
+const TITLE = "How did we do?";
 const DESCRIPTION = "Share a few words about your experience working with ROSMOX.";
 
 export const metadata: Metadata = {
-  title: "Client feedback",
+  title: TITLE,
   description: DESCRIPTION,
   robots: { index: false },
-  openGraph: { url: "/feedback", title: "Client feedback — ROSMOX", description: DESCRIPTION },
-  twitter: { title: "Client feedback — ROSMOX", description: DESCRIPTION },
+  openGraph: { url: "/feedback", title: `${TITLE} — ROSMOX`, description: DESCRIPTION },
+  twitter: { title: `${TITLE} — ROSMOX`, description: DESCRIPTION },
 };
 
 export default function FeedbackPage() {
@@ -21,7 +22,7 @@ export default function FeedbackPage() {
       <div className="container-page">
         <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-3 lg:gap-16">
           <div className="min-w-0 lg:col-span-2">
-            <h1 className="font-display text-h3 font-semibold">Client feedback</h1>
+            <h1 className="font-display text-h3 font-semibold">{TITLE}</h1>
             <p className="mt-2 text-base text-ink/70">
               Tell us about your experience working with ROSMOX.
             </p>
