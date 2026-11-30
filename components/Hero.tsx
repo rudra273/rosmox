@@ -270,9 +270,9 @@ export default function Hero() {
                   {/* Copy column */}
                   <div className={isFullWidth ? "" : "min-w-0 lg:col-span-6"}>
                     <h1
-                      className={`font-display font-semibold tracking-tight ${
-                        isWorkflow ? "text-display text-balance" : isFullWidth ? "text-hero" : "text-display"
-                      }`}
+                      className={`font-display text-hero-mobile font-semibold tracking-tight ${
+                        isFullWidth ? "lg:text-hero" : "lg:text-display"
+                      } ${isWorkflow ? "text-balance" : ""}`}
                     >
                       {slide.headline.map((line) => (
                         <span key={line} className={hasVideoBackground ? "lg:block" : "block"}>
@@ -282,12 +282,12 @@ export default function Hero() {
                     </h1>
 
                     <p
-                      className={`${
+                      className={`text-sm max-lg:leading-relaxed ${
                         isWorkflow
-                          ? "mt-3 max-w-md text-base leading-relaxed"
+                          ? "mt-3 max-w-md lg:text-base lg:leading-relaxed"
                           : hasVideoBackground
-                            ? "mt-4 max-w-lg text-lead"
-                            : `mt-6 text-lead ${isFullWidth ? "max-w-2xl" : "max-w-xl"}`
+                            ? "mt-4 max-w-lg lg:text-lead"
+                            : `mt-6 lg:text-lead ${isFullWidth ? "max-w-2xl" : "max-w-xl"}`
                       } ${leadColor}`}
                     >
                       {slide.lead}
