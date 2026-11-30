@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function FeedbackPage() {
   return (
-    <section data-theme="light" className="bg-paper py-6 text-ink md:py-8">
+    <section data-theme="light" className="py-6 text-ink md:py-8">
       <div className="container-page">
         <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-3 lg:gap-16">
           <div className="min-w-0 lg:col-span-2">

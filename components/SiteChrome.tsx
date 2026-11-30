@@ -13,7 +13,10 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
   if (isFeedback) {
     return (
-      <div className="flex min-h-svh flex-col bg-paper scheme-light">
+      <div
+        className="flex min-h-svh flex-col scheme-light"
+        style={{ background: 'var(--color-paper) url("/backgrounds/sculpted-x.webp") 80% center / cover no-repeat' }}
+      >
         <header className="border-b border-ink/10">
           <div className="container-page">
             <div className="mx-auto flex h-14 max-w-5xl items-center">
@@ -23,7 +26,9 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
             </div>
           </div>
         </header>
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
       </div>
     );
   }
