@@ -25,12 +25,11 @@ export async function sendFeedback(
   const project = read("project");
   const satisfaction = read("satisfaction");
   const referral = read("referral");
-  const wentWell = read("wentWell");
-  const couldImprove = read("couldImprove");
+  const highlight = read("highlight");
   const mayPublish = formData.get("mayPublish") === "yes";
   const errors: FeedbackErrors = {};
 
-  const textFields = { name, project, wentWell, couldImprove };
+  const textFields = { name, project, highlight };
   for (const field of Object.keys(textFields) as (keyof typeof textFields)[]) {
     const limit = FEEDBACK_LIMITS[field];
     if (textFields[field].length > limit) errors[field] = `Use ${limit} characters or fewer.`;
@@ -58,11 +57,8 @@ export async function sendFeedback(
     `Overall experience: ${satisfaction}`,
     `Would refer us: ${referral || "Not answered"}`,
     "",
-    "What went well?",
-    wentWell || "Not answered",
-    "",
-    "What could be better?",
-    couldImprove || "Not answered",
+    "What stood out to you?",
+    highlight || "Not answered",
   ].join("\n");
 
   try {

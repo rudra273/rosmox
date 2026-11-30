@@ -1,8 +1,7 @@
 export const FEEDBACK_LIMITS = {
   name: 80,
   project: 120,
-  wentWell: 1000,
-  couldImprove: 1000,
+  highlight: 1000,
 } as const;
 
 export const SATISFACTION_OPTIONS = ["Very happy", "Happy", "Neutral", "Unhappy", "Very unhappy"] as const;

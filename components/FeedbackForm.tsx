@@ -20,11 +20,10 @@ const EMPTY_FIELDS: Record<FeedbackField, string> = {
   project: "",
   satisfaction: "",
   referral: "",
-  wentWell: "",
-  couldImprove: "",
+  highlight: "",
 };
 const CONTROL =
-  "w-full rounded-sm border border-ink/35 bg-paper px-3 py-2 text-base aria-invalid:border-ink";
+  "w-full rounded-sm border border-ink/35 bg-paper px-3 py-2 text-base placeholder:text-ink/60 aria-invalid:border-ink";
 
 export default function FeedbackForm() {
   const [state, action, pending] = useActionState(sendFeedback, INITIAL);
@@ -82,22 +81,25 @@ export default function FeedbackForm() {
         </div>
 
         <Field id={`${id}-name`} label="Your name" error={errors?.name} required>
-          <input {...inputProps("name")} required autoComplete="name" maxLength={FEEDBACK_LIMITS.name} className={CONTROL} />
+          <input {...inputProps("name")} required autoComplete="name" placeholder="Alex Morgan" maxLength={FEEDBACK_LIMITS.name} className={CONTROL} />
         </Field>
-        <Field id={`${id}-project`} label="Project / company" error={errors?.project}>
-          <input {...inputProps("project")} maxLength={FEEDBACK_LIMITS.project} className={CONTROL} />
+        <Field id={`${id}-project`} label="Project or company name" error={errors?.project}>
+          <input {...inputProps("project")} placeholder="Northline Studio" maxLength={FEEDBACK_LIMITS.project} className={CONTROL} />
         </Field>
         <Field id={`${id}-satisfaction`} label="Overall, how was it?" error={errors?.satisfaction} required>
-          <FeedbackSelect {...inputProps("satisfaction")} options={SATISFACTION_OPTIONS} required />
+          <FeedbackSelect {...inputProps("satisfaction")} prompt="Select a rating" options={SATISFACTION_OPTIONS} required />
         </Field>
         <Field id={`${id}-referral`} label="Would you refer us?" error={errors?.referral}>
-          <FeedbackSelect {...inputProps("referral")} options={REFERRAL_OPTIONS} />
+          <FeedbackSelect {...inputProps("referral")} prompt="Select an answer" options={REFERRAL_OPTIONS} />
         </Field>
-        <Field id={`${id}-wentWell`} label="What went well?" error={errors?.wentWell} wide>
-          <textarea {...inputProps("wentWell")} rows={3} maxLength={FEEDBACK_LIMITS.wentWell} className={`${CONTROL} resize-y leading-5`} />
-        </Field>
-        <Field id={`${id}-couldImprove`} label="What could be better?" error={errors?.couldImprove} wide>
-          <textarea {...inputProps("couldImprove")} rows={3} maxLength={FEEDBACK_LIMITS.couldImprove} className={`${CONTROL} resize-y leading-5`} />
+        <Field id={`${id}-highlight`} label="What stood out to you?" error={errors?.highlight} wide>
+          <textarea
+            {...inputProps("highlight")}
+            rows={3}
+            placeholder="I appreciated…"
+            maxLength={FEEDBACK_LIMITS.highlight}
+            className={`${CONTROL} resize-y leading-5`}
+          />
         </Field>
 
         <label className="flex items-start gap-3 text-sm leading-relaxed sm:col-span-2">
@@ -161,12 +163,12 @@ function Field({
   );
 }
 
-function FeedbackSelect({ options, ...props }: ComponentProps<"select"> & { options: readonly string[] }) {
+function FeedbackSelect({ options, prompt, ...props }: ComponentProps<"select"> & { options: readonly string[]; prompt: string }) {
   return (
     <div className="relative">
-      <select {...props} className={`${CONTROL} appearance-none pr-9`}>
-        <option value="">Select an option</option>
-        {options.map((option) => <option key={option}>{option}</option>)}
+      <select {...props} className={`${CONTROL} appearance-none pr-9 ${props.value ? "text-ink" : "text-ink/60"}`}>
+        <option value="">{prompt}</option>
+        {options.map((option) => <option key={option} className="text-ink">{option}</option>)}
       </select>
       <IconChevronDown className="pointer-events-none absolute inset-y-0 right-3 my-auto size-4 text-ink/70" />
     </div>
