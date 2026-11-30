@@ -29,6 +29,10 @@ Copy `.env.example` to `.env.local`. The contact form sends through [Brevo](http
 
 **Security headers** (CSP, HSTS, nosniff, frame-ancestors, referrer + permissions policy) are set in `next.config.ts` for production builds only. The CSP keeps `'unsafe-inline'` for scripts on purpose — see the note in `next.config.ts`.
 
+### Client feedback
+
+Share `/feedback` directly with clients. The form uses `BREVO_API_KEY` and the verified sender in `CONTACT_FROM_EMAIL` to send written feedback to `success@rosmox.com`.
+
 ### Orbit AI content reports
 
 Orbit sends confirmed reports to `POST /api/orbit/reports`. The route validates the report, sends a plain-text email using Brevo, and returns a report ID after Brevo accepts the request. Brevo deduplicates retries with the same report ID during its 30-minute idempotency window.

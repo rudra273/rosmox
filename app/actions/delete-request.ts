@@ -1,5 +1,6 @@
 "use server";
 
+import { parseSender } from "@/lib/brevo";
 import { MIN_FILL_MS } from "@/lib/contact";
 import {
   DELETE_REQUEST_TO,
@@ -17,14 +18,6 @@ import { SITE } from "@/lib/site";
    On any failure the form shows a mail-app fallback, so a request
    is never silently dropped.
    ────────────────────────────────────────────────────────── */
-
-function parseSender(raw: string, fallbackName: string): { name: string; email: string } {
-  const match = raw.match(/^(.*)<([^>]+)>$/);
-  if (match) {
-    return { name: match[1].trim().replace(/^"|"$/g, "") || fallbackName, email: match[2].trim() };
-  }
-  return { name: fallbackName, email: raw.trim() };
-}
 
 function parseEmailList(raw: string | undefined, exclude: string): { email: string }[] {
   if (!raw) return [];
