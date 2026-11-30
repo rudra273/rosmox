@@ -3,9 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import Providers from "@/components/Providers";
+import SiteChrome from "@/components/SiteChrome";
 import { SITE } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -78,11 +77,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <Navbar />
-          <main id="main" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
+          <SiteChrome>{children}</SiteChrome>
         </Providers>
         {/* Cookieless, aggregated (see /privacy). Rendered only on
             Vercel builds — the /_vercel/* scripts don't exist anywhere

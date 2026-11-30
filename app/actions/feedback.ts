@@ -1,7 +1,14 @@
 "use server";
 
 import { parseSender } from "@/lib/brevo";
-import { FEEDBACK_LIMITS, type FeedbackState } from "@/lib/feedback";
+import {
+  FEEDBACK_LIMITS,
+  REFERRAL_OPTIONS,
+  SATISFACTION_OPTIONS,
+  type FeedbackErrors,
+  type FeedbackField,
+  type FeedbackState,
+} from "@/lib/feedback";
 import { SITE } from "@/lib/site";
 
 export async function sendFeedback(
@@ -10,18 +17,30 @@ export async function sendFeedback(
 ): Promise<FeedbackState> {
   if (formData.getAll("_gotcha").some(Boolean)) return { status: "unavailable" };
 
-  const rawComment = formData.get("comment");
-  const rawNameOrProject = formData.get("nameOrProject");
-  const comment = typeof rawComment === "string" ? rawComment.trim() : "";
-  const nameOrProject = typeof rawNameOrProject === "string" ? rawNameOrProject.trim() : "";
-  const errors: Partial<Record<keyof typeof FEEDBACK_LIMITS, string>> = {};
+  const read = (field: FeedbackField) => {
+    const value = formData.get(field);
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const name = read("name");
+  const project = read("project");
+  const satisfaction = read("satisfaction");
+  const referral = read("referral");
+  const wentWell = read("wentWell");
+  const couldImprove = read("couldImprove");
+  const mayPublish = formData.get("mayPublish") === "yes";
+  const errors: FeedbackErrors = {};
 
-  if (!comment) errors.comment = "Enter your feedback.";
-  else if (comment.length > FEEDBACK_LIMITS.comment) {
-    errors.comment = `Use ${FEEDBACK_LIMITS.comment} characters or fewer.`;
+  const textFields = { name, project, wentWell, couldImprove };
+  for (const field of Object.keys(textFields) as (keyof typeof textFields)[]) {
+    const limit = FEEDBACK_LIMITS[field];
+    if (textFields[field].length > limit) errors[field] = `Use ${limit} characters or fewer.`;
   }
-  if (nameOrProject.length > FEEDBACK_LIMITS.nameOrProject) {
-    errors.nameOrProject = `Use ${FEEDBACK_LIMITS.nameOrProject} characters or fewer.`;
+  if (!name) errors.name = "Enter your name.";
+  if (!SATISFACTION_OPTIONS.some((option) => option === satisfaction)) {
+    errors.satisfaction = "Choose an overall rating.";
+  }
+  if (referral && !REFERRAL_OPTIONS.some((option) => option === referral)) {
+    errors.referral = "Choose Yes, Maybe, or No.";
   }
   if (Object.keys(errors).length) return { status: "invalid", errors };
 
@@ -32,7 +51,19 @@ export async function sendFeedback(
   }
 
   const sender = parseSender(process.env.CONTACT_FROM_EMAIL ?? SITE.email, "ROSMOX Website");
-  const textContent = nameOrProject ? `Name or project: ${nameOrProject}\n\n${comment}` : comment;
+  const textContent = [
+    `Permission to publish feedback on the ROSMOX website: ${mayPublish ? "Yes" : "No"}`,
+    `Name: ${name}`,
+    `Project / company: ${project || "Not provided"}`,
+    `Overall experience: ${satisfaction}`,
+    `Would refer us: ${referral || "Not answered"}`,
+    "",
+    "What went well?",
+    wentWell || "Not answered",
+    "",
+    "What could be better?",
+    couldImprove || "Not answered",
+  ].join("\n");
 
   try {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", {

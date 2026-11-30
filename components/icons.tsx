@@ -145,6 +145,14 @@ export const PRINCIPLE_ICONS: Record<PrincipleSlug, (p: IconProps) => ReactEleme
 
 /* ── UI glyphs ── */
 
+export function IconCheck(props: IconProps) {
+  return (
+    <Base {...props}>
+      <path d="m5 12 4 4L19 6" />
+    </Base>
+  );
+}
+
 /** → used in buttons/links; slides on hover via group-hover */
 export function IconArrowRight(props: IconProps) {
   return (

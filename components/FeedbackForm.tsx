@@ -1,108 +1,174 @@
 "use client";
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
+import type { ChangeEvent, ComponentProps, ReactNode } from "react";
 
 import { sendFeedback } from "@/app/actions/feedback";
-import { FEEDBACK_LIMITS, type FeedbackState } from "@/lib/feedback";
+import { IconCheck, IconChevronDown } from "@/components/icons";
+import {
+  FEEDBACK_LIMITS,
+  REFERRAL_OPTIONS,
+  SATISFACTION_OPTIONS,
+  type FeedbackField,
+  type FeedbackState,
+} from "@/lib/feedback";
 import { SITE } from "@/lib/site";
 
 const INITIAL: FeedbackState = { status: "idle" };
-const CONTROL = "w-full rounded-sm border border-ink/45 bg-paper px-4 py-3 text-base";
+const EMPTY_FIELDS: Record<FeedbackField, string> = {
+  name: "",
+  project: "",
+  satisfaction: "",
+  referral: "",
+  wentWell: "",
+  couldImprove: "",
+};
+const CONTROL =
+  "w-full rounded-sm border border-ink/35 bg-paper px-3 py-2.5 text-base aria-invalid:border-ink";
 
 export default function FeedbackForm() {
   const [state, action, pending] = useActionState(sendFeedback, INITIAL);
-  const [comment, setComment] = useState("");
-  const [nameOrProject, setNameOrProject] = useState("");
+  const [values, setValues] = useState(EMPTY_FIELDS);
+  const [mayPublish, setMayPublish] = useState(false);
   const id = useId();
-  const commentRef = useRef<HTMLTextAreaElement>(null);
-  const nameOrProjectRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
   const errors = state.status === "invalid" ? state.errors : undefined;
 
   useEffect(() => {
     if (state.status === "success") successRef.current?.focus();
     if (state.status === "invalid") {
-      const firstInvalidField = state.errors.comment ? commentRef : nameOrProjectRef;
-      firstInvalidField.current?.focus();
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     }
   }, [state]);
 
+  function inputProps(name: FeedbackField) {
+    return {
+      id: `${id}-${name}`,
+      name,
+      value: values[name],
+      onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+        const { value } = event.currentTarget;
+        setValues((current) => ({ ...current, [name]: value }));
+      },
+      "aria-invalid": !!errors?.[name],
+      "aria-describedby": errors?.[name] ? `${id}-${name}-error` : undefined,
+    };
+  }
+
   if (state.status === "success") {
     return (
-      <div className="py-4">
-        <h2 ref={successRef} tabIndex={-1} className="font-display text-h3 font-semibold">
-          Thank you for your feedback.
-        </h2>
-        <p className="mt-3 text-base text-ink/70">Your message was sent to the ROSMOX team.</p>
+      <div className="flex items-start gap-3">
+        <IconCheck className="mt-1 size-5 shrink-0 text-primary-ink" />
+        <div>
+          <h2 ref={successRef} tabIndex={-1} className="font-display text-h3 font-semibold outline-none">
+            Thank you for your feedback.
+          </h2>
+          <p className="mt-2 text-ink/70">Your response was sent to the ROSMOX team.</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <form action={action} className="flex flex-col gap-6">
-      <div hidden>
-        <label>
-          Leave this field empty
-          <input name="_gotcha" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
+    <form action={action} ref={formRef} onReset={(event) => event.preventDefault()}>
+      <fieldset disabled={pending} className="grid min-w-0 gap-x-5 gap-y-5 sm:grid-cols-2">
+        <legend className="mb-4 text-sm text-ink/70">* Required fields</legend>
+        <div hidden>
+          <label>
+            Leave this field empty
+            <input name="_gotcha" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-comment`} className="font-semibold">Your feedback</label>
-        <textarea
-          ref={commentRef}
-          id={`${id}-comment`}
-          name="comment"
-          rows={5}
-          required
-          maxLength={FEEDBACK_LIMITS.comment}
-          value={comment}
-          onChange={(event) => setComment(event.target.value)}
-          readOnly={pending}
-          aria-invalid={!!errors?.comment}
-          aria-describedby={errors?.comment ? `${id}-comment-error` : undefined}
-          className={`${CONTROL} resize-y`}
-        />
-        {errors?.comment && <p id={`${id}-comment-error`} className="text-sm">{errors.comment}</p>}
-      </div>
+        <Field id={`${id}-name`} label="Your name" error={errors?.name} required>
+          <input {...inputProps("name")} required autoComplete="name" maxLength={FEEDBACK_LIMITS.name} className={CONTROL} />
+        </Field>
+        <Field id={`${id}-project`} label="Project / company" error={errors?.project}>
+          <input {...inputProps("project")} maxLength={FEEDBACK_LIMITS.project} className={CONTROL} />
+        </Field>
+        <Field id={`${id}-satisfaction`} label="Overall, how was it?" error={errors?.satisfaction} required>
+          <FeedbackSelect {...inputProps("satisfaction")} options={SATISFACTION_OPTIONS} required />
+        </Field>
+        <Field id={`${id}-referral`} label="Would you refer us?" error={errors?.referral}>
+          <FeedbackSelect {...inputProps("referral")} options={REFERRAL_OPTIONS} />
+        </Field>
+        <Field id={`${id}-wentWell`} label="What went well?" error={errors?.wentWell} wide>
+          <textarea {...inputProps("wentWell")} rows={3} maxLength={FEEDBACK_LIMITS.wentWell} className={`${CONTROL} resize-y`} />
+        </Field>
+        <Field id={`${id}-couldImprove`} label="What could be better?" error={errors?.couldImprove} wide>
+          <textarea {...inputProps("couldImprove")} rows={3} maxLength={FEEDBACK_LIMITS.couldImprove} className={`${CONTROL} resize-y`} />
+        </Field>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-name`} className="font-semibold">
-          Name or project <span className="font-normal text-ink/65">(optional)</span>
+        <label className="flex items-start gap-3 text-sm leading-relaxed sm:col-span-2">
+          <input
+            type="checkbox"
+            name="mayPublish"
+            value="yes"
+            checked={mayPublish}
+            onChange={(event) => setMayPublish(event.currentTarget.checked)}
+            className="mt-0.5 size-4 shrink-0 accent-primary-ink"
+          />
+          <span>ROSMOX may publish my feedback on its website. <span className="text-ink/70">(optional)</span></span>
         </label>
-        <input
-          ref={nameOrProjectRef}
-          id={`${id}-name`}
-          name="nameOrProject"
-          maxLength={FEEDBACK_LIMITS.nameOrProject}
-          value={nameOrProject}
-          onChange={(event) => setNameOrProject(event.target.value)}
-          readOnly={pending}
-          aria-invalid={!!errors?.nameOrProject}
-          aria-describedby={errors?.nameOrProject ? `${id}-name-error` : undefined}
-          className={CONTROL}
-        />
-        {errors?.nameOrProject && (
-          <p id={`${id}-name-error`} className="text-sm">{errors.nameOrProject}</p>
+
+        {state.status === "unavailable" && (
+          <p role="alert" className="text-sm sm:col-span-2">
+            We couldn&apos;t send your feedback. Please try again or email{" "}
+            <a className="text-primary-ink underline" href={`mailto:${SITE.successEmail}`}>
+              {SITE.successEmail}
+            </a>.
+          </p>
         )}
-      </div>
 
-      {state.status === "unavailable" && (
-        <p role="alert" className="rounded-sm border border-ink/15 bg-paper-2 px-4 py-3 text-sm">
-          We couldn&apos;t send your feedback. Please try again or email{" "}
-          <a className="text-primary-ink underline" href={`mailto:${SITE.successEmail}`}>
-            {SITE.successEmail}
-          </a>.
-        </p>
-      )}
-
-      <button
-        type="submit"
-        disabled={pending}
-        className="btn-fx btn-fx-on-primary inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 font-semibold text-ink disabled:opacity-70 sm:self-start"
-      >
-        {pending ? "Sending…" : "Send feedback"}
-      </button>
+        <div className="sm:col-span-2">
+          <button
+            type="submit"
+            disabled={pending}
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-sm bg-primary-ink px-5 py-2 font-semibold text-paper disabled:opacity-70 sm:w-auto"
+          >
+            {pending ? "Sending…" : "Send feedback"}
+          </button>
+        </div>
+      </fieldset>
     </form>
+  );
+}
+
+function Field({
+  id,
+  label,
+  error,
+  required,
+  wide,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  required?: boolean;
+  wide?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`flex min-w-0 flex-col gap-2${wide ? " sm:col-span-2" : ""}`}>
+      <label htmlFor={id} className="text-sm font-semibold">
+        {label}{required && <span aria-hidden="true"> *</span>}
+      </label>
+      {children}
+      {error && <p id={`${id}-error`} className="text-sm">{error}</p>}
+    </div>
+  );
+}
+
+function FeedbackSelect({ options, ...props }: ComponentProps<"select"> & { options: readonly string[] }) {
+  return (
+    <div className="relative">
+      <select {...props} className={`${CONTROL} appearance-none pr-9`}>
+        <option value="">Select an option</option>
+        {options.map((option) => <option key={option}>{option}</option>)}
+      </select>
+      <IconChevronDown className="pointer-events-none absolute inset-y-0 right-3 my-auto size-4 text-ink/70" />
+    </div>
   );
 }
