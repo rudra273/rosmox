@@ -209,9 +209,7 @@ export default function Hero() {
   };
 
   const leadColor = hasVideoBackground ? "text-paper/85" : isDark ? "text-white/65" : "text-ink/65";
-  const controlClass = `grid size-10 shrink-0 place-items-center rounded-full border shadow-sm backdrop-blur-xl hover:bg-current/10 ${isDark
-    ? "border-paper/20 bg-paper/10 text-paper"
-    : "border-ink/15 bg-paper/70 text-ink"}`;
+  const controlClass = "hero-slide-control grid size-10 shrink-0 place-items-center rounded-lg";
   const primaryBtn = isDark
     ? "bg-white text-ink hover:bg-white/90"
     : "bg-ink text-white hover:bg-ink/90";

@@ -18,6 +18,7 @@ export const DURATION = {
   base: 0.25,
   slow: 0.45,
   reveal: 0.7,
+  emphasis: 0.9,
 } as const;
 
 export const SPRING = {

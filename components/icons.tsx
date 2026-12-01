@@ -90,17 +90,8 @@ export const SERVICE_ICONS: Record<ServiceSlug, (p: IconProps) => ReactElement> 
 };
 
 /* ── About principles (lib/about.ts) ──
-   01 quality → badge check · 02 data → shield ·
-   03 clarity → document · 04 support → life buoy */
-
-function IconQuality(props: IconProps) {
-  return (
-    <Base {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m8.5 12 2.5 2.5 4.5-5" />
-    </Base>
-  );
-}
+   01 Applied AI → IconAI · 02 Data Security → shield ·
+   03 Delivery Commitment → document · 04 Long-Term Support → life buoy */
 
 function IconShield(props: IconProps) {
   return (
@@ -137,7 +128,7 @@ function IconSupport(props: IconProps) {
 }
 
 export const PRINCIPLE_ICONS: Record<PrincipleSlug, (p: IconProps) => ReactElement> = {
-  quality: IconQuality,
+  quality: IconAI,
   "data-care": IconShield,
   clarity: IconDocument,
   support: IconSupport,
