@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { IconArrowRight } from "@/components/icons";
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { STAGGER } from "@/lib/motion";
@@ -24,12 +23,9 @@ export default function SolutionsOverview() {
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Reveal>
-              <Eyebrow tone="light">Business Solutions</Eyebrow>
-            </Reveal>
             <RevealText
               text="Practical systems for everyday business operations."
-              className="mt-4 max-w-2xl font-display text-h2 font-semibold text-ink"
+              className="max-w-2xl font-display text-h2 font-semibold text-ink"
             />
           </div>
           <Reveal delay={0.08} className="lg:col-span-5 lg:flex lg:justify-end">

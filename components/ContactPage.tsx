@@ -1,6 +1,5 @@
 import ContactForm from "@/components/ContactForm";
 import { IconArrowUpRight } from "@/components/icons";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import { cssDelay } from "@/lib/motion";
 import { SITE } from "@/lib/site";
@@ -32,8 +31,7 @@ export default function ContactPage() {
 
         <div className="container-page relative pb-20 pt-32 md:pb-28 md:pt-40">
           {/* above-the-fold copy uses CSS first-paint reveals */}
-          <Eyebrow className="reveal-rise">Contact</Eyebrow>
-          <h1 className="mt-6 max-w-4xl font-display text-display font-semibold text-white">
+          <h1 className="max-w-4xl font-display text-display font-semibold text-white">
             <span className="line-mask">
               <span className="line" style={cssDelay(80)}>
                 Let&apos;s build what&apos;s next.

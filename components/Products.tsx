@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { IconArrowRight, IconMobile } from "@/components/icons";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { PRODUCTS, type Product } from "@/lib/products";
@@ -24,12 +23,9 @@ export default function Products() {
   return (
     <section id="products" data-theme="light" className="relative bg-paper text-ink">
       <div className="container-page section-y">
-        <Reveal>
-          <Eyebrow tone="light">Products</Eyebrow>
-        </Reveal>
         <RevealText
           text="Making AI products for everyday work."
-          className="mt-5 max-w-3xl font-display text-h2 font-semibold"
+          className="max-w-3xl font-display text-h2 font-semibold"
         />
         <Reveal as="p" delay={0.1} className="mt-5 max-w-xl text-lead text-ink/60">
           Focused solutions for real businesses, designed and built by ROSMOX.

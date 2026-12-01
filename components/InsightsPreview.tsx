@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { IconArrowRight } from "@/components/icons";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { BLOG_POSTS } from "@/lib/blog";
@@ -22,12 +21,9 @@ export default function InsightsPreview() {
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Reveal>
-              <Eyebrow tone="light">Insights</Eyebrow>
-            </Reveal>
             <RevealText
               text="Perspectives on operations and practical AI."
-              className="mt-4 max-w-2xl font-display text-h2 font-semibold text-ink"
+              className="max-w-2xl font-display text-h2 font-semibold text-ink"
             />
           </div>
           <Reveal delay={0.08} className="lg:col-span-5 lg:flex lg:justify-end">

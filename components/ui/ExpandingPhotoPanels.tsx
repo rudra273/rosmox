@@ -90,8 +90,8 @@ export default function ExpandingPhotoPanels({
               <h3
                 className={`font-display font-semibold leading-snug tracking-tight transition-all duration-300 ${
                   isActive
-                    ? "max-w-lg text-2xl lg:text-3xl"
-                    : "text-xl lg:text-xl"
+                    ? "max-w-lg text-xl lg:text-2xl"
+                    : "text-lg"
                 }`}
               >
                 {item.title}

@@ -6,7 +6,6 @@ import { m, useInView } from "framer-motion";
 
 import { IconArrowRight } from "@/components/icons";
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { cssDelay, EASE_OUT, STAGGER, VIEWPORT } from "@/lib/motion";
@@ -52,9 +51,7 @@ export default function SolutionsPage() {
 
         <div className="container-page relative pb-20 pt-32 md:pb-28 md:pt-40">
           {/* above-the-fold copy uses CSS first-paint reveals */}
-          <Eyebrow className="reveal-rise">{SOLUTIONS_HERO.eyebrow}</Eyebrow>
-
-          <h1 className="mt-6 max-w-4xl font-display text-display font-semibold text-white">
+          <h1 className="max-w-4xl font-display text-display font-semibold text-white">
             <span className="line-mask">
               <span className="line" style={cssDelay(80)}>
                 {SOLUTIONS_HERO.headline}
@@ -129,12 +126,9 @@ export default function SolutionsPage() {
       {/* ── 2. Core Business Solutions (light) ── */}
       <section data-theme="light" className="section-y bg-paper text-ink">
         <div className="container-page">
-          <Reveal>
-            <Eyebrow tone="light">Our Solutions</Eyebrow>
-          </Reveal>
           <RevealText
             text="Get found. Get organised. Stay connected."
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold"
+            className="max-w-3xl font-display text-h2 font-semibold"
           />
           <Reveal
             as="p"
@@ -239,12 +233,9 @@ export default function SolutionsPage() {
       {/* ── 3. Better Together — Connected System (dark) ── */}
       <section data-theme="dark" className="section-y bg-ink text-white">
         <div className="container-page">
-          <Reveal>
-            <Eyebrow>Better Together</Eyebrow>
-          </Reveal>
           <RevealText
             text="One connected system, not five separate tools."
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold text-white"
+            className="max-w-3xl font-display text-h2 font-semibold text-white"
           />
           <Reveal
             as="p"
@@ -331,12 +322,9 @@ export default function SolutionsPage() {
         className="section-y scroll-mt-20 bg-paper text-ink"
       >
         <div className="container-page">
-          <Reveal>
-            <Eyebrow tone="light">Solutions by Industry</Eyebrow>
-          </Reveal>
           <RevealText
             text="What we’d build for a business like yours."
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold"
+            className="max-w-3xl font-display text-h2 font-semibold"
           />
           <Reveal
             as="p"
@@ -450,12 +438,9 @@ export default function SolutionsPage() {
         />
 
         <div className="container-page relative">
-          <Reveal>
-            <Eyebrow>How we work with you</Eyebrow>
-          </Reveal>
           <RevealText
             text="Simple steps. No surprises."
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold text-white"
+            className="max-w-3xl font-display text-h2 font-semibold text-white"
           />
 
           <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

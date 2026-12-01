@@ -3,8 +3,6 @@
 import { useId, useState } from "react";
 
 import { IconArrowUpRight } from "@/components/icons";
-import Eyebrow from "@/components/ui/Eyebrow";
-import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { FAQ } from "@/lib/faq";
 import { SITE } from "@/lib/site";
@@ -41,11 +39,7 @@ export default function Faq() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Reveal>
-        <Eyebrow tone="light">FAQ</Eyebrow>
-      </Reveal>
-
-      <div className="mt-6 rounded-lg border border-ink/10 bg-paper-2 p-6 md:p-8 lg:p-12">
+      <div className="rounded-lg border border-ink/10 bg-paper-2 p-6 md:p-8 lg:p-12">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* ── Left — heading + direct line ── */}
           <div className="flex flex-col">

@@ -7,7 +7,6 @@ import { m } from "framer-motion";
 import Button from "@/components/ui/Button";
 import GooglePlayDownload from "@/components/ui/GooglePlayDownload";
 import { IconMobile } from "@/components/icons";
-import Eyebrow from "@/components/ui/Eyebrow";
 import RevealText from "@/components/ui/RevealText";
 import { cssDelay, DURATION, EASE_OUT, STAGGER, VIEWPORT } from "@/lib/motion";
 import type { Product } from "@/lib/products";
@@ -171,10 +170,9 @@ export default function ProductDetail({ product }: { product: Product }) {
         <div className={CONTAINER}>
           <div className="grid gap-10 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-16">
             <div>
-              <Eyebrow tone="light">Overview</Eyebrow>
               <RevealText
                 text={`What ${name} is.`}
-                className="mt-5 font-display text-h3 font-semibold"
+                className="font-display text-h3 font-semibold"
               />
             </div>
 
@@ -199,10 +197,9 @@ export default function ProductDetail({ product }: { product: Product }) {
       {/* ── 4. Features grid (dark) ── */}
       <section data-theme="dark" className="section-y bg-ink">
         <div className={CONTAINER}>
-          <Eyebrow>Features</Eyebrow>
           <RevealText
             text="Everything you get."
-            className="mt-5 max-w-2xl font-display text-h2 font-semibold text-white"
+            className="max-w-2xl font-display text-h2 font-semibold text-white"
           />
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -267,10 +264,9 @@ export default function ProductDetail({ product }: { product: Product }) {
       {gallery.length > 0 && (
         <section data-theme="dark" className="bg-ink py-20 lg:py-28">
           <div className={CONTAINER}>
-            <Eyebrow>Inside the app</Eyebrow>
             <RevealText
               text={`A closer look at ${name}.`}
-              className="mt-5 max-w-3xl font-display text-h2 font-semibold text-white"
+              className="max-w-3xl font-display text-h2 font-semibold text-white"
             />
             <div
               className={

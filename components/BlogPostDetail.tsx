@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { IconArrowRight } from "@/components/icons";
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
@@ -116,10 +115,9 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
           {/* Executive overview */}
           <div className="grid gap-8 pb-12 lg:grid-cols-12 lg:gap-10 lg:pb-16">
             <Reveal className="lg:col-span-4">
-              <Eyebrow tone="light">Overview</Eyebrow>
-              <p className="mt-4 font-mono text-label text-ink/55">
-                THE OPERATIONAL SHIFT
-              </p>
+              <h2 className="font-display text-h3 font-semibold text-ink">
+                Overview
+              </h2>
             </Reveal>
 
             <div className="space-y-5 lg:col-span-8">
@@ -227,12 +225,9 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
         className="section-y relative overflow-clip border-t border-white/10 bg-ink text-white"
       >
         <div className="container-page">
-          <Reveal>
-            <Eyebrow>Related Capabilities</Eyebrow>
-          </Reveal>
           <RevealText
             text="Where we help businesses put these ideas to work."
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold"
+            className="max-w-3xl font-display text-h2 font-semibold"
           />
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -294,7 +289,9 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
           {otherPosts.length > 0 && (
             <div className="mt-16 border-t border-white/10 pt-14">
               <Reveal>
-                <Eyebrow>More Perspectives</Eyebrow>
+                <h2 className="font-display text-h3 font-semibold text-white">
+                  More perspectives
+                </h2>
               </Reveal>
               <div className="mt-8 grid gap-6 md:grid-cols-2">
                 {otherPosts.map((other, i) => (

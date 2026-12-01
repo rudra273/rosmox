@@ -1,7 +1,6 @@
 import Faq from "@/components/Faq";
 import { PRINCIPLE_ICONS } from "@/components/icons";
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { PRINCIPLES } from "@/lib/about";
@@ -39,12 +38,9 @@ export default function Contact() {
         className="container-page mt-28 scroll-mt-24 lg:mt-40"
       >
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Reveal>
-            <Eyebrow tone="light">Work with us</Eyebrow>
-          </Reveal>
           <RevealText
             text="Your goals. Your customers. Our focus."
-            className="mt-6 text-balance font-display text-h2 font-semibold"
+            className="text-balance font-display text-h2 font-semibold"
           />
           <Reveal as="p" delay={0.1} className="mt-6 max-w-xl text-lead text-ink/65">
             From new products to better customer experiences — we help your business take the

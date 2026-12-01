@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { IconArrowRight, PRINCIPLE_ICONS } from "@/components/icons";
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { PRINCIPLES, TEAM } from "@/lib/about";
@@ -40,8 +39,7 @@ export default function AboutPage() {
 
         <div className="container-page relative pb-20 pt-32 md:pb-28 md:pt-40">
           {/* above-the-fold copy uses CSS first-paint reveals */}
-          <Eyebrow className="reveal-rise">About ROSMOX</Eyebrow>
-          <h1 className="mt-6 max-w-4xl font-display text-display font-semibold text-white">
+          <h1 className="max-w-4xl font-display text-display font-semibold text-white">
             <span className="line-mask">
               <span className="line" style={cssDelay(80)}>
                 We bring AI expertise and a personal commitment to your business.
@@ -79,12 +77,9 @@ export default function AboutPage() {
       {/* ── 2. Principles ── */}
       <section data-theme="light" className="section-y bg-paper text-ink">
         <div className="container-page">
-          <Reveal>
-            <Eyebrow tone="light">How we work</Eyebrow>
-          </Reveal>
           <RevealText
             text="What you can expect from us"
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold"
+            className="max-w-3xl font-display text-h2 font-semibold"
           />
 
           <div className="mt-14 border-t border-ink/10">
@@ -146,12 +141,9 @@ export default function AboutPage() {
       {/* ── 3. Team ── */}
       <section id="team" data-theme="dark" className="section-y scroll-mt-16 bg-ink text-white">
         <div className="container-page">
-          <Reveal>
-            <Eyebrow>Team</Eyebrow>
-          </Reveal>
           <RevealText
             text="The people you'll work with."
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold"
+            className="max-w-3xl font-display text-h2 font-semibold"
           />
 
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -8,7 +8,6 @@ import { m, useInView, useReducedMotion } from "framer-motion";
 import { IconArrowRight, IconArrowUpRight, SERVICE_ICONS } from "@/components/icons";
 import ServiceGraphic from "@/components/ServiceGraphics";
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { cssDelay, EASE_OUT, STAGGER, VIEWPORT } from "@/lib/motion";
@@ -126,10 +125,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {/* ── 2. Deliverables ── */}
       <section data-theme="light" className="section-y bg-paper text-ink">
         <div className="container-page">
-          <Reveal>
-            <Eyebrow tone="light">{SERVICE_PAGE_COPY.capabilitiesLabel}</Eyebrow>
-          </Reveal>
-          <RevealText text={headline} className="mt-5 max-w-3xl font-display text-h2 font-semibold" />
+          <RevealText text={headline} className="max-w-3xl font-display text-h2 font-semibold" />
 
           <ul className="mt-14 grid border-t border-ink/10 sm:grid-cols-2 lg:grid-cols-4">
             {deliverables.map((d, i) => (
@@ -171,12 +167,9 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {/* ── 3. How we work ── */}
       <section id="how-we-work" data-theme="dark" className="section-y scroll-mt-24 bg-ink">
         <div className="container-page">
-          <Reveal>
-            <Eyebrow>How we work</Eyebrow>
-          </Reveal>
           <RevealText
             text={process.headline}
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold text-white"
+            className="max-w-3xl font-display text-h2 font-semibold text-white"
           />
 
           {/* the list (which has real area) is what's observed — a
@@ -209,12 +202,9 @@ export default function ServiceDetail({ service }: { service: Service }) {
       {(work.length > 0 || products.length > 0) && (
         <section id={work.length ? "selected-work" : "related-products"} data-theme="dark" className="section-y scroll-mt-24 border-t border-white/10 bg-ink">
           <div className="container-page">
-            <Reveal>
-              <Eyebrow>{work.length ? "Selected work" : "Built by us"}</Eyebrow>
-            </Reveal>
             <RevealText
               text={work.length ? SERVICE_PAGE_COPY.workHeadline : SERVICE_PAGE_COPY.productsHeadline}
-              className="mt-5 max-w-3xl font-display text-h2 font-semibold text-white"
+              className="max-w-3xl font-display text-h2 font-semibold text-white"
             />
 
             <ul className={`mt-12 grid gap-6 ${work.length > 1 ? "md:grid-cols-3" : ""}`}>

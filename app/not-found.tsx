@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import { cssDelay } from "@/lib/motion";
 import { PRIMARY_CTA } from "@/lib/site";
 
@@ -28,10 +27,7 @@ export default function NotFound() {
 
       <div className="container-page relative grid items-center gap-14 py-32 lg:grid-cols-2">
         <div>
-          <div className="reveal-rise">
-            <Eyebrow>Error 404</Eyebrow>
-          </div>
-          <h1 className="mt-5 font-display text-display font-semibold text-white">
+          <h1 className="font-display text-display font-semibold text-white">
             <span className="line-mask">
               <span className="line" style={cssDelay(80)}>
                 Route not found.

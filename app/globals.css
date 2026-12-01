@@ -39,24 +39,24 @@
   --text-label--line-height: 1rem;
   --text-label--letter-spacing: 0.18em;
 
-  --text-display: clamp(2rem, 3.4vw, 3.125rem);
-  --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.028em;
+  --text-display: clamp(1.875rem, 3vw, 2.75rem); /* subpage hero h1 (30px → 44px) */
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.025em;
 
   --text-statement: clamp(1.625rem, 2.8vw, 2.75rem); /* 26px → 44px */
   --text-statement--line-height: 1.22;
   --text-statement--letter-spacing: -0.025em;
 
-  --text-h2: clamp(2rem, 3.6vw, 3.5rem);
-  --text-h2--line-height: 1.05;
-  --text-h2--letter-spacing: -0.03em;
+  --text-h2: clamp(1.5rem, 2.5vw, 2.25rem); /* section titles (24px → 36px) */
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.025em;
 
-  --text-h3: clamp(1.375rem, 2vw, 1.875rem);
-  --text-h3--line-height: 1.15;
+  --text-h3: clamp(1.1875rem, 1.5vw, 1.5rem); /* subsection titles (19px → 24px) */
+  --text-h3--line-height: 1.22;
   --text-h3--letter-spacing: -0.02em;
 
-  --text-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
-  --text-lead--line-height: 1.55;
+  --text-lead: clamp(1rem, 1.15vw, 1.125rem); /* 16px → 18px */
+  --text-lead--line-height: 1.6;
 
   /* Motion — mirrors lib/motion.ts */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);

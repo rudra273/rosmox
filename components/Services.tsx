@@ -12,7 +12,6 @@ import {
 } from "framer-motion";
 
 import ServiceGraphic from "@/components/ServiceGraphics";
-import Eyebrow from "@/components/ui/Eyebrow";
 import RevealText from "@/components/ui/RevealText";
 import Reveal from "@/components/ui/Reveal";
 import { EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
@@ -85,12 +84,9 @@ export default function Services() {
     <section id="services" data-theme="dark" className="bg-ink text-white">
       <div className="container-page section-y">
         {/* ── Heading ── */}
-        <Reveal>
-          <Eyebrow>Services</Eyebrow>
-        </Reveal>
         <RevealText
           text="Expertise that moves you forward."
-          className="mt-5 max-w-3xl font-display text-h2 font-semibold lg:max-w-none lg:whitespace-nowrap"
+          className="max-w-3xl font-display text-h2 font-semibold lg:max-w-none lg:whitespace-nowrap"
         />
         <Reveal as="p" delay={0.1} className="mt-5 max-w-xl text-lead text-white/60">
           We bring the skills and perspective to help your business take its next step.

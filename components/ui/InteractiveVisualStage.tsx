@@ -76,7 +76,7 @@ export default function InteractiveVisualStage({
                   </div>
 
                   <h3
-                    className={`mt-2 font-display text-lg font-semibold leading-snug tracking-tight transition-colors duration-200 lg:text-xl ${
+                    className={`mt-2 font-display text-base font-semibold leading-snug tracking-tight transition-colors duration-200 lg:text-lg ${
                       isActive ? "text-ink" : "text-ink/55"
                     }`}
                   >

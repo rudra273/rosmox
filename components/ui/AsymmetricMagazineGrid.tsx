@@ -48,7 +48,7 @@ export default function AsymmetricMagazineGrid({
               {featured.meta && <span>{featured.meta}</span>}
             </div>
 
-            <h3 className="mt-3 max-w-xl font-display text-2xl font-semibold leading-snug tracking-tight text-ink lg:text-3xl">
+            <h3 className="mt-3 max-w-xl font-display text-xl font-semibold leading-snug tracking-tight text-ink lg:text-2xl">
               {featured.title}
             </h3>
 
@@ -109,7 +109,7 @@ export default function AsymmetricMagazineGrid({
                   <p className="text-xs font-medium text-primary-ink">
                     {item.category}
                   </p>
-                  <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight text-ink lg:text-xl">
+                  <h3 className="mt-2 font-display text-base font-semibold leading-snug tracking-tight text-ink lg:text-lg">
                     {item.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-ink/65">

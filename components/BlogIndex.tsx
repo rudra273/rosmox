@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { IconArrowRight } from "@/components/icons";
 import Button from "@/components/ui/Button";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { BLOG_POSTS } from "@/lib/blog";
@@ -29,8 +28,7 @@ export default function BlogIndex() {
         </div>
 
         <div className="container-page relative pb-20 pt-32 md:pb-28 md:pt-40">
-          <Eyebrow className="reveal-rise">Insights & Perspectives</Eyebrow>
-          <h1 className="mt-6 max-w-4xl font-display text-display font-semibold text-white">
+          <h1 className="max-w-4xl font-display text-display font-semibold text-white">
             <span className="line-mask">
               <span className="line" style={cssDelay(80)}>
                 Perspectives on industries, operations, and digital business.
@@ -100,12 +98,9 @@ export default function BlogIndex() {
       {/* ── 2. All Perspectives / Key Themes (light) ── */}
       <section data-theme="light" className="section-y bg-paper text-ink">
         <div className="container-page">
-          <Reveal>
-            <Eyebrow tone="light">All Articles</Eyebrow>
-          </Reveal>
           <RevealText
             text="Industry insights and operational guides."
-            className="mt-5 max-w-3xl font-display text-h2 font-semibold"
+            className="max-w-3xl font-display text-h2 font-semibold"
           />
 
           <div className="mt-14 border-t border-ink/10">
@@ -170,12 +165,9 @@ export default function BlogIndex() {
         <div className="container-page">
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <Reveal>
-                <Eyebrow>Work with us</Eyebrow>
-              </Reveal>
               <RevealText
                 text="Looking to simplify how your business operates?"
-                className="mt-5 max-w-2xl font-display text-h2 font-semibold"
+                className="max-w-2xl font-display text-h2 font-semibold"
               />
               <Reveal
                 as="p"

@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { IconArrowUpRight } from "@/components/icons";
 import BrowserFrame from "@/components/ui/BrowserFrame";
-import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { hostOf, WORK, type WorkItem } from "@/lib/work";
@@ -34,12 +33,9 @@ export default function Work() {
   return (
     <section id="work" data-theme="dark" className="relative bg-ink text-white">
       <div className="container-page pt-24 lg:pt-32">
-        <Reveal>
-          <Eyebrow>Work</Eyebrow>
-        </Reveal>
         <RevealText
           text="Client work we’re proud of."
-          className="mt-5 max-w-3xl font-display text-h2 font-semibold"
+          className="max-w-3xl font-display text-h2 font-semibold"
         />
         <Reveal as="p" delay={0.1} className="mt-5 max-w-xl text-lead text-white/60">
           Recent sites we designed, built and launched — all live today.
