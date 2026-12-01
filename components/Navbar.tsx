@@ -325,7 +325,7 @@ export default function Navbar() {
               }}
               className="inline-flex items-center justify-self-start rounded-sm py-1"
             >
-              <Logo tone={theme} className="h-5" />
+              <Logo tone={theme} className="h-3.5 sm:h-4 lg:h-5" />
             </Link>
 
             {/* ── Primary navigation (desktop) ── */}

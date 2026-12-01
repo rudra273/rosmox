@@ -21,7 +21,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           <div className="container-page">
             <div className="mx-auto flex h-14 max-w-5xl items-center">
               <Link href="/" aria-label="ROSMOX home" className="rounded-sm py-2">
-                <Logo tone="light" />
+                <Logo tone="light" className="h-3.5 sm:h-4" />
               </Link>
             </div>
           </div>
