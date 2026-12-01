@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { m, useReducedMotion } from "framer-motion";
 
+import { IconArrowRight } from "@/components/icons";
 import { PILLAR_ILLUSTRATIONS } from "@/components/PillarIllustrations";
 import Reveal from "@/components/ui/Reveal";
 import { PRINCIPLES } from "@/lib/about";
@@ -61,20 +62,24 @@ export default function About() {
             return (
               <Reveal as="li" key={p.slug} delay={i * STAGGER}>
                 <Link
-                  href={`/about#${p.slug}`}
-                  className="group flex h-full flex-col justify-between rounded-lg bg-paper-2 p-6 transition-colors duration-300 hover:bg-ink/[0.06] lg:p-7"
+                  href={p.href}
+                  className="group flex h-full flex-col rounded-lg bg-paper-2 p-6 transition-colors duration-300 hover:bg-ink/[0.06] lg:p-7"
                 >
                   <div className="flex aspect-[4/3] items-center justify-center py-4 text-ink">
                     <Illustration className="h-full w-full max-w-56" />
                   </div>
 
-                  <div className="mt-6">
+                  <div className="mt-6 flex flex-1 flex-col">
                     <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
                       {p.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink/60">
                       {p.desc}
                     </p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-ink transition-colors duration-200 group-hover:text-primary-ink">
+                      {p.ctaLabel}
+                      <IconArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </Link>
               </Reveal>

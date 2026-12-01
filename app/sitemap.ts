@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { PRINCIPLES } from "@/lib/about";
 import { BLOG_POSTS } from "@/lib/blog";
 import { PRODUCTS } from "@/lib/products";
 import { SERVICES } from "@/lib/services";
@@ -11,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE.url, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE.url}/solutions`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE.url}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...PRINCIPLES.map((p) => ({
+      url: `${SITE.url}${p.href}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     { url: `${SITE.url}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...BLOG_POSTS.map((post) => ({
       url: `${SITE.url}/blog/${post.slug}`,

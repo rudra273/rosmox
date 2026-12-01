@@ -194,8 +194,8 @@ export const PILLAR_ILLUSTRATIONS: Record<
   PrincipleSlug,
   (props: IllustrationProps) => ReactElement
 > = {
-  quality: IllustrationAppliedAI,
-  "data-care": IllustrationDataSecurity,
-  clarity: IllustrationDelivery,
-  support: IllustrationSupport,
+  "applied-ai": IllustrationAppliedAI,
+  "data-security": IllustrationDataSecurity,
+  "delivery-commitment": IllustrationDelivery,
+  "long-term-support": IllustrationSupport,
 };

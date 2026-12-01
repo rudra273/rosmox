@@ -128,10 +128,10 @@ function IconSupport(props: IconProps) {
 }
 
 export const PRINCIPLE_ICONS: Record<PrincipleSlug, (p: IconProps) => ReactElement> = {
-  quality: IconAI,
-  "data-care": IconShield,
-  clarity: IconDocument,
-  support: IconSupport,
+  "applied-ai": IconAI,
+  "data-security": IconShield,
+  "delivery-commitment": IconDocument,
+  "long-term-support": IconSupport,
 };
 
 /* ── UI glyphs ── */
