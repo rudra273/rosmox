@@ -22,7 +22,11 @@ import { NAV_LINKS, PRIMARY_CTA, SITE, SOCIAL_LINKS, type NavLink } from "@/lib/
 const COLUMNS: { title: string; links: NavLink[] }[] = [
   {
     title: "Company",
-    links: [...NAV_LINKS, { label: "Contact", href: "/contact" }],
+    links: [
+      { label: "Solutions", href: "/solutions" },
+      ...NAV_LINKS,
+      { label: "Contact", href: "/contact" },
+    ],
   },
   {
     title: "Services",

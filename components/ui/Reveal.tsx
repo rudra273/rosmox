@@ -22,12 +22,14 @@ const TAGS = {
 
 export default function Reveal({
   as = "div",
+  id,
   delay = 0,
   y = 18,
   className,
   children,
 }: {
   as?: keyof typeof TAGS;
+  id?: string;
   delay?: number;
   y?: number;
   className?: string;
@@ -36,6 +38,7 @@ export default function Reveal({
   const Tag = TAGS[as];
   return (
     <Tag
+      id={id}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}

@@ -50,6 +50,8 @@ export type IndustryPlaybook = {
   n: string;
   industry: string;
   tag: string;
+  /** Short 1-line focus shown inside the navbar Solutions menu */
+  navSummary: string;
   summary: string;
   startingPoint: string[];
   outcome: string;
@@ -351,6 +353,7 @@ export const INDUSTRY_PLAYBOOKS: IndustryPlaybook[] = [
     n: "01",
     industry: "Retail shops & supermarkets",
     tag: "BILLING · STOCK · WHATSAPP",
+    navSummary: "GST billing, live stock & WhatsApp bills",
     summary:
       "Bring people from their phone to your counter, speed up checkout, and keep every shelf accounted for.",
     startingPoint: [
@@ -366,6 +369,7 @@ export const INDUSTRY_PLAYBOOKS: IndustryPlaybook[] = [
     n: "02",
     industry: "Pharmacies, clinics & healthcare",
     tag: "WEBSITE · WORKSPACE · UPDATES",
+    navSummary: "Websites, team email & refill reminders",
     summary:
       "Make it simple for patients and customers to find your locations, trust your practice, and request what they need.",
     startingPoint: [
@@ -380,6 +384,7 @@ export const INDUSTRY_PLAYBOOKS: IndustryPlaybook[] = [
     n: "03",
     industry: "Construction, builders & hardware",
     tag: "PROJECTS · PACKAGES · LEADS",
+    navSummary: "Project portfolios, packages & admin tools",
     summary:
       "Show your track record, compare packages transparently, and turn online visitors into site visits.",
     startingPoint: [
@@ -398,6 +403,7 @@ export const INDUSTRY_PLAYBOOKS: IndustryPlaybook[] = [
     n: "04",
     industry: "Weddings, events & photography",
     tag: "BRAND WEBSITE · GALLERIES · BOOKINGS",
+    navSummary: "Brand sites, galleries & booking enquiries",
     summary:
       "Help couples, hosts, and clients experience the quality of your work and enquire with their event details sorted.",
     startingPoint: [
@@ -412,6 +418,7 @@ export const INDUSTRY_PLAYBOOKS: IndustryPlaybook[] = [
     n: "05",
     industry: "Wholesale, trade & distribution",
     tag: "INVENTORY · CREDIT · ORDERS",
+    navSummary: "Inventory, credit tracking & order updates",
     summary:
       "Manage bulk unit volumes, supplier margins, and recurring trade accounts without spreadsheet chaos.",
     startingPoint: [
@@ -426,6 +433,7 @@ export const INDUSTRY_PLAYBOOKS: IndustryPlaybook[] = [
     n: "06",
     industry: "Education, restaurants & professional services",
     tag: "WEB · AI LEARNING · AUTOMATION",
+    navSummary: "Portals, learning apps & instant follow-ups",
     summary:
       "Whether you run an institute, a hospitality venue, or an advisory firm, give people a clear way to engage with you.",
     startingPoint: [

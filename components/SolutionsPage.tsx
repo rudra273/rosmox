@@ -351,9 +351,10 @@ export default function SolutionsPage() {
             {INDUSTRY_PLAYBOOKS.map((item, i) => (
               <Reveal
                 as="li"
+                id={item.slug}
                 key={item.slug}
                 delay={(i % 3) * STAGGER}
-                className="flex h-full flex-col justify-between rounded-lg border border-ink/10 bg-white p-6 md:p-7"
+                className="flex h-full scroll-mt-24 flex-col justify-between rounded-lg border border-ink/10 bg-white p-6 transition-colors duration-200 target:border-primary-ink/50 md:p-7"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 font-mono text-label text-ink/55">
