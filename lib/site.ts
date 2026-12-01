@@ -21,7 +21,7 @@ export type NavLink = { label: string; href: string };
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Case Studies", href: "/case-studies" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
 ];
 
 /* One verb for the primary action, everywhere on the site */

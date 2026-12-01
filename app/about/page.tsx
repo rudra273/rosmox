@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 
 import AboutPage from "@/components/AboutPage";
 
-/* About — /about (content: lib/about.ts). The homepage About blocks
-   link to its sections: /about#quality, #data-care, … and #team */
+/* About — /about (content: lib/about.ts). Links to the four
+   dedicated /about/[slug] pages, team, FAQ, and company policies. */
 
 const DESCRIPTION =
-  "Meet ROSMOX, your partner in AI and digital transformation. Discover our team and our approach to quality, data care, transparency, and ongoing support.";
+  "Meet ROSMOX — AI engineering, product development, and business systems. Explore our team, commitments, frequently asked questions, and privacy policies.";
 
 export const metadata: Metadata = {
   title: "About",
