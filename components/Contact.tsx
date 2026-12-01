@@ -1,33 +1,29 @@
+import Link from "next/link";
+
+import ContactForm from "@/components/ContactForm";
 import Faq from "@/components/Faq";
-import { PRINCIPLE_ICONS } from "@/components/icons";
-import Button from "@/components/ui/Button";
+import { IconArrowRight, IconArrowUpRight } from "@/components/icons";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
-import { PRINCIPLES } from "@/lib/about";
 import { PRIMARY_CTA, SITE } from "@/lib/site";
 
 /* ──────────────────────────────────────────────────────────
    FAQ + Contact — one light sheet, two sections.
 
-   The FAQ (components/Faq.tsx) comes first, so doubts are answered
-   right before the ask. Then centred copy on the same light sheet: the pitch, the
-   four promises from lib/about.ts, and two ways in — the full form
-   on /contact, or email. The form itself lives on /contact
-   (components/ContactPage.tsx), not here.
-
-   Both are <section id>s, so the navbar scrollspy lights FAQ, then
-   "Let's talk".
-
-   NOTE: while <Work /> is commented out in app/page.tsx the sheet
-   has no `-mt-[100svh]`. Put it back when Work returns — it slides
-   the sheet over the pinned Work deck (see "Pin hold" in Work.tsx);
-   without Work it would cover the Products cards instead.
+   The FAQ card sits cleanly above, followed by an unboxed
+   editorial Contact section directly on the white surface:
+   copy + direct channels on the left, compact 3-field form
+   directly on the page on the right (no outer card wrapper).
    ────────────────────────────────────────────────────────── */
 
 export default function Contact() {
   return (
     <div data-theme="light" className="section-y relative z-10 bg-paper text-ink">
-      <section id="faq" data-theme="light" className="container-page scroll-mt-24">
+      <section
+        id="faq"
+        data-theme="light"
+        className="container-page scroll-mt-24"
+      >
         <Faq />
       </section>
 
@@ -35,43 +31,64 @@ export default function Contact() {
         id="contact"
         data-theme="light"
         data-cta-off="late"
-        className="container-page mt-28 scroll-mt-24 lg:mt-40"
+        className="container-page mt-24 scroll-mt-24 border-t border-ink/10 pt-20 lg:mt-32 lg:pt-24"
       >
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <RevealText
-            text="Your goals. Your customers. Our focus."
-            className="text-balance font-display text-h2 font-semibold"
-          />
-          <Reveal as="p" delay={0.1} className="mt-6 max-w-xl text-lead text-ink/65">
-            From new products to better customer experiences — we help your business take the
-            next step.
-          </Reveal>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* ── Left: heading + direct channels ── */}
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <RevealText
+                text="Start a conversation"
+                className="font-display text-h2 font-semibold text-ink"
+              />
+              <Reveal
+                as="p"
+                delay={0.08}
+                className="mt-4 max-w-md text-lead text-ink/65"
+              >
+                Tell us what you&apos;re building or looking to improve. We read
+                every message and reply within one business day.
+              </Reveal>
+            </div>
 
-          <Reveal delay={0.15} className="mt-12 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-            <Button href={PRIMARY_CTA.href} size="lg" arrow="right">
-              {PRIMARY_CTA.label}
-            </Button>
-            <Button href={`mailto:${SITE.email}`} size="lg" variant="secondary-light">
-              {SITE.email}
-            </Button>
+            <Reveal
+              delay={0.14}
+              className="mt-10 flex flex-col gap-5 border-t border-ink/10 pt-6 lg:mt-16"
+            >
+              <div>
+                <p className="text-xs text-ink/50">Direct email</p>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="group mt-1 inline-flex items-center gap-1.5 font-display text-lg font-medium text-ink transition-colors duration-200 hover:text-primary-ink"
+                >
+                  <span>{SITE.email}</span>
+                  <IconArrowUpRight
+                    aria-hidden
+                    className="h-4 w-4 text-primary-ink transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px"
+                  />
+                </a>
+              </div>
+
+              <div>
+                <Link
+                  href={PRIMARY_CTA.href}
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink/70 transition-colors duration-200 hover:text-primary-ink"
+                >
+                  <span>Have a detailed brief? Use the full contact form</span>
+                  <IconArrowRight
+                    aria-hidden
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* ── Right: compact form directly on the page (no card) ── */}
+          <Reveal delay={0.1} className="lg:col-span-7">
+            <ContactForm tone="light" compact />
           </Reveal>
         </div>
-
-        <Reveal delay={0.25} className="mx-auto mt-24 max-w-5xl border-t border-ink/10 pt-12 lg:mt-32">
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PRINCIPLES.map((p) => {
-              const Icon = PRINCIPLE_ICONS[p.slug];
-              return (
-                <li key={p.slug} className="flex items-center gap-3 sm:flex-col sm:text-center">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-primary/10 text-primary-ink">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="text-sm font-medium text-ink/75">{p.title}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </Reveal>
       </section>
     </div>
   );

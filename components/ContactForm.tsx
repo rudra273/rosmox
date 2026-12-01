@@ -40,6 +40,9 @@ const TONES = {
     muted: "text-white/50",
     input:
       "border-white/10 bg-white/[0.03] text-white placeholder:text-white/30 hover:border-white/20 focus:bg-white/[0.05]",
+    compactInput:
+      "border-white/20 text-white placeholder:text-white/35 hover:border-white/40 focus:border-white",
+    compactInvalid: "border-red-400 focus:border-red-400",
     invalid: "border-red-400/60 focus:shadow-[0_0_0_4px_rgba(248,113,113,0.14)]",
     fieldError: "text-red-300",
     over: "text-red-300",
@@ -57,6 +60,9 @@ const TONES = {
     muted: "text-ink/60",
     input:
       "border-ink/15 bg-white text-ink placeholder:text-ink/40 hover:border-ink/30 focus:bg-white",
+    compactInput:
+      "border-ink/20 text-ink placeholder:text-ink/40 hover:border-ink/40 focus:border-ink",
+    compactInvalid: "border-red-600 focus:border-red-600",
     invalid: "border-red-600/60 focus:shadow-[0_0_0_4px_rgba(220,38,38,0.12)]",
     fieldError: "text-red-700",
     over: "text-red-700",
@@ -83,7 +89,14 @@ async function submit(prev: ContactState, fd: FormData): Promise<ContactState> {
   return sendContact(prev, fd);
 }
 
-export default function ContactForm({ tone = "dark" }: { tone?: Tone }) {
+export default function ContactForm({
+  tone = "dark",
+  compact = false,
+}: {
+  tone?: Tone;
+  /** Compact 3-field inline mode (Name, Email, Message) rendered directly on the page with hairline inputs. */
+  compact?: boolean;
+}) {
   const t = TONES[tone];
   const uid = useId();
   const fid = (f: string) => `${uid}-${f}`;
@@ -168,7 +181,8 @@ export default function ContactForm({ tone = "dark" }: { tone?: Tone }) {
                   onChange={dismiss("name")}
                   aria-invalid={!!errorFor("name")}
                   aria-describedby={errorFor("name") ? fid("name-error") : undefined}
-                  className={inputClass(t, !!errorFor("name"))}
+                  placeholder={compact ? "Your name" : undefined}
+                  className={inputClass(t, !!errorFor("name"), compact)}
                 />
               </Field>
               <Field t={t} fid={fid} label="Work email" name="email" error={errorFor("email")} required>
@@ -183,68 +197,81 @@ export default function ContactForm({ tone = "dark" }: { tone?: Tone }) {
                   onChange={dismiss("email")}
                   aria-invalid={!!errorFor("email")}
                   aria-describedby={errorFor("email") ? fid("email-error") : undefined}
-                  className={inputClass(t, !!errorFor("email"))}
+                  placeholder={compact ? "you@company.com" : undefined}
+                  className={inputClass(t, !!errorFor("email"), compact)}
                 />
               </Field>
             </div>
 
-            <Field t={t} fid={fid} label="Company" name="company" error={errorFor("company")} optional>
-              <input
-                id={fid("company")}
-                name="company"
-                autoComplete="organization"
-                maxLength={LIMITS.company}
-                defaultValue={v?.company}
-                onChange={dismiss("company")}
-                aria-invalid={!!errorFor("company")}
-                aria-describedby={errorFor("company") ? fid("company-error") : undefined}
-                className={inputClass(t, !!errorFor("company"))}
-              />
-            </Field>
+            {!compact && (
+              <>
+                <Field t={t} fid={fid} label="Company" name="company" error={errorFor("company")} optional>
+                  <input
+                    id={fid("company")}
+                    name="company"
+                    autoComplete="organization"
+                    maxLength={LIMITS.company}
+                    defaultValue={v?.company}
+                    onChange={dismiss("company")}
+                    aria-invalid={!!errorFor("company")}
+                    aria-describedby={errorFor("company") ? fid("company-error") : undefined}
+                    className={inputClass(t, !!errorFor("company"), false)}
+                  />
+                </Field>
 
-            <ChipGroup t={t} legend="What can we help with?" hint="Pick any">
-              {INTEREST_OPTIONS.map((opt) => (
-                <Chip
-                  t={t}
-                  key={opt}
-                  type="checkbox"
-                  name="interest"
-                  value={opt}
-                  defaultChecked={v?.interests.includes(opt)}
-                />
-              ))}
-            </ChipGroup>
+                <ChipGroup t={t} legend="What can we help with?" hint="Pick any">
+                  {INTEREST_OPTIONS.map((opt) => (
+                    <Chip
+                      t={t}
+                      key={opt}
+                      type="checkbox"
+                      name="interest"
+                      value={opt}
+                      defaultChecked={v?.interests.includes(opt)}
+                    />
+                  ))}
+                </ChipGroup>
+              </>
+            )}
 
             <Field
               t={t}
               fid={fid}
-              label="Tell us about the project"
+              label={compact ? "Project details" : "Tell us about the project"}
               name="message"
               error={errorFor("message")}
               required
               aside={
-                <span
-                  className={`font-mono text-xs tabular-nums ${
-                    messageLen > LIMITS.message ? t.over : t.muted
-                  }`}
-                >
-                  {messageLen}/{LIMITS.message}
-                </span>
+                compact ? undefined : (
+                  <span
+                    className={`font-mono text-xs tabular-nums ${
+                      messageLen > LIMITS.message ? t.over : t.muted
+                    }`}
+                  >
+                    {messageLen}/{LIMITS.message}
+                  </span>
+                )
               }
             >
               <textarea
                 id={fid("message")}
                 name="message"
-                rows={5}
+                rows={compact ? 3 : 5}
                 defaultValue={v?.message}
                 onChange={(e) => {
                   setMessageLen(e.target.value.length);
                   dismiss("message")();
                 }}
-                placeholder="What are you building, where are you stuck, and when do you need it?"
+                placeholder={
+                  compact
+                    ? "Briefly describe what you're building or looking to improve…"
+                    : "What are you building, where are you stuck, and when do you need it?"
+                }
                 aria-invalid={!!errorFor("message")}
                 aria-describedby={errorFor("message") ? fid("message-error") : undefined}
-                className={`${inputClass(t, !!errorFor("message"))} h-auto min-h-[8.5rem] resize-y py-3 leading-relaxed`}
+                className={`${inputClass(t, !!errorFor("message"), compact)} h-auto resize-y leading-relaxed ${
+                  compact ? "min-h-24 py-2.5" : "min-h-[8.5rem] py-3"
+                }`}
               />
             </Field>
 
@@ -274,7 +301,11 @@ export default function ContactForm({ tone = "dark" }: { tone?: Tone }) {
               <button
                 type="submit"
                 disabled={pending}
-                className="group/btn btn-fx btn-fx-on-primary inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-[0.9375rem] font-semibold text-ink transition-[background-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-70"
+                className={
+                  compact
+                    ? "group/btn inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-ink px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-ink/90 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-70"
+                    : "group/btn btn-fx btn-fx-on-primary inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-[0.9375rem] font-semibold text-ink transition-[background-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-70"
+                }
               >
                 {pending ? (
                   <>
@@ -333,7 +364,15 @@ export default function ContactForm({ tone = "dark" }: { tone?: Tone }) {
 
 /* ── pieces ── */
 
-function inputClass(t: ToneClasses, invalid: boolean) {
+function inputClass(t: ToneClasses, invalid: boolean, compact = false) {
+  if (compact) {
+    return [
+      // 16px on mobile so iOS Safari never zooms on focus
+      "h-11 w-full rounded-none border-0 border-b bg-transparent px-0 text-base md:text-sm",
+      "transition-colors duration-200 focus:outline-none",
+      invalid ? t.compactInvalid : t.compactInput,
+    ].join(" ");
+  }
   return [
     // 16px on mobile — anything smaller makes iOS Safari zoom on focus
     "h-12 w-full rounded-sm border px-4 text-base md:text-[0.9375rem]",
