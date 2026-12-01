@@ -25,6 +25,7 @@ const COLUMNS: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Solutions", href: "/solutions" },
       ...NAV_LINKS,
+      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
     ],
   },

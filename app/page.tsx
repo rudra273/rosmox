@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
 import About from "@/components/About";
+import CaseStudies from "@/components/CaseStudies";
 import Contact from "@/components/Contact";
 import DiscussProjectButton from "@/components/DiscussProjectButton";
 import Hero from "@/components/Hero";
 import Products from "@/components/Products";
 import Services from "@/components/Services";
-// import Work from "@/components/Work";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -32,12 +32,10 @@ export default function Home() {
       {/* Products — light, card grid */}
       <Products />
 
-      {/* Work — dark, scroll-stacked deck of client projects.
-          Keep Contact directly after it: Contact slides over the
-          pinned deck (see "Pin hold" in Work.tsx). */}
-      {/* <Work /> */}
+      {/* Case Studies — light, expanding photo panels */}
+      <CaseStudies />
 
-      {/* Contact — light, slides over the pinned Work deck */}
+      {/* Contact — light, FAQ + CTA */}
       <Contact />
     </>
   );

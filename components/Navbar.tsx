@@ -90,11 +90,13 @@ function useSurface(pathname: string) {
                 ? "services"
                 : pathname.startsWith("/solutions")
                   ? "solutions"
-                  : pathname.startsWith("/blog")
-                    ? "blog"
-                    : pathname.startsWith("/about")
-                      ? "about"
-                      : null,
+                  : pathname.startsWith("/case-studies")
+                    ? "case-studies"
+                    : pathname.startsWith("/blog")
+                      ? "blog"
+                      : pathname.startsWith("/about")
+                        ? "about"
+                        : null,
       );
     };
     const schedule = () => {

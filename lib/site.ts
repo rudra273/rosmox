@@ -20,7 +20,7 @@ export const SITE = {
 export type NavLink = { label: string; href: string };
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Blog", href: "/blog" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
 ];
