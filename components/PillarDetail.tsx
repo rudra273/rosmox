@@ -81,7 +81,7 @@ export default function PillarDetail({ principle }: { principle: Principle }) {
 
             <div className="reveal-fade lg:col-span-5" style={cssDelay(180)}>
               <div className="group flex aspect-[4/3] items-center justify-center rounded-lg border border-white/10 bg-surface p-8 text-white/85 lg:p-10">
-                <Illustration className="h-full w-full max-w-72" />
+                <Illustration tone="dark" className="h-full w-full max-w-72" />
               </div>
             </div>
           </div>
