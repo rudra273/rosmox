@@ -10,39 +10,27 @@ export type FaqItem = { q: string; a: string };
 
 export const FAQ: FaqItem[] = [
   {
-    q: "How much does a project cost?",
-    a: "It depends on the scope and scale, so we quote after a first call, once we understand what you need. For the same senior-level work, our pricing is lower than typical market rates.",
+    q: "What is Rosmox?",
+    a: "Rosmox is an AI consultancy and software engineering company. We help businesses identify where AI can add value and design, build and support software around the way their teams work.",
   },
   {
-    q: "How long does a project take?",
-    a: "It depends on what we're building. A focused product can ship in about a month; a larger AI product or platform can take up to a year. Your proposal includes a timeline.",
+    q: "What services do you offer?",
+    a: "We offer AI consulting and implementation, product and platform development, software testing and quality assurance, and SEO and AI search visibility. We build web and mobile apps, internal business tools, and AI features that integrate with your existing software.",
   },
   {
-    q: "Who owns the code and designs?",
-    a: "You do. Once the project is paid for, the code, designs and accounts are handed over to you.",
+    q: "How can AI help my business?",
+    a: "AI can save your team time by extracting information from documents, routing incoming requests or answering common questions using your company’s knowledge. We start with a workflow where you can measure the impact, then test the solution against real examples and agree where your team should review the results.",
   },
   {
-    q: "Who will work on my project?",
-    a: "A small team of senior engineers and architects, with experienced developers alongside them — the same people from kickoff to launch.",
-  },
-  {
-    q: "Will you sign an NDA?",
-    a: "Yes. We're happy to sign an NDA before you share the details of your idea.",
+    q: "How do I start working with Rosmox?",
+    a: "Get in touch with a brief description of what you want to achieve. On an initial call, we’ll discuss your goals and any systems already in place, then propose a scope, timeline and quote. An early idea is enough to start the conversation.",
   },
   {
     q: "Do you support the product after launch?",
-    a: "Yes. Post-launch support is included in the project cost.",
+    a: "Yes. Post-launch support is included in the project cost. We agree what’s covered and how to reach us if an issue comes up. We can also plan ongoing maintenance and future improvements around your needs.",
   },
   {
-    q: "Do you work with clients outside India?",
-    a: "Yes. We work with clients in India, the US, the UK and other countries.",
-  },
-  {
-    q: "Can you take over an existing product?",
-    a: "Yes — we do both. We build new products from scratch, and we take over existing ones to improve, extend or stabilise them.",
-  },
-  {
-    q: "What do you need from us to get started?",
-    a: "Just the idea. We take it from there: architecture, design, build and launch.",
+    q: "Can you take over an existing project?",
+    a: "Yes. We can take over an existing project to stabilise it, improve it or add new features. We start by reviewing the codebase and how the software is deployed. Then we agree what to address first and plan the handover with your team.",
   },
 ];

@@ -49,7 +49,7 @@ export default function Faq() {
               className="max-w-xl font-display text-h2 font-semibold"
             />
             <p className="mt-5 max-w-md text-lead text-ink/65">
-              Pricing, timelines, ownership and how we work.
+              What we do, how to get started and what to expect when working with us.
             </p>
 
             <div className="mt-10 lg:mt-auto lg:pt-16">
@@ -67,7 +67,7 @@ export default function Faq() {
           </div>
 
           {/* ── Right — questions accordion ── */}
-          <ol className="flex flex-col gap-2.5">
+          <ul className="flex list-none flex-col gap-2.5">
             {FAQ.map((f, i) => {
               const isOpen = open === i;
               const btnId = `${baseId}-q${i}`;
@@ -88,13 +88,6 @@ export default function Faq() {
                       onClick={() => setOpen((o) => (o === i ? null : i))}
                       className="group flex w-full items-center gap-4 rounded-md px-5 py-4 text-left"
                     >
-                      <span
-                        className={`font-mono text-xs transition-colors duration-300 ${
-                          isOpen ? "text-primary-ink" : "text-ink/55"
-                        }`}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
                       <span className="flex-1 font-display text-sm font-semibold tracking-tight md:text-base">
                         {f.q}
                       </span>
@@ -127,7 +120,7 @@ export default function Faq() {
                   >
                     <div className="overflow-hidden" inert={!isOpen}>
                       <p
-                        className={`px-5 pb-5 pl-[3.25rem] text-[0.9375rem] leading-relaxed text-ink/70 transition-[opacity,transform] duration-500 ease-out ${
+                        className={`px-5 pb-5 text-[0.9375rem] leading-relaxed text-ink/70 transition-[opacity,transform] duration-500 ease-out ${
                           isOpen
                             ? "translate-y-0 opacity-100"
                             : "-translate-y-1 opacity-0"
@@ -140,7 +133,7 @@ export default function Faq() {
                 </li>
               );
             })}
-          </ol>
+          </ul>
         </div>
       </div>
     </div>
