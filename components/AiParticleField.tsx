@@ -811,7 +811,7 @@ export default function AiParticleField({
     <div
       ref={boxRef}
       aria-hidden="true"
-      className="relative mx-auto h-72 w-full cursor-pointer select-none sm:h-104 lg:h-136"
+      className="relative mx-auto h-52 w-full cursor-pointer select-none sm:h-72 lg:h-108 xl:h-120"
     >
       <canvas
         ref={canvasRef}

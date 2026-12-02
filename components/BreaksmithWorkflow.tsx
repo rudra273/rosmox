@@ -107,14 +107,14 @@ export default function BreaksmithWorkflow({ step, paused, onSelect }: {
         "--base": `${DURATION.base}s`, "--slow": `${DURATION.slow}s`,
         "--trace": `${DURATION.reveal * 5}s`, "--out": `cubic-bezier(${EASE_OUT})`, "--in-out": `cubic-bezier(${EASE_IN_OUT})`,
       } as CSSProperties}>
-      <figcaption className="flex items-center justify-between gap-2 border-b border-ink/10 bg-paper-2 px-4 py-3 font-mono text-xs sm:px-6">
+      <figcaption className="flex items-center justify-between gap-2 border-b border-ink/10 bg-paper-2 px-4 py-2 font-mono text-xs sm:px-6 lg:py-3">
         <span className="flex items-center gap-2 font-semibold text-ink"><span aria-hidden className="text-primary-ink">⌘</span> Breaksmith</span>
         <span className="text-ink/65">Project creation demo</span>
       </figcaption>
       <div id="breaksmith-scene" className="relative">
-        <div className="flex items-baseline gap-3 border-b border-ink/10 px-4 py-3 sm:px-6"><span className="shrink-0 font-mono text-xs text-primary-ink">0{step + 1} / 05</span>
-          <h2 className="font-display text-base font-semibold">{QA_STEPS[step].title}</h2></div>
-        <div className="relative h-56">
+        <div className="flex items-baseline gap-3 border-b border-ink/10 px-4 py-2 sm:px-6 lg:py-3"><span className="shrink-0 font-mono text-xs text-primary-ink">0{step + 1} / 05</span>
+          <h2 className="font-display text-sm font-semibold lg:text-base">{QA_STEPS[step].title}</h2></div>
+        <div className="relative h-44 sm:h-52 lg:h-56">
           {scenes.map((Scene, i) => <div key={QA_STEPS[i].label} aria-hidden={step !== i} data-active={step === i}
             className={styles.scene}><Scene /></div>)}
         </div>
@@ -122,7 +122,7 @@ export default function BreaksmithWorkflow({ step, paused, onSelect }: {
       <div role="group" aria-label="Choose workflow step" className="grid grid-cols-5 border-t border-ink/10">
         {QA_STEPS.map((item, i) => <button key={item.label} type="button" aria-pressed={i === step} aria-controls="breaksmith-scene"
           aria-label={`Step ${i + 1}: ${item.title}`} onClick={() => onSelect(i)}
-          className={`min-h-11 border-t-2 font-sans text-xs font-medium ${i === step ? "border-primary-ink bg-primary-ink/5 text-primary-ink" : "border-transparent text-ink/65 hover:text-ink"}`}>
+          className={`min-h-9 border-t-2 font-sans text-xs font-medium lg:min-h-11 ${i === step ? "border-primary-ink bg-primary-ink/5 text-primary-ink" : "border-transparent text-ink/65 hover:text-ink"}`}>
           {item.label}</button>)}
       </div>
     </figure>

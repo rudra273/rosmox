@@ -255,14 +255,14 @@ export default function Hero() {
           )}
 
           {/* ── Main stage ── */}
-          <div className="container-page mt-20 flex min-h-0 overflow-y-auto py-4 lg:mt-0 lg:items-center lg:overflow-visible lg:pt-32 lg:pb-12">
+          <div className="container-page mt-14 flex min-h-0 overflow-y-auto py-3 lg:mt-0 lg:items-center lg:overflow-visible lg:pt-24 lg:pb-6">
               <div
                   className={
                     isFullWidth
                       ? "my-auto w-full max-w-3xl"
                       : hasVideoBackground
                         ? "my-auto w-full max-w-4xl"
-                        : "my-auto grid w-full items-center gap-5 lg:grid-cols-12 lg:gap-12"
+                        : "my-auto grid w-full items-center gap-3.5 sm:gap-5 lg:grid-cols-12 lg:gap-12"
                   }
                 >
                   {/* Copy column */}
@@ -282,21 +282,21 @@ export default function Hero() {
                     <p
                       className={`text-sm max-lg:leading-relaxed ${
                         isWorkflow
-                          ? "mt-3 max-w-md lg:text-base lg:leading-relaxed"
+                          ? "mt-2.5 max-w-md lg:mt-4 lg:text-base lg:leading-relaxed"
                           : hasVideoBackground
-                            ? "mt-4 max-w-lg lg:text-lead"
-                            : `mt-6 lg:text-lead ${isFullWidth ? "max-w-2xl" : "max-w-xl"}`
+                            ? "mt-3 max-w-lg lg:mt-4 lg:text-lead"
+                            : `mt-3 lg:mt-5 lg:text-lead ${isFullWidth ? "max-w-2xl" : "max-w-xl"}`
                       } ${leadColor}`}
                     >
                       {slide.lead}
                     </p>
 
                     <div
-                      className={`${hasVideoBackground ? "mt-6 lg:mt-8" : isWorkflow ? "mt-5 lg:mt-8" : "mt-8 lg:mt-10"} flex`}
+                      className={`${hasVideoBackground ? "mt-5 lg:mt-8" : isWorkflow ? "mt-4 lg:mt-7" : "mt-5 lg:mt-8"} flex`}
                     >
                       <Link
                         href={slide.primaryCta.href}
-                        className={`group/cta inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-sm px-6 text-sm font-semibold transition-colors duration-200 ${primaryBtn}`}
+                        className={`group/cta inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-sm px-5 text-sm font-semibold transition-colors duration-200 lg:h-11 lg:px-6 ${primaryBtn}`}
                       >
                         {slide.primaryCta.label}
                         <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -332,7 +332,7 @@ export default function Hero() {
         </SlidePanel>
       </AnimatePresence>
 
-      <div className="container-page relative z-10 col-start-1 row-start-2 pb-4 lg:pb-8">
+      <div className="container-page relative z-10 col-start-1 row-start-2 pb-3 lg:pb-7">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <div role="tablist" aria-label="Hero chapters" className="flex min-w-0">

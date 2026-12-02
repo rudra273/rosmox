@@ -28,8 +28,8 @@ export const SPRING = {
   mass: 0.8,
 } as const;
 
-/** In-view trigger shared by every scroll reveal */
-export const VIEWPORT = { once: true, margin: "-80px" } as const;
+/** In-view trigger shared by every scroll reveal (bottom margin only so narrow elements near mobile edges always trigger) */
+export const VIEWPORT = { once: true, margin: "0px 0px -60px 0px" } as const;
 
 /** Stagger step between sibling reveals */
 export const STAGGER = 0.06;

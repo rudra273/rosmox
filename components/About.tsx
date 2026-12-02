@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { m, useReducedMotion } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
 
 import { IconArrowRight } from "@/components/icons";
 import { PILLAR_ILLUSTRATIONS } from "@/components/PillarIllustrations";
@@ -24,12 +25,17 @@ const STATEMENT_WORDS = [
 
 export default function About() {
   const reduced = useReducedMotion() ?? false;
+  const statementRef = useRef<HTMLHeadingElement>(null);
+  const statementInView = useInView(statementRef, VIEWPORT);
 
   return (
     <section id="about" data-theme="light" className="bg-paper text-ink">
       {/* ── Positioning statement ── */}
       <div className="container-page pb-16 pt-20 lg:pb-20 lg:pt-28">
-        <h2 className="max-w-4xl font-display text-statement font-semibold text-ink">
+        <h2
+          ref={statementRef}
+          className="max-w-4xl font-display text-statement font-semibold text-ink"
+        >
           {STATEMENT_WORDS.map((word, i) => (
             <span key={`${word}-${i}`} className="mr-[0.26em] inline-block">
               <m.span
@@ -38,8 +44,11 @@ export default function About() {
                     ? false
                     : { opacity: 0.08, y: 8, filter: "blur(8px)" }
                 }
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={VIEWPORT}
+                animate={
+                  reduced || statementInView
+                    ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                    : { opacity: 0.08, y: 8, filter: "blur(8px)" }
+                }
                 transition={{
                   duration: reduced ? 0 : DURATION.emphasis,
                   delay: reduced ? 0 : i * 0.055,

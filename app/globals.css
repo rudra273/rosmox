@@ -32,8 +32,8 @@
   --text-hero: clamp(2.125rem, 3.8vw, 3.5rem); /* homepage hero h1 (34px → 56px) */
   --text-hero--line-height: 1.06;
   --text-hero--letter-spacing: -0.03em;
-  --text-hero-mobile: clamp(1.625rem, 7vw, 1.75rem);
-  --text-hero-mobile--line-height: 1.15;
+  --text-hero-mobile: clamp(1.5rem, 6vw, 1.75rem);
+  --text-hero-mobile--line-height: 1.14;
 
   --text-label: 0.75rem;
   --text-label--line-height: 1rem;

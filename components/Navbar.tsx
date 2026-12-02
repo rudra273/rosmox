@@ -78,7 +78,7 @@ function useSurface(pathname: string) {
       raf = 0;
       const x = window.innerWidth / 2;
       setScrolled(window.scrollY > SCROLL_THRESHOLD);
-      setTheme(themeAt(x, 32));
+      setTheme(themeAt(x, 28));
       setActive(
         pathname === "/"
           ? sectionAt(x, window.innerHeight * 0.45)
@@ -299,7 +299,7 @@ export default function Navbar() {
           initial={false}
           animate={{ y: scrolled ? -SQUEEZE : 0 }}
           transition={SQUEEZE_TRANSITION}
-          className={`pointer-events-auto relative flex h-18 w-full items-center transition-colors duration-300 ${
+          className={`pointer-events-auto relative flex h-14 w-full items-center transition-colors duration-300 lg:h-18 ${
             isDark ? "text-white" : "text-ink"
           }`}
         >
@@ -313,7 +313,7 @@ export default function Navbar() {
             initial={false}
             animate={{ y: scrolled ? SQUEEZE / 2 : 0 }}
             transition={SQUEEZE_TRANSITION}
-            className="container-page flex h-16 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]"
+            className="container-page flex h-12 items-center justify-between lg:grid lg:h-16 lg:grid-cols-[1fr_auto_1fr]"
           >
             {/* ── Logo ── */}
             <Link
@@ -639,7 +639,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: DURATION.base, ease: EASE_OUT }}
             className={`fixed inset-x-0 bottom-0 z-40 overflow-y-auto lg:hidden ${
-              scrolled ? "top-16" : "top-18"
+              scrolled ? "top-12" : "top-14"
             } ${isDark ? "bg-ink text-white" : "bg-paper text-ink"}`}
           >
             <nav

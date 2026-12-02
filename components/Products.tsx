@@ -57,11 +57,11 @@ export default function Products() {
         </div>
 
         <div className="mt-10 lg:mt-14">
-          {/* Segmented switcher */}
+          {/* Segmented switcher — balanced 2×2 grid on phones, single-row pill bar from sm up */}
           <div
             role="tablist"
             aria-label="ROSMOX products"
-            className="inline-flex flex-wrap items-center gap-1 rounded-md bg-paper-2 p-1"
+            className="grid w-full grid-cols-2 gap-1 rounded-md bg-paper-2 p-1 sm:inline-flex sm:w-auto sm:items-center"
           >
             {PRODUCTS.map((product, i) => {
               const isActive = active === i;
@@ -72,7 +72,7 @@ export default function Products() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActive(i)}
-                  className={`relative rounded-sm px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative rounded-sm px-4 py-2.5 text-center text-sm font-medium transition-colors duration-200 sm:py-2 ${
                     isActive ? "text-ink" : "text-ink/60 hover:text-ink"
                   }`}
                 >
