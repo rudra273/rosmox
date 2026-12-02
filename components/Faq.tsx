@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 
 import { IconArrowUpRight } from "@/components/icons";
+import { BrandMark } from "@/components/ui/Logo";
 import RevealText from "@/components/ui/RevealText";
 import { FAQ } from "@/lib/faq";
 import { SITE } from "@/lib/site";
@@ -39,8 +40,10 @@ export default function Faq() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="rounded-lg bg-paper-2 p-6 md:p-8 lg:p-12">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="relative overflow-hidden rounded-lg bg-paper-2 p-6 md:p-8 lg:p-12">
+        <BrandMark className="pointer-events-none absolute -bottom-14 -left-14 h-64 w-64 select-none text-ink/[0.045] lg:-bottom-16 lg:-left-16 lg:h-84 lg:w-84" />
+
+        <div className="relative z-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* ── Left — heading + direct line ── */}
           <div className="flex flex-col">
             <RevealText

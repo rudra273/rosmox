@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-/* iOS home-screen icon — same monogram as app/icon.svg */
+/* iOS home-screen icon — monochrome Orbit "O" mark matching app/icon.svg */
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
@@ -15,25 +15,15 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#04060d",
+          background: "#09090b",
         }}
       >
-        <svg width="120" height="120" viewBox="6 4 20 24">
+        <svg width="112" height="112" viewBox="0 0 120 120" fill="none">
           <path
-            d="M11 23.5V8.5h6.25a4.75 4.75 0 0 1 0 9.5H11"
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="2.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            fill="#ffffff"
+            d="M117.1 54.3A57.38 57.38 0 1 1 85.43 8.56L77.09 25.43A38.56 38.56 0 1 0 98.38 56.17Z"
           />
-          <path
-            d="M16.25 18l5.5 5.5"
-            fill="none"
-            stroke="#4da2ff"
-            strokeWidth="2.75"
-            strokeLinecap="round"
-          />
+          <circle cx="99.46" cy="32.41" r="10.22" fill="#ffffff" />
         </svg>
       </div>
     ),

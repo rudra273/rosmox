@@ -3,6 +3,7 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Faq from "@/components/Faq";
 import { IconArrowRight, IconArrowUpRight } from "@/components/icons";
+import { BrandMark } from "@/components/ui/Logo";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { PRIMARY_CTA, SITE } from "@/lib/site";
@@ -31,12 +32,15 @@ export default function Contact() {
         id="contact"
         data-theme="light"
         data-cta-off="late"
-        className="container-page mt-24 scroll-mt-24 border-t border-ink/10 pt-20 lg:mt-32 lg:pt-24"
+        className="container-page mt-20 scroll-mt-24 border-t border-ink/10 pt-16 lg:mt-24 lg:pt-20"
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* ── Left: heading + direct channels ── */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
+              <Reveal>
+                <BrandMark className="mb-5 h-7 w-7 text-ink" />
+              </Reveal>
               <RevealText
                 text="Start a conversation"
                 className="font-display text-h2 font-semibold text-ink"
@@ -64,7 +68,7 @@ export default function Contact() {
                   <span>{SITE.email}</span>
                   <IconArrowUpRight
                     aria-hidden
-                    className="h-4 w-4 text-primary-ink transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px"
+                    className="h-4 w-4 text-ink/45 transition-[color,transform] duration-200 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-primary-ink"
                   />
                 </a>
               </div>
@@ -85,7 +89,7 @@ export default function Contact() {
           </div>
 
           {/* ── Right: compact form directly on the page (no card) ── */}
-          <Reveal delay={0.1} className="lg:col-span-7">
+          <Reveal delay={0.1} className="lg:col-span-7 lg:pt-12">
             <ContactForm tone="light" compact />
           </Reveal>
         </div>

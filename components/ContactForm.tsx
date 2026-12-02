@@ -269,8 +269,8 @@ export default function ContactForm({
                 }
                 aria-invalid={!!errorFor("message")}
                 aria-describedby={errorFor("message") ? fid("message-error") : undefined}
-                className={`${inputClass(t, !!errorFor("message"), compact)} h-auto resize-y leading-relaxed ${
-                  compact ? "min-h-24 py-2.5" : "min-h-[8.5rem] py-3"
+                className={`${inputClass(t, !!errorFor("message"), compact)} h-auto leading-relaxed ${
+                  compact ? "min-h-24 resize-none py-2.5" : "min-h-[8.5rem] resize-y py-3"
                 }`}
               />
             </Field>
@@ -293,7 +293,14 @@ export default function ContactForm({
             <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className={`text-[0.8125rem] ${t.note}`}>
                 We only use this to reply to you —{" "}
-                <Link href="/privacy" className={`link-underline ${t.noteLink}`}>
+                <Link
+                  href="/privacy"
+                  className={
+                    compact
+                      ? `underline decoration-current/30 underline-offset-4 transition-colors duration-200 hover:decoration-current ${t.noteLink}`
+                      : `link-underline ${t.noteLink}`
+                  }
+                >
                   privacy policy
                 </Link>
                 .
@@ -411,7 +418,7 @@ function Field({
         <label htmlFor={fid(name)} className={`text-sm font-medium ${t.label}`}>
           {label}
           {required && (
-            <span aria-hidden className="ml-0.5 text-primary">
+            <span aria-hidden className={`ml-0.5 ${t.muted}`}>
               *
             </span>
           )}

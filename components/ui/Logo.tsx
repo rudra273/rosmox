@@ -55,3 +55,32 @@ export default function Logo({
     </svg>
   );
 }
+
+/* Monochrome ROSMOX Orbit "O" mark — extracted directly from the
+   wordmark geometry above. Inherits color via currentColor (black
+   on light surfaces, white on dark). */
+export function BrandMark({
+  className = "h-6 w-6",
+  label,
+}: {
+  className?: string;
+  label?: string;
+}) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 120 120"
+      fill="none"
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={`block shrink-0 ${className}`}
+    >
+      <path
+        fill="currentColor"
+        d="M117.1 54.3A57.38 57.38 0 1 1 85.43 8.56L77.09 25.43A38.56 38.56 0 1 0 98.38 56.17Z"
+      />
+      <circle cx="99.46" cy="32.41" r="10.22" fill="currentColor" />
+    </svg>
+  );
+}
