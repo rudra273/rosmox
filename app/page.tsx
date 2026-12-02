@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import About from "@/components/About";
+import { AtmosphereShowcase } from "@/components/atmosphere";
 import CaseStudies from "@/components/CaseStudies";
 import Contact from "@/components/Contact";
 import DiscussProjectButton from "@/components/DiscussProjectButton";
@@ -21,7 +22,7 @@ export default function Home() {
     <>
       <DiscussProjectButton />
 
-      {/* Hero — dark, one screen, signal horizon */}
+      {/* Hero — light, Codex Sky atmosphere dissolving into paper */}
       <Hero />
 
       <About />
@@ -34,6 +35,9 @@ export default function Home() {
 
       {/* Case Studies — light, expanding photo panels */}
       <CaseStudies />
+
+      {/* Temporary Atmospheric Gradient Preview Lab (Option 1–3 validation) */}
+      <AtmosphereShowcase />
 
       {/* Contact — light, FAQ + CTA */}
       <Contact />

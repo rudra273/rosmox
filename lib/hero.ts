@@ -1,104 +1,30 @@
 /* ──────────────────────────────────────────────────────────
-   Hero slides — components/Hero.tsx
-
-   Four distinct Apple HIG neutral surfaces & compositions:
-     01 Enterprise AI      · Obsidian  · Full-width editorial type over photography
-     02 Breaksmith         · Obsidian    · Illustrated QA walkthrough
-     03 Business Solutions · Obsidian    · Full-slide video background
-     04 Applied AI         · Pure white  · 3D morphing particle sculpture (video-ready)
+   Hero data — homepage hero & dedicated subpage heroes.
 
    All copy is grounded in real ROSMOX capabilities, products,
    and services (no invented stats or testimonials).
    ────────────────────────────────────────────────────────── */
 
-export type HeroSurface = "obsidian" | "white" | "mist" | "graphite";
+export const HOME_HERO = {
+  headline: ["Enterprise AI, engineered", "for real business outcomes."],
+  lead: "We partner with organizations to build production AI systems, custom digital platforms, and reliable software around how your teams actually work.",
+  primaryCta: { label: "Discuss your project", href: "/contact" },
+} as const;
 
-export type HeroStage =
-  | { kind: "editorial" }
-  | {
-      kind: "image";
-      src: string;
-      alt: string;
-      caption: string;
-      width: number;
-      height: number;
-    }
-  | { kind: "qa-workflow" }
-  | { kind: "ai-particles" }
-  | {
-      kind: "video";
-      src: string;
-      poster?: string;
-    };
+export const BREAKSMITH_HERO = {
+  backgroundSrc: "/hero/breaksmith-code-path.webp",
+  headline: ["Meet Breaksmith,", "your autonomous QA agent."],
+  lead: "Breaksmith explores your app, reviews pull requests, and shows your team what it found, with evidence for each bug.",
+} as const;
 
-export type HeroSlide = {
-  id: string;
-  index: string;
-  tab: string;
-  theme: "dark" | "light";
-  surface: HeroSurface;
-  backgroundSrc?: string;
-  headline: readonly string[];
-  lead: string;
-  primaryCta: { label: string; href: string };
-  stage: HeroStage;
-};
-
-export const HERO_SLIDE_DURATION_MS = 6500;
-
-const FIBER_BACKGROUND = "/hero/fiber-optic-current.webp";
-
-export const HERO_SLIDES: readonly HeroSlide[] = [
-  {
-    id: "enterprise-ai",
-    index: "01",
-    tab: "Enterprise AI",
-    theme: "dark",
-    surface: "obsidian",
-    backgroundSrc: FIBER_BACKGROUND,
-    headline: ["Enterprise AI, engineered", "for real business outcomes."],
-    lead: "We partner with organizations to build production AI systems, custom digital platforms, and reliable software around how your teams actually work.",
-    primaryCta: { label: "Discuss your project", href: "/contact" },
-    stage: { kind: "editorial" },
+export const APPLIED_AI_HERO = {
+  headline: ["Practical AI grounded in", "your workflows and data."],
+  lead: "Assistants, workflow automation, and custom mobile and web products — designed with clear guardrails, human review, and full ownership.",
+  secondaryCta: {
+    label: "Explore AI services",
+    href: "/services/artificial-intelligence",
   },
-  {
-    id: "breaksmith",
-    index: "02",
-    tab: "Breaksmith",
-    theme: "dark",
-    surface: "obsidian",
-    backgroundSrc: "/hero/breaksmith-code-path.webp",
-    headline: ["Meet Breaksmith,", "your autonomous QA agent."],
-    lead: "Breaksmith explores your app, reviews pull requests, and shows your team what it found, with evidence for each bug.",
-    primaryCta: { label: "Explore Breaksmith", href: "/products/breaksmith" },
-    stage: { kind: "qa-workflow" },
-  },
-  {
-    id: "business-solutions",
-    index: "03",
-    tab: "Business Solutions",
-    theme: "dark",
-    surface: "obsidian",
-    headline: ["Keep your business", "running smoothly."],
-    lead: "From search-ready business websites to GST billing, Google Workspace, and automated WhatsApp follow-ups — one team, built around how you work.",
-    primaryCta: { label: "Explore solutions", href: "/solutions" },
-    stage: {
-      kind: "video",
-      src: "/hero/Businesses_working_after_dusk_86bf3bfc_1080p.mp4",
-    },
-  },
-  {
-    id: "applied-ai",
-    index: "04",
-    tab: "Applied AI",
-    theme: "light",
-    surface: "white",
-    headline: ["Practical AI grounded in", "your workflows and data."],
-    lead: "Assistants, workflow automation, and custom mobile and web products — designed with clear guardrails, human review, and full ownership.",
-    primaryCta: { label: "Explore AI services", href: "/services/artificial-intelligence" },
-    stage: { kind: "ai-particles" },
-  },
-] as const;
+} as const;
 
 export const QA_STEPS = [
   { label: "Graph", title: "Map the codebase", start: 0 },

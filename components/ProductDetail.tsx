@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { m } from "framer-motion";
 
+import BreaksmithHero from "@/components/BreaksmithHero";
 import Button from "@/components/ui/Button";
 import GooglePlayDownload from "@/components/ui/GooglePlayDownload";
 import { IconMobile } from "@/components/icons";
@@ -47,98 +48,104 @@ export default function ProductDetail({ product }: { product: Product }) {
     playStoreUrl,
   } = product;
 
+  const isBreaksmith = product.slug === "breaksmith";
+
   return (
     <>
       {/* ── 1. Hero (dark) ── */}
-      <section data-theme="dark" className="relative overflow-clip bg-ink pb-20 pt-32 md:pb-28 md:pt-40">
-        {/* accent glow, tinted per product */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: `radial-gradient(760px 520px at 20% 0%, color-mix(in srgb, ${accent} 13%, transparent), transparent 70%)`,
-          }}
-        />
+      {isBreaksmith ? (
+        <BreaksmithHero product={product} />
+      ) : (
+        <section data-theme="dark" className="relative overflow-clip bg-ink pb-20 pt-32 md:pb-28 md:pt-40">
+          {/* accent glow, tinted per product */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: `radial-gradient(760px 520px at 20% 0%, color-mix(in srgb, ${accent} 13%, transparent), transparent 70%)`,
+            }}
+          />
 
-        <div className={`relative ${CONTAINER}`}>
-          {/* Above-the-fold copy uses the CSS first-paint reveals
-              (globals.css) so it never waits for hydration. */}
-          {/* breadcrumb / back */}
-          <nav
-            aria-label="Breadcrumb"
-            className="reveal-rise mb-8 flex items-center gap-2 font-mono text-label text-white/50"
-          >
-            <Link
-              href="/#products"
-              className="transition-colors hover:text-white"
+          <div className={`relative ${CONTAINER}`}>
+            {/* Above-the-fold copy uses the CSS first-paint reveals
+                (globals.css) so it never waits for hydration. */}
+            {/* breadcrumb / back */}
+            <nav
+              aria-label="Breadcrumb"
+              className="reveal-rise mb-8 flex items-center gap-2 font-mono text-label text-white/50"
             >
-              PRODUCTS
-            </Link>
-            <span aria-hidden>/</span>
-            <span style={{ color: accent }}>{tag}</span>
-          </nav>
+              <Link
+                href="/#products"
+                className="transition-colors hover:text-white"
+              >
+                PRODUCTS
+              </Link>
+              <span aria-hidden>/</span>
+              <span style={{ color: accent }}>{tag}</span>
+            </nav>
 
-          <div className="flex items-start gap-4 md:gap-6">
-            {/* numbered accent badge */}
-            <span
-              className="reveal-fade mt-2 hidden h-11 w-11 shrink-0 items-center justify-center rounded-sm border font-mono text-sm sm:flex"
-              style={{ borderColor: `color-mix(in srgb, ${accent} 33%, transparent)`, color: accent, ...cssDelay(60) }}
-            >
-              {n}
-            </span>
+            <div className="flex items-start gap-4 md:gap-6">
+              {/* numbered accent badge */}
+              <span
+                className="reveal-fade mt-2 hidden h-11 w-11 shrink-0 items-center justify-center rounded-sm border font-mono text-sm sm:flex"
+                style={{ borderColor: `color-mix(in srgb, ${accent} 33%, transparent)`, color: accent, ...cssDelay(60) }}
+              >
+                {n}
+              </span>
 
-            <div className="min-w-0">
-              <h1 className="max-w-3xl font-display text-display font-semibold text-white">
-                <span className="line-mask">
-                  <span className="line" style={cssDelay(80)}>
-                    {name}
+              <div className="min-w-0">
+                <h1 className="max-w-3xl font-display text-display font-semibold text-white">
+                  <span className="line-mask">
+                    <span className="line" style={cssDelay(80)}>
+                      {name}
+                    </span>
                   </span>
-                </span>
-              </h1>
-              {platform && (
-                <p className="reveal-rise mt-4 inline-flex items-center gap-2 font-mono text-label text-white/60" style={cssDelay(140)}>
-                  <IconMobile className="h-4 w-4" />
-                  {platform.toUpperCase()} APP
+                </h1>
+                {platform && (
+                  <p className="reveal-rise mt-4 inline-flex items-center gap-2 font-mono text-label text-white/60" style={cssDelay(140)}>
+                    <IconMobile className="h-4 w-4" />
+                    {platform.toUpperCase()} APP
+                  </p>
+                )}
+                <p
+                  className="reveal-rise mt-5 max-w-2xl text-lead text-white/60"
+                  style={cssDelay(200)}
+                >
+                  {tagline}
                 </p>
-              )}
-              <p
-                className="reveal-rise mt-5 max-w-2xl text-lead text-white/60"
-                style={cssDelay(200)}
-              >
-                {tagline}
-              </p>
 
-              {/* CTAs */}
-              <div
-                className="reveal-rise mt-8 flex flex-wrap items-start gap-3"
-                style={cssDelay(300)}
-              >
-                {platform === "Android" ? (
-                  <GooglePlayDownload name={name} href={playStoreUrl} />
-                ) : (
-                  <Button href={PRIMARY_CTA.href} arrow="right">
-                    {PRIMARY_CTA.label}
+                {/* CTAs */}
+                <div
+                  className="reveal-rise mt-8 flex flex-wrap items-start gap-3"
+                  style={cssDelay(300)}
+                >
+                  {platform === "Android" ? (
+                    <GooglePlayDownload name={name} href={playStoreUrl} />
+                  ) : (
+                    <Button href={PRIMARY_CTA.href} arrow="right">
+                      {PRIMARY_CTA.label}
+                    </Button>
+                  )}
+                  <Button href="/#products" variant="secondary">
+                    All products
                   </Button>
-                )}
-                <Button href="/#products" variant="secondary">
-                  All products
-                </Button>
-                {privacyPolicyPath && (
-                  <Link
-                    href={privacyPolicyPath}
-                    className="inline-flex h-11 items-center px-2 text-sm font-medium text-white/60 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline"
-                  >
-                    Privacy policy
-                  </Link>
-                )}
+                  {privacyPolicyPath && (
+                    <Link
+                      href={privacyPolicyPath}
+                      className="inline-flex h-11 items-center px-2 text-sm font-medium text-white/60 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline"
+                    >
+                      Privacy policy
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── 2. Showcase image (dark) ── */}
-      <section data-theme="dark" className="bg-ink pb-20 md:pb-28">
+      <section data-theme="dark" className={`bg-ink pb-20 md:pb-28 ${isBreaksmith ? "pt-6 md:pt-10" : ""}`}>
         <div className={CONTAINER}>
           {/* CSS reveal, like the hero copy: this shot is often the
               LCP element, so it must not wait for JS to appear. */}

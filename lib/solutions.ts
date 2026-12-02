@@ -75,8 +75,9 @@ export type PartnerPillar = {
 
 export const SOLUTIONS_HERO = {
   eyebrow: "Business Solutions",
-  headline: "Technology that works as hard as you do.",
-  lead: "ROSMOX helps growing businesses get online, organise daily work, and stay connected with customers — from your first website to the billing systems, workspace tools, and AI assistants that run your day.",
+  headline: ["Keep your business", "running smoothly."],
+  lead: "From search-ready business websites to GST billing, Google Workspace, and automated WhatsApp follow-ups — one team, built around how you work.",
+  videoSrc: "/hero/Businesses_working_after_dusk_86bf3bfc_1080p.mp4",
   tags: [
     "Websites & Local SEO",
     "Billing & Inventory",

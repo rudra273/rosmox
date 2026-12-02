@@ -1,9 +1,6 @@
 /* ──────────────────────────────────────────────────────────
-   Shared item shape for ROSMOX's reusable editorial showcase
-   components:
-     · components/ui/ExpandingPhotoPanels.tsx
-     · components/ui/AsymmetricMagazineGrid.tsx
-     · components/ui/InteractiveVisualStage.tsx
+   Shared item shape for ROSMOX's editorial showcase
+   components (e.g. components/ui/ExpandingPhotoPanels.tsx).
    ────────────────────────────────────────────────────────── */
 
 export type ShowcaseItem = {

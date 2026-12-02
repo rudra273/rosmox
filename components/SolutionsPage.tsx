@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
-import { m, useInView } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { m, useInView, useReducedMotion } from "framer-motion";
 
 import { IconArrowRight } from "@/components/icons";
 import Button from "@/components/ui/Button";
@@ -38,60 +38,114 @@ import {
    ────────────────────────────────────────────────────────── */
 
 export default function SolutionsPage() {
+  const reduceMotion = useReducedMotion() ?? false;
+  const heroRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const flowRef = useRef<HTMLOListElement>(null);
   const flowInView = useInView(flowRef, VIEWPORT);
+  const [heroInView, setHeroInView] = useState(true);
+  const [docHidden, setDocHidden] = useState(false);
+
+  const canPlayVideo = !reduceMotion && heroInView && !docHidden;
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVisibility = () => setDocHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (canPlayVideo) {
+      void v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  }, [canPlayVideo]);
 
   return (
     <>
-      {/* ── 1. Hero (dark) ── */}
-      <section data-theme="dark" className="relative overflow-clip bg-ink">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute right-[-12%] top-1/2 h-[70vmin] w-[70vmin] -translate-y-1/2 rounded-full bg-primary/10 blur-[140px]" />
+      {/* ── 1. Hero (dark — full-bleed video background) ── */}
+      <section
+        ref={heroRef}
+        data-theme="dark"
+        className="relative isolate flex min-h-svh flex-col overflow-clip bg-ink text-paper-2"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        >
+          <video
+            ref={videoRef}
+            src={SOLUTIONS_HERO.videoSrc}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover lg:origin-top-left lg:scale-115 lg:object-top-left"
+          />
+          <div className="absolute inset-0 bg-ink/70 lg:bg-linear-to-r lg:from-ink/90 lg:via-ink/65 lg:to-ink/10 lg:bg-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/20 to-ink/35" />
         </div>
 
-        <div className="container-page relative pb-20 pt-32 md:pb-28 md:pt-40">
+        <div className="container-page relative flex flex-1 flex-col justify-between pb-12 pt-32 md:pb-16 md:pt-40">
           {/* above-the-fold copy uses CSS first-paint reveals */}
-          <h1 className="max-w-4xl font-display text-display font-semibold text-white">
-            <span className="line-mask">
-              <span className="line" style={cssDelay(80)}>
-                {SOLUTIONS_HERO.headline}
-              </span>
-            </span>
-          </h1>
+          <div className="my-auto max-w-4xl py-4">
+            <h1 className="font-display text-hero-mobile font-semibold tracking-tight text-white lg:text-display">
+              {SOLUTIONS_HERO.headline.map((line, i) => (
+                <span key={line} className="line-mask">
+                  <span className="line" style={cssDelay(80 + i * 70)}>
+                    {line}
+                  </span>
+                </span>
+              ))}
+            </h1>
 
-          <p
-            className="reveal-rise mt-6 max-w-2xl text-lead text-white/60"
-            style={cssDelay(220)}
-          >
-            {SOLUTIONS_HERO.lead}
-          </p>
+            <p
+              className="reveal-rise mt-4 max-w-lg text-sm leading-relaxed text-paper/85 lg:mt-5 lg:text-lead"
+              style={cssDelay(220)}
+            >
+              {SOLUTIONS_HERO.lead}
+            </p>
 
-          <div
-            className="reveal-rise mt-9 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center"
-            style={cssDelay(300)}
-          >
-            <Button
-              href={PRIMARY_CTA.href}
-              size="lg"
-              arrow="right"
-              className="w-full sm:w-auto"
+            <div
+              className="reveal-rise mt-7 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center lg:mt-8"
+              style={cssDelay(300)}
             >
-              {PRIMARY_CTA.label}
-            </Button>
-            <Button
-              href="#by-industry"
-              size="lg"
-              variant="secondary"
-              className="w-full sm:w-auto"
-            >
-              Solutions by industry
-            </Button>
+              <Link
+                href={PRIMARY_CTA.href}
+                className="group/cta inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-white px-6 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-white/90 sm:w-auto"
+              >
+                {PRIMARY_CTA.label}
+                <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+              </Link>
+              <Button
+                href="#by-industry"
+                size="lg"
+                variant="secondary"
+                className="w-full sm:w-auto"
+              >
+                Solutions by industry
+              </Button>
+            </div>
           </div>
 
           {/* Jump links to the 5 core business solutions */}
           <nav
             aria-label="Solutions on this page"
-            className="reveal-lift mt-14 md:mt-16"
+            className="reveal-lift mt-12 md:mt-16"
             style={cssDelay(380)}
           >
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -99,7 +153,7 @@ export default function SolutionsPage() {
                 <li key={s.slug}>
                   <a
                     href={`#${s.slug}`}
-                    className="group flex h-full flex-col justify-between gap-4 rounded-md border border-white/10 bg-elevated/60 p-4 transition-colors duration-200 hover:border-white/25 hover:bg-white/[0.06]"
+                    className="group flex h-full flex-col justify-between gap-4 rounded-md border border-white/15 bg-ink/75 p-4 backdrop-blur-xs transition-colors duration-200 hover:border-white/30 hover:bg-ink/90"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex h-7 w-7 items-center justify-center rounded-sm border border-primary/40 bg-primary/10 font-mono text-xs text-glow">
@@ -111,7 +165,7 @@ export default function SolutionsPage() {
                       <p className="font-display text-base font-semibold leading-snug text-white">
                         {s.title}
                       </p>
-                      <p className="mt-1.5 font-mono text-label text-white/45">
+                      <p className="mt-1.5 font-mono text-label text-white/50">
                         {s.tag}
                       </p>
                     </div>

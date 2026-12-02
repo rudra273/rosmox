@@ -222,18 +222,17 @@ export default function Navbar() {
 
   const isDark = theme === "dark";
   const hasOpenPanel = openMenu !== null;
+  const isTransparent = !scrolled && !hasOpenPanel && !mobileOpen;
 
-  const barSurface = isDark
-    ? mobileOpen
-      ? "border-white/10 bg-ink/95"
-      : scrolled || hasOpenPanel
-        ? "border-white/10 bg-ink/90"
-        : "border-white/10 bg-ink/70"
-    : mobileOpen
-      ? "border-ink/10 bg-paper/95"
-      : scrolled || hasOpenPanel
-        ? "border-ink/10 bg-paper/90"
-        : "border-ink/10 bg-paper/80";
+  const barSurface = isTransparent
+    ? "border-transparent bg-transparent"
+    : isDark
+      ? mobileOpen
+        ? "border-white/10 bg-ink/95 backdrop-blur-md"
+        : "border-white/10 bg-ink/90 backdrop-blur-md"
+      : mobileOpen
+        ? "border-ink/10 bg-paper/95 backdrop-blur-md"
+        : "border-ink/10 bg-paper/90 backdrop-blur-md";
 
   const popoverSurface = isDark
     ? "border-white/12 bg-surface/95 text-white shadow-2xl shadow-black/50"
@@ -259,10 +258,14 @@ export default function Navbar() {
       isDark
         ? isActive
           ? "text-white"
-          : "text-white/65 hover:text-white"
+          : isTransparent
+            ? "text-white/80 hover:text-white"
+            : "text-white/65 hover:text-white"
         : isActive
           ? "text-ink"
-          : "text-ink/65 hover:text-ink",
+          : isTransparent
+            ? "text-ink/80 hover:text-ink"
+            : "text-ink/65 hover:text-ink",
     ].join(" ");
 
   const isMenuActive = (key: MenuKey) =>
@@ -306,7 +309,7 @@ export default function Navbar() {
           {/* Surface + bottom hairline kept as a sibling of the dropdown panel so backdrop-blur never nests */}
           <div
             aria-hidden
-            className={`pointer-events-none absolute inset-0 -z-10 border-b backdrop-blur-md transition-colors duration-300 ${barSurface}`}
+            className={`pointer-events-none absolute inset-0 -z-10 border-b transition-colors duration-300 ${barSurface}`}
           />
 
           <m.div
