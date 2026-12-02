@@ -6,30 +6,47 @@
 export default function Logo({
   tone = "dark",
   accentDots = false,
+  fade = false,
+  decorative = false,
   className = "h-5",
 }: {
   tone?: "dark" | "light";
   accentDots?: boolean;
+  /** Subtle top-to-bottom architectural fade (used for the giant footer wordmark) */
+  fade?: boolean;
+  decorative?: boolean;
   className?: string;
 }) {
   const toneClass = tone === "dark" ? "text-white" : "text-ink";
-  const dotClass = accentDots
-    ? tone === "dark"
-      ? "text-primary"
-      : "text-primary-ink"
-    : "";
+  const dotClass =
+    !fade && accentDots
+      ? tone === "dark"
+        ? "text-primary"
+        : "text-primary-ink"
+      : "";
+  const fillValue = fade ? "url(#rosmox-logo-fade)" : "currentColor";
 
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 801 118"
       fill="none"
-      role="img"
-      aria-label="ROSMOX"
-      className={`block w-auto shrink-0 transition-colors duration-300 ${toneClass} ${className}`}
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : "ROSMOX"}
+      aria-hidden={decorative ? true : undefined}
+      className={`block shrink-0 transition-colors duration-300 ${fade ? "h-auto w-full" : "w-auto"} ${toneClass} ${className}`}
     >
+      {fade && (
+        <defs>
+          <linearGradient id="rosmox-logo-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="currentColor" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="currentColor" stopOpacity="0.025" />
+          </linearGradient>
+        </defs>
+      )}
+
       {/* Letterforms: R · O · S · M · O · X */}
-      <g fill="currentColor">
+      <g fill={fillValue}>
         {/* R */}
         <path
           fillRule="evenodd"
@@ -48,7 +65,7 @@ export default function Logo({
       </g>
 
       {/* O cutout dots */}
-      <g fill="currentColor" className={dotClass}>
+      <g fill={fillValue} className={dotClass}>
         <circle cx="233.1" cy="31.41" r="10.22" />
         <circle cx="568.01" cy="86.59" r="10.21" />
       </g>

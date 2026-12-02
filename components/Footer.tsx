@@ -5,19 +5,29 @@ import { m } from "framer-motion";
 
 import { IconArrowRight } from "@/components/icons";
 import Logo from "@/components/ui/Logo";
-import Reveal from "@/components/ui/Reveal";
 import { DURATION, EASE_OUT, STAGGER } from "@/lib/motion";
 import { PRODUCTS } from "@/lib/products";
 import { SERVICES } from "@/lib/services";
-import { NAV_LINKS, PRIMARY_CTA, SITE, SOCIAL_LINKS, type NavLink } from "@/lib/site";
+import {
+  NAV_LINKS,
+  PRIMARY_CTA,
+  SITE,
+  SOCIAL_LINKS,
+  type NavLink,
+} from "@/lib/site";
 
 /* ──────────────────────────────────────────────────────────
    Footer
    1. Upper · brand blurb + nav-link columns (real links only —
              Social appears once SOCIAL_LINKS has entries)
-   2. Lower · legal bar + full-width ROSMOX wordmark whose
-             letters rise in as the footer arrives.
+   2. Lower · legal bar + full-width ROSMOX vector wordmark.
+
+   Uses `viewport={{ once: true, amount: "some" }}` (zero
+   negative bottom margin) so bottom-of-page elements trigger
+   immediately on mobile without requiring extra scroll.
    ────────────────────────────────────────────────────────── */
+
+const FOOTER_VIEWPORT = { once: true, amount: "some" } as const;
 
 const COLUMNS: { title: string; links: NavLink[] }[] = [
   {
@@ -40,8 +50,6 @@ const COLUMNS: { title: string; links: NavLink[] }[] = [
   },
   ...(SOCIAL_LINKS.length ? [{ title: "Social", links: SOCIAL_LINKS }] : []),
 ];
-
-const WORDMARK = "ROSMOX".split("");
 
 export default function Footer() {
   return (
@@ -70,7 +78,13 @@ export default function Footer() {
           }`}
         >
           {/* Brand blurb */}
-          <Reveal className="col-span-2 md:col-span-1">
+          <m.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FOOTER_VIEWPORT}
+            transition={{ duration: DURATION.reveal, ease: EASE_OUT }}
+            className="col-span-2 md:col-span-1"
+          >
             <Logo className="h-4 sm:h-5 md:h-6" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               We design and build AI-native products, platforms and the
@@ -83,11 +97,21 @@ export default function Footer() {
               {PRIMARY_CTA.label}
               <IconArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
-          </Reveal>
+          </m.div>
 
           {/* Link columns */}
           {COLUMNS.map((col, i) => (
-            <Reveal key={col.title} delay={0.05 + i * STAGGER}>
+            <m.div
+              key={col.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={FOOTER_VIEWPORT}
+              transition={{
+                duration: DURATION.reveal,
+                delay: 0.05 + i * STAGGER,
+                ease: EASE_OUT,
+              }}
+            >
               <h2 className="font-mono text-label uppercase text-white/50">
                 {col.title}
               </h2>
@@ -109,12 +133,12 @@ export default function Footer() {
                   );
                 })}
               </ul>
-            </Reveal>
+            </m.div>
           ))}
         </div>
       </div>
 
-      {/* ── Lower: legal bar + wordmark ── */}
+      {/* ── Lower: legal bar + custom ROSMOX vector wordmark ── */}
       <div className="relative w-full border-t border-white/10">
         <div className="container-page flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
           <p
@@ -124,7 +148,10 @@ export default function Footer() {
             © {new Date().getFullYear()} {SITE.name} — All rights reserved
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href="/privacy" className="link-underline text-sm text-white/55 hover:text-white">
+            <Link
+              href="/privacy"
+              className="link-underline text-sm text-white/55 hover:text-white"
+            >
               Privacy
             </Link>
             <a
@@ -142,28 +169,19 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* full-width ROSMOX — letters spread edge to edge */}
+        {/* Full-width custom ROSMOX SVG wordmark */}
         <div
           aria-hidden
-          className="flex w-full items-end justify-between overflow-hidden px-4 pb-2 md:px-8 md:pb-4"
+          className="w-full overflow-hidden px-4 pb-4 pt-2 md:px-8 md:pb-6 md:pt-4"
         >
-          {WORDMARK.map((letter, i) => (
-            <m.span
-              key={i}
-              initial={{ y: "60%", opacity: 0 }}
-              whileInView={{ y: "0%", opacity: 1 }}
-              viewport={{ once: true, margin: "0px 0px -5% 0px" }}
-              transition={{
-                duration: DURATION.reveal + 0.3,
-                ease: EASE_OUT,
-                delay: i * STAGGER,
-              }}
-              className="select-none bg-gradient-to-b from-white/[0.10] to-white/[0.02] bg-clip-text font-display font-bold leading-[0.8] tracking-tight text-transparent"
-              style={{ fontSize: "clamp(3rem, 17vw, 16rem)" }}
-            >
-              {letter}
-            </m.span>
-          ))}
+          <m.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FOOTER_VIEWPORT}
+            transition={{ duration: DURATION.reveal, ease: EASE_OUT }}
+          >
+            <Logo tone="dark" fade decorative className="h-auto w-full" />
+          </m.div>
         </div>
       </div>
     </footer>
