@@ -46,7 +46,7 @@ export const PRODUCTS: Product[] = [
     slug: "breaksmith",
     n: "01",
     name: "Breaksmith",
-    tagline: "AI that breaks your app before your users do.",
+    tagline: "Autonomous AI QA that tests your app and catches bugs before release.",
     tag: "AI TESTING",
     image: "/products/breaksmith/breaksmith-overview.webp",
     imageAlt: "Breaksmith dashboard overview",

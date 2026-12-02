@@ -56,12 +56,48 @@ export default function Products() {
           </Reveal>
         </div>
 
-        <div className="mt-10 lg:mt-14">
-          {/* Segmented switcher — balanced 2×2 grid on phones, single-row pill bar from sm up */}
+        {/* ── Mobile / tablet (< lg): clean ElevenLabs-style stack (title + tagline + matte UI frame) ── */}
+        <ul className="mt-10 space-y-10 lg:hidden">
+          {PRODUCTS.map((product) => (
+            <li key={product.slug}>
+              <Link href={`/products/${product.slug}`} className="group block">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                    {product.name}
+                  </h3>
+                  <IconArrowRight
+                    aria-hidden
+                    className="h-4 w-4 shrink-0 text-ink/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
+                  />
+                </div>
+                <p className="mt-1.5 max-w-md text-base leading-relaxed text-ink/60">
+                  {product.tagline}
+                </p>
+
+                <div className="mt-4 overflow-hidden rounded-lg border border-ink/[0.08] bg-paper-2 px-3 pt-3 sm:px-4 sm:pt-4">
+                  <div className="overflow-hidden rounded-t-md border-x border-t border-ink/10 bg-paper">
+                    <Image
+                      src={product.image}
+                      alt={product.imageAlt ?? `${product.name} interface`}
+                      width={PRODUCT_IMAGE_SIZE[product.slug]?.width ?? 1672}
+                      height={PRODUCT_IMAGE_SIZE[product.slug]?.height ?? 941}
+                      sizes="94vw"
+                      className="block h-auto w-full"
+                    />
+                  </div>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* ── Desktop (lg+): interactive tabbed product canvas ── */}
+        <div className="mt-14 hidden lg:block">
+          {/* Segmented switcher */}
           <div
             role="tablist"
             aria-label="ROSMOX products"
-            className="grid w-full grid-cols-2 gap-1 rounded-md bg-paper-2 p-1 sm:inline-flex sm:w-auto sm:items-center"
+            className="inline-flex items-center gap-1 rounded-md bg-paper-2 p-1"
           >
             {PRODUCTS.map((product, i) => {
               const isActive = active === i;
@@ -72,7 +108,7 @@ export default function Products() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActive(i)}
-                  className={`relative rounded-sm px-4 py-2.5 text-center text-sm font-medium transition-colors duration-200 sm:py-2 ${
+                  className={`relative rounded-sm px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                     isActive ? "text-ink" : "text-ink/60 hover:text-ink"
                   }`}
                 >
@@ -147,27 +183,12 @@ export default function Products() {
                   </div>
                 </div>
 
-                {/* Uncropped product UI inside monochrome Apple-style window frame */}
+                {/* Clean uncropped product UI */}
                 <div className="lg:col-span-7">
                   <Link
                     href={`/products/${current.slug}`}
-                    className="block overflow-hidden rounded-lg border border-ink/15 bg-paper shadow-lg shadow-ink/10"
+                    className="block overflow-hidden rounded-md border border-ink/10 bg-paper"
                   >
-                    <div
-                      aria-hidden
-                      className="flex h-9 items-center justify-between border-b border-ink/10 bg-paper px-3.5"
-                    >
-                      <span className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-full border border-ink/20 bg-ink/15" />
-                        <span className="h-2.5 w-2.5 rounded-full border border-ink/20 bg-ink/15" />
-                        <span className="h-2.5 w-2.5 rounded-full border border-ink/20 bg-ink/15" />
-                      </span>
-                      <span className="text-xs font-medium text-ink/45">
-                        {current.name}
-                      </span>
-                      <span className="w-11" />
-                    </div>
-
                     <Image
                       src={current.image}
                       alt={current.imageAlt ?? `${current.name} interface`}
