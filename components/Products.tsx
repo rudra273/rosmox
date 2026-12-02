@@ -26,6 +26,13 @@ const PRODUCT_CATEGORY: Record<string, string> = {
   "orbit-ai": "AI Platform",
 };
 
+const PRODUCT_IMAGE_SIZE: Record<string, { width: number; height: number }> = {
+  breaksmith: { width: 2940, height: 1604 },
+  vidyakalp: { width: 1672, height: 941 },
+  storely: { width: 1672, height: 941 },
+  "orbit-ai": { width: 1672, height: 941 },
+};
+
 const categoryOf = (p: Product) => PRODUCT_CATEGORY[p.slug] ?? p.tag;
 
 export default function Products() {
@@ -140,18 +147,34 @@ export default function Products() {
                   </div>
                 </div>
 
-                {/* Large 16:9 product UI */}
+                {/* Uncropped product UI inside monochrome Apple-style window frame */}
                 <div className="lg:col-span-7">
                   <Link
                     href={`/products/${current.slug}`}
-                    className="group relative block aspect-[16/9] overflow-hidden rounded-md bg-ink ring-1 ring-ink/10"
+                    className="block overflow-hidden rounded-lg border border-ink/15 bg-paper shadow-lg shadow-ink/10"
                   >
+                    <div
+                      aria-hidden
+                      className="flex h-9 items-center justify-between border-b border-ink/10 bg-paper px-3.5"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-full border border-ink/20 bg-ink/15" />
+                        <span className="h-2.5 w-2.5 rounded-full border border-ink/20 bg-ink/15" />
+                        <span className="h-2.5 w-2.5 rounded-full border border-ink/20 bg-ink/15" />
+                      </span>
+                      <span className="text-xs font-medium text-ink/45">
+                        {current.name}
+                      </span>
+                      <span className="w-11" />
+                    </div>
+
                     <Image
                       src={current.image}
                       alt={current.imageAlt ?? `${current.name} interface`}
-                      fill
+                      width={PRODUCT_IMAGE_SIZE[current.slug]?.width ?? 1672}
+                      height={PRODUCT_IMAGE_SIZE[current.slug]?.height ?? 941}
                       sizes="(min-width: 1280px) 740px, (min-width: 1024px) 56vw, 94vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                      className="block h-auto w-full"
                     />
                   </Link>
                 </div>
