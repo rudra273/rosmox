@@ -6,7 +6,6 @@ import { m, useInView, useReducedMotion } from "framer-motion";
 
 import { IconArrowRight } from "@/components/icons";
 import { PILLAR_ILLUSTRATIONS } from "@/components/PillarIllustrations";
-import Reveal from "@/components/ui/Reveal";
 import { PRINCIPLES } from "@/lib/about";
 import { DURATION, EASE_OUT, STAGGER, VIEWPORT } from "@/lib/motion";
 
@@ -15,6 +14,9 @@ import { DURATION, EASE_OUT, STAGGER, VIEWPORT } from "@/lib/motion";
    blur-to-crisp word reveal, followed by four matte
    architectural tiles (Applied AI, Data Security, Delivery
    Commitment, Long-Term Support).
+
+   On mobile (< sm), the four tiles scroll horizontally with
+   scroll-snap; from sm up they expand into a 2×2 / 4-col grid.
    ────────────────────────────────────────────────────────── */
 
 const STATEMENT_WORDS = [
@@ -27,6 +29,9 @@ export default function About() {
   const reduced = useReducedMotion() ?? false;
   const statementRef = useRef<HTMLHeadingElement>(null);
   const statementInView = useInView(statementRef, VIEWPORT);
+
+  const railRef = useRef<HTMLUListElement>(null);
+  const cardsInView = useInView(railRef, VIEWPORT);
 
   return (
     <section id="about" data-theme="light" className="bg-paper text-ink">
@@ -63,13 +68,30 @@ export default function About() {
         </h2>
       </div>
 
-      {/* ── Core commitments — matte architectural tiles ── */}
+      {/* ── Core commitments — horizontal snap rail on mobile, 2×2 / 4-col grid on sm+ ── */}
       <div className="container-page pb-20 lg:pb-28">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <ul
+          ref={railRef}
+          className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-5"
+        >
           {PRINCIPLES.map((p, i) => {
             const Illustration = PILLAR_ILLUSTRATIONS[p.slug];
             return (
-              <Reveal as="li" key={p.slug} delay={i * STAGGER}>
+              <m.li
+                key={p.slug}
+                initial={reduced ? false : { opacity: 0, y: 18 }}
+                animate={
+                  reduced || cardsInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 18 }
+                }
+                transition={{
+                  duration: reduced ? 0 : DURATION.reveal,
+                  delay: reduced ? 0 : i * STAGGER,
+                  ease: EASE_OUT,
+                }}
+                className="w-[82vw] max-w-80 shrink-0 snap-start sm:w-auto sm:max-w-none"
+              >
                 <Link
                   href={p.href}
                   className="group flex h-full flex-col rounded-lg bg-paper-2 p-6 transition-colors duration-300 hover:bg-ink/[0.06] lg:p-7"
@@ -91,7 +113,7 @@ export default function About() {
                     </span>
                   </div>
                 </Link>
-              </Reveal>
+              </m.li>
             );
           })}
         </ul>
