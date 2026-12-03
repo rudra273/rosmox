@@ -1,601 +1,673 @@
 "use client";
 
-import { Fragment, type CSSProperties, type ReactElement } from "react";
-import { m, type Variants } from "framer-motion";
+import { useId, type CSSProperties, type ReactElement } from "react";
+import { m } from "framer-motion";
 
 import { EASE_OUT } from "@/lib/motion";
 import type { ServiceSlug } from "@/lib/services";
 
 /* ──────────────────────────────────────────────────────────
-   Service illustrations — one isometric line drawing per
-   service, in the same blueprint language as the hero.
+   Service illustrations — four architectural dark-mode SVGs
+   crafted in a unified obsidian-glass + Codex Sky system:
 
-     AI      · a model stack: data flows in, signals propagate
-               layer → layer, the top layer fires an answer
-     Product · a browser slab with a handset standing in front
-     Testing · a test-run board, rows checked off, a scanner sweeping
-     SEO     · a search bar + ranking columns climbing to a lifted #1
+     AI      · Layered Attention Prism (smoked-glass stack)
+     Product · Modular Design System (12-col snapping layout)
+     Testing · Optical Verification Scanner (live laser sweep)
+     SEO     · Precision Ranking Ascent (glass pillars + curve)
 
-   All geometry is projected from 3D with `iso()` so every edge
-   is true isometric. Strokes draw in (pathLength) when the
-   card opens and retract when it closes; each drawing has one
-   small idle loop (CSS, svc-* in globals.css) that runs
-   for as long as its card is open.
+   All share viewBox="0 0 420 220", unique `useId()` <defs>,
+   and smooth CSS idle loops (`sg-*` in globals.css) that run
+   while the card is open and pause under reduced motion.
    ────────────────────────────────────────────────────────── */
 
-type V3 = [number, number, number];
-type Tone = "primary" | "glow" | "bright" | "dim" | "faint";
-
-const TONE: Record<Tone, string> = {
-  primary: "text-primary",
-  glow: "text-glow/80",
-  bright: "text-white/60",
-  dim: "text-white/25",
-  faint: "text-white/[0.13]",
+type ArtProps = {
+  uid: string;
+  live: boolean;
 };
 
-/* fills used to occlude what sits behind a face */
-const FACE = "#0a0f1c";
-const FACE_BLUE = "rgba(77, 162, 255, 0.07)";
+function cssVars(vars: Record<string, string>): CSSProperties {
+  return vars as CSSProperties;
+}
 
-const COS30 = 0.866;
+/* ── 01 · Artificial Intelligence · Layered Attention Prism ── */
 
-/** Isometric projector around screen origin (ox, oy), scaled by k */
-function iso(ox: number, oy: number, k = 1) {
-  const pt = ([x, y, z]: V3): [number, number] => [
-    ox + (x - y) * COS30 * k,
-    oy + ((x + y) * 0.5 - z) * k,
+function AIArt({ uid, live }: ArtProps) {
+  const plate = (cy: number) =>
+    `M210 ${cy - 40} L316 ${cy} L210 ${cy + 40} L104 ${cy} Z`;
+  const sideLeft = (cy: number) =>
+    `M104 ${cy} L210 ${cy + 40} L210 ${cy + 46} L104 ${cy + 6} Z`;
+  const sideRight = (cy: number) =>
+    `M316 ${cy} L210 ${cy + 40} L210 ${cy + 46} L316 ${cy + 6} Z`;
+
+  const layers = [
+    { cy: 150, accent: false, delay: "0ms" },
+    { cy: 112, accent: false, delay: "650ms" },
+    { cy: 74, accent: true, delay: "1300ms" },
   ];
-  const p = (v: V3) => {
-    const [X, Y] = pt(v);
-    return `${X.toFixed(1)} ${Y.toFixed(1)}`;
-  };
-  const poly = (pts: V3[]) => `M${pts.map(p).join(" L")} Z`;
-  const line = (a: V3, b: V3) => `M${p(a)} L${p(b)}`;
-  const chain = (pts: V3[]) => `M${pts.map(p).join(" L")}`;
-  /** horizontal rectangle at height z */
-  const quad = (x0: number, y0: number, x1: number, y1: number, z: number) =>
-    poly([
-      [x0, y0, z],
-      [x1, y0, z],
-      [x1, y1, z],
-      [x0, y1, z],
-    ]);
-  /** vertical face facing +y (screen left-front) */
-  const faceY = (x0: number, x1: number, y: number, z0: number, z1: number) =>
-    poly([
-      [x0, y, z0],
-      [x1, y, z0],
-      [x1, y, z1],
-      [x0, y, z1],
-    ]);
-  /** vertical face facing +x (screen right-front) */
-  const faceX = (x: number, y0: number, y1: number, z0: number, z1: number) =>
-    poly([
-      [x, y0, z0],
-      [x, y1, z0],
-      [x, y1, z1],
-      [x, y0, z1],
-    ]);
-  /** the visible verticals + bottom edges of a raised box */
-  const boxSides = (x0: number, y0: number, x1: number, y1: number, z0: number, z1: number) =>
-    [
-      line([x1, y0, z0], [x1, y0, z1]),
-      line([x1, y1, z0], [x1, y1, z1]),
-      line([x0, y1, z0], [x0, y1, z1]),
-      chain([
-        [x1, y0, z0],
-        [x1, y1, z0],
-        [x0, y1, z0],
-      ]),
-    ].join(" ");
-  return { p, pt, poly, line, chain, quad, faceY, faceX, boxSides };
-}
 
-/* ── draw primitives ── */
-
-const drawV: Variants = {
-  hidden: { pathLength: 0, opacity: 0, transition: { duration: 0.35, ease: EASE_OUT } },
-  visible: (i: number) => ({
-    pathLength: 1,
-    opacity: 1,
-    transition: {
-      pathLength: { duration: 0.9, ease: EASE_OUT, delay: 0.18 + i * 0.07 },
-      opacity: { duration: 0.2, delay: 0.18 + i * 0.07 },
-    },
-  }),
-};
-
-const fadeV: Variants = {
-  hidden: { opacity: 0, transition: { duration: 0.25 } },
-  visible: (i: number) => ({
-    opacity: 1,
-    transition: { duration: 0.6, ease: EASE_OUT, delay: 0.25 + i * 0.07 },
-  }),
-};
-
-const popV: Variants = {
-  hidden: { opacity: 0, scale: 0.4, transition: { duration: 0.25 } },
-  visible: (i: number) => ({
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.5, ease: EASE_OUT, delay: 0.3 + i * 0.07 },
-  }),
-};
-
-function Draw({
-  d,
-  i,
-  tone = "dim",
-  fill,
-  dashed,
-}: {
-  d: string;
-  i: number;
-  tone?: Tone;
-  fill?: string;
-  dashed?: boolean;
-}) {
-  return (
-    <m.path
-      d={d}
-      custom={i}
-      variants={dashed ? fadeV : drawV}
-      className={TONE[tone]}
-      stroke="currentColor"
-      fill={fill ?? "none"}
-      strokeDasharray={dashed ? "3 5" : undefined}
-    />
-  );
-}
-
-function Dot({
-  at,
-  i,
-  r = 2,
-  tone = "dim",
-}: {
-  at: [number, number];
-  i: number;
-  r?: number;
-  tone?: Tone;
-}) {
-  return (
-    <m.circle
-      cx={at[0]}
-      cy={at[1]}
-      r={r}
-      custom={i}
-      variants={popV}
-      className={TONE[tone]}
-      fill="currentColor"
-      stroke="none"
-      style={{ transformBox: "fill-box", transformOrigin: "center" }}
-    />
-  );
-}
-
-type ArtProps = { live: boolean };
-
-/* ── shared shapes ── */
-
-function circle([cx, cy]: [number, number], r: number) {
-  return `M${(cx - r).toFixed(1)} ${cy.toFixed(1)} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
-}
-
-function sparkle([cx, cy]: [number, number], r: number) {
-  const c = `${cx.toFixed(1)} ${cy.toFixed(1)}`;
-  return `M${cx.toFixed(1)} ${(cy - r).toFixed(1)} Q${c} ${(cx + r).toFixed(1)} ${cy.toFixed(1)} Q${c} ${cx.toFixed(1)} ${(cy + r).toFixed(1)} Q${c} ${(cx - r).toFixed(1)} ${cy.toFixed(1)} Q${c} ${cx.toFixed(1)} ${(cy - r).toFixed(1)} Z`;
-}
-
-/* ── AI · model stack ─────────────────────────────────── */
-
-/** One beat of the inference loop: a CSS class + its delay (ms) */
-function beat(cls: string, live: boolean, d: number, extra?: CSSProperties) {
-  return live
-    ? { className: cls, style: { "--d": `${d}ms`, ...extra } as CSSProperties }
-    : {};
-}
-
-/** CSS vars that carry a pulse from screen point a to b */
-function travel(a: [number, number], b: [number, number]) {
-  return { "--tx": `${(b[0] - a[0]).toFixed(1)}px`, "--ty": `${(b[1] - a[1]).toFixed(1)}px` } as CSSProperties;
-}
-
-/* the inference loop, ms into the 3.6s cycle (svc-ai-* in globals.css) */
-const T_FEED = 0;
-const T_L0 = 450;
-const T_L1 = 1250;
-const T_L2 = 2050;
-
-/* scale from a shape's own centre */
-const CENTRED = { transformBox: "fill-box", transformOrigin: "center" } as CSSProperties;
-
-function AIArt({ live }: ArtProps) {
-  const g = iso(160, 105, 1.2);
-  const S = 48;
-  const LV = [-34, 0, 34];
-  const N = [-24, 0, 24];
-  const MID: [number, number][] = [
-    [-24, -24],
-    [24, -24],
-    [24, 24],
-    [-24, 24],
-  ];
-  /* data lanes run in along the bottom plane from each side */
-  const FEED: [number, number][] = [
-    [-72, 0],
-    [0, -72],
-    [72, 0],
-    [0, 72],
-  ];
-  const core0 = g.pt([0, 0, LV[0]]);
-  const core2 = g.pt([0, 0, LV[2]]);
+  const midPts: [number, number][] = [];
+  for (let gx = -1; gx <= 1; gx++) {
+    for (let gy = -1; gy <= 1; gy++) {
+      midPts.push([210 + (gx - gy) * 26, 112 + (gx + gy) * 10]);
+    }
+  }
 
   return (
     <>
-      {/* layers, bottom → top */}
-      <Draw d={g.quad(-S, -S, S, S, LV[0])} i={0} tone="glow" />
-      <Draw d={g.quad(-S, -S, S, S, LV[1])} i={1} tone="dim" />
-      <Draw d={g.quad(-S, -S, S, S, LV[2])} i={2} tone="primary" fill={FACE_BLUE} />
+      <defs>
+        <radialGradient id={`${uid}-amb`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#2997ff" stopOpacity="0.28" />
+          <stop offset="52%" stopColor="#1d5cff" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#09090b" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-plate`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1e2433" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#0e1118" stopOpacity="0.94" />
+        </linearGradient>
+        <linearGradient id={`${uid}-plate-top`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#273a66" stopOpacity="0.88" />
+          <stop offset="55%" stopColor="#16213c" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#0e121c" stopOpacity="0.94" />
+        </linearGradient>
+        <linearGradient id={`${uid}-edge`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#7c9aff" stopOpacity="0.25" />
+          <stop offset="50%" stopColor="#ffffff" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#52acff" stopOpacity="0.35" />
+        </linearGradient>
+        <linearGradient id={`${uid}-vbeam`} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stopColor="#1d5cff" stopOpacity="0" />
+          <stop offset="50%" stopColor="#52acff" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
 
-      {/* layers light up in turn as the signal passes through */}
-      {live &&
-        LV.map((z, l) => (
-          <path
-            key={z}
-            d={g.quad(-S, -S, S, S, z)}
-            fill={FACE_BLUE}
-            stroke="none"
-            {...beat("svc-ai-glow", live, [T_L0, T_L1, T_L2][l])}
-          />
-        ))}
+      <ellipse cx="210" cy="112" rx="140" ry="76" fill={`url(#${uid}-amb)`} />
 
-      {/* corner rails between layers */}
-      {(
-        [
-          [S, -S],
-          [S, S],
-          [-S, S],
-        ] as const
-      ).map(([x, y]) => (
-        <Draw key={`${x}${y}`} d={g.line([x, y, LV[0]], [x, y, LV[2]])} i={3} tone="faint" dashed />
-      ))}
-
-      {/* input lanes into the bottom core */}
-      {FEED.map(([x, y]) => (
-        <Draw key={`f${x}${y}`} d={g.line([x, y, LV[0]], [0, 0, LV[0]])} i={3} tone="faint" dashed />
-      ))}
-
-      {/* weights: bottom fans out to the mid layer, mid converges to the top */}
-      {MID.map(([x, y], k) => (
-        <g key={k}>
-          <Draw d={g.line([0, 0, LV[0]], [x, y, LV[1]])} i={4} tone="dim" />
-          <Draw d={g.line([x, y, LV[1]], [0, 0, LV[2]])} i={5} tone="bright" />
+      {[150, 112, 74].map((cy, idx) => (
+        <g key={cy} opacity={idx === 2 ? 0.72 : 0.32}>
+          <line x1="68" y1={cy} x2="90" y2={cy} stroke="rgba(255,255,255,0.45)" strokeWidth="0.9" />
+          <rect x="54" y={cy - 2} width="8" height="4" rx="1" fill={idx === 2 ? "#52acff" : "rgba(255,255,255,0.35)"} />
+          <line x1="330" y1={cy} x2="352" y2={cy} stroke="rgba(255,255,255,0.45)" strokeWidth="0.9" />
+          <circle cx="358" cy={cy} r="2" fill={idx === 2 ? "#7c9aff" : "rgba(255,255,255,0.28)"} />
         </g>
       ))}
 
-      {/* nodes — the mid targets and the top layer flash as the signal lands */}
-      {LV.map((z, l) =>
-        N.flatMap((x) =>
-          N.map((y) => {
-            const top = l === 2;
-            const centre = x === 0 && y === 0;
-            const target = l === 1 && x !== 0 && y !== 0;
-            const dot = (
-              <Dot
-                at={g.pt([x, y, z])}
-                i={6 + l}
-                r={top && centre ? 3.2 : top ? 2.3 : 1.8}
-                tone={top ? "primary" : l === 0 ? "glow" : "dim"}
-              />
-            );
-            /* top layer ripples outward from the core */
-            const d = top ? T_L2 + (Math.abs(x) + Math.abs(y)) * 6 : T_L1;
-            return top || target ? (
-              <g key={`${l}${x}${y}`} {...beat("svc-ai-node", live, d)}>
-                {dot}
-              </g>
-            ) : (
-              <g key={`${l}${x}${y}`}>{dot}</g>
-            );
-          }),
-        ),
-      )}
+      <line x1="210" y1="34" x2="210" y2="110" stroke="rgba(255,255,255,0.09)" strokeDasharray="2 4" />
+      <line x1="104" y1="74" x2="104" y2="156" stroke="rgba(255,255,255,0.09)" strokeDasharray="2 4" />
+      <line x1="316" y1="74" x2="316" y2="156" stroke="rgba(255,255,255,0.09)" strokeDasharray="2 4" />
 
-      {live && (
-        <>
-          {/* data packets slide in and merge at the bottom core */}
-          {FEED.map(([x, y], k) => {
-            const a = g.pt([x, y, LV[0]]);
-            return (
-              <g key={`p${k}`} {...beat("svc-ai-feed", live, T_FEED + k * 70, travel(a, core0))}>
-                <path d={g.quad(x - 3, y - 3, x + 3, y + 3, LV[0])} className={TONE.glow} fill="currentColor" stroke="none" />
-              </g>
-            );
-          })}
+      {layers.map((layer, idx) => (
+        <g key={layer.cy}>
+          <path d={sideLeft(layer.cy)} fill="#0c0e14" stroke="rgba(255,255,255,0.09)" strokeWidth="0.8" />
+          <path d={sideRight(layer.cy)} fill="#111520" stroke="rgba(255,255,255,0.12)" strokeWidth="0.8" />
+          <path
+            d={plate(layer.cy)}
+            fill={layer.accent ? `url(#${uid}-plate-top)` : `url(#${uid}-plate)`}
+            stroke={layer.accent ? "rgba(82,172,255,0.62)" : "rgba(255,255,255,0.18)"}
+            strokeWidth={layer.accent ? "1.25" : "1"}
+          />
+          <path
+            d={plate(layer.cy)}
+            fill="rgba(82,172,255,0.14)"
+            stroke={`url(#${uid}-edge)`}
+            strokeWidth="1.2"
+            className={live ? "sg-step-light" : undefined}
+            style={cssVars({ "--dur": "3.8s", "--d": layer.delay })}
+          />
 
-          {/* signal pulses: bottom core → mid nodes → top core */}
-          {MID.map(([x, y], k) => {
-            const mid = g.pt([x, y, LV[1]]);
-            return (
-              <Fragment key={`s${k}`}>
-                <Pulse at={core0} {...beat("svc-ai-pulse", live, T_L0 + 120, travel(core0, mid))} />
-                <Pulse at={mid} {...beat("svc-ai-pulse", live, T_L1 + 120, travel(mid, core2))} />
-              </Fragment>
-            );
-          })}
-
-          {/* the model fires: a ring spreads across the top layer… */}
-          <g {...beat("svc-ai-fire", live, T_L2 + 80, CENTRED)}>
-            <ellipse
-              cx={core2[0]}
-              cy={core2[1]}
-              rx={1.2247 * 16 * 1.2}
-              ry={0.7071 * 16 * 1.2}
-              className={TONE.primary}
-              stroke="currentColor"
-            />
-          </g>
-
-          {/* …and an answer surfaces above it */}
-          <g {...beat("svc-ai-out", live, T_L2 + 200, CENTRED)}>
-            <path d={g.line([0, 0, LV[2] + 4], [0, 0, LV[2] + 15])} className={TONE.glow} stroke="currentColor" strokeDasharray="2 3" />
+          {idx === 0 && (
             <path
-              d={sparkle(g.pt([0, 0, LV[2] + 24]), 6.5)}
-              className={TONE.primary}
-              fill="currentColor"
-              stroke="none"
+              d="M156 150 L210 130 L264 150 L210 170 Z"
+              fill="none"
+              stroke="rgba(255,255,255,0.12)"
+              strokeDasharray="3 4"
             />
-          </g>
-        </>
-      )}
+          )}
+
+          {idx === 1 &&
+            midPts.map(([px, py], k) => (
+              <circle
+                key={k}
+                cx={px}
+                cy={py}
+                r={k === 4 ? 3 : 1.9}
+                fill={k === 4 ? "#52acff" : "rgba(185,195,255,0.55)"}
+              />
+            ))}
+
+          {idx === 2 && (
+            <>
+              <path
+                d="M168 74 L210 58 L252 74 L210 90 Z"
+                fill="rgba(82,172,255,0.1)"
+                stroke="rgba(185,195,255,0.5)"
+                strokeWidth="0.9"
+              />
+              <circle cx="210" cy="74" r="4" fill="#ffffff" />
+            </>
+          )}
+        </g>
+      ))}
+
+      {[178, 210, 242].map((x, idx) => (
+        <g key={x}>
+          <line
+            x1={x}
+            y1={idx === 1 ? 150 : 142}
+            x2={x}
+            y2={idx === 1 ? 34 : 74}
+            stroke="rgba(255,255,255,0.12)"
+            strokeWidth="1"
+          />
+          <line
+            x1={x}
+            y1={idx === 1 ? 150 : 142}
+            x2={x}
+            y2={idx === 1 ? 34 : 74}
+            stroke={`url(#${uid}-vbeam)`}
+            strokeWidth={idx === 1 ? "2" : "1.4"}
+            strokeLinecap="round"
+            strokeDasharray="22 100"
+            className={live ? "sg-flow" : undefined}
+            style={cssVars({
+              "--dur": "3.4s",
+              "--d": `${idx * 350}ms`,
+              "--dash-start": "100",
+              "--dash-end": "-40",
+            })}
+          />
+        </g>
+      ))}
+
+      <g
+        className={live ? "sg-origin sg-pulse-soft" : "sg-origin"}
+        style={cssVars({ "--dur": "3.4s" })}
+      >
+        <ellipse
+          cx="210"
+          cy="34"
+          rx="18"
+          ry="7"
+          fill="rgba(82,172,255,0.12)"
+          stroke="rgba(185,195,255,0.75)"
+          strokeWidth="1.1"
+        />
+        <circle cx="210" cy="34" r="2.6" fill="#ffffff" />
+      </g>
     </>
   );
 }
 
-/** A bright signal dot with a soft halo, travelling by --tx/--ty */
-function Pulse({ at, className, style }: { at: [number, number]; className?: string; style?: CSSProperties }) {
-  return (
-    <g className={className} style={style}>
-      <circle cx={at[0]} cy={at[1]} r={5} className={TONE.primary} fill="currentColor" stroke="none" opacity={0.25} />
-      <circle cx={at[0]} cy={at[1]} r={2} fill="white" stroke="none" />
-    </g>
-  );
-}
+/* ── 02 · Product & Platform · Modular Design System ──────── */
 
-/* ── Browser slab — used by the Product drawing ────────── */
-
-function BrowserSlab({ g }: { g: ReturnType<typeof iso> }) {
-  const X = 72;
-  const Y = 50;
+function ProductArt({ uid, live }: ArtProps) {
+  const cols = [56, 84, 112, 140, 168, 196, 224, 252, 280, 308, 336, 364];
 
   return (
     <>
-      {/* slab */}
-      <Draw d={g.boxSides(-X, -Y, X, Y, -10, 0)} i={0} tone="faint" />
-      <Draw d={g.quad(-X, -Y, X, Y, 0)} i={0} tone="dim" fill={FACE} />
+      <defs>
+        <radialGradient id={`${uid}-glow`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#1d5cff" stopOpacity="0.24" />
+          <stop offset="60%" stopColor="#0d2b6b" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#09090b" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-card`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1d222e" stopOpacity="0.96" />
+          <stop offset="100%" stopColor="#101218" stopOpacity="0.96" />
+        </linearGradient>
+        <linearGradient id={`${uid}-hero`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#1e315c" stopOpacity="0.94" />
+          <stop offset="100%" stopColor="#101420" stopOpacity="0.96" />
+        </linearGradient>
+      </defs>
 
-      {/* chrome: tab bar, traffic lights, address bar */}
-      <Draw d={g.line([-X, -36, 0], [X, -36, 0])} i={1} tone="dim" />
-      <Draw d={g.quad(-30, -46, 44, -40, 0)} i={2} tone="faint" />
-      {[-64, -57, -50].map((x) => (
-        <Dot key={x} at={g.pt([x, -43, 0])} i={2} r={1.7} tone="bright" />
+      <ellipse cx="210" cy="110" rx="158" ry="82" fill={`url(#${uid}-glow)`} />
+
+      {cols.map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1="22"
+          x2={x}
+          y2="198"
+          stroke="rgba(255,255,255,0.055)"
+          strokeWidth="1"
+        />
       ))}
-
-      {/* sidebar rows */}
-      {[-26, -16, -6, 4, 14, 24].map((y, k) => (
-        <Draw
+      {[34, 70, 142, 186].map((y) => (
+        <line
           key={y}
-          d={g.line([32, y, 0], [k === 0 ? 64 : 58, y, 0])}
-          i={3}
-          tone={k === 0 ? "bright" : "faint"}
+          x1="46"
+          y1={y}
+          x2="374"
+          y2={y}
+          stroke="rgba(255,255,255,0.055)"
+          strokeWidth="1"
         />
       ))}
 
-      {/* content cards */}
-      <Draw d={g.boxSides(-60, 8, -26, 40, 0, 7)} i={4} tone="faint" />
-      <Draw d={g.quad(-60, 8, -26, 40, 7)} i={4} tone="glow" fill={FACE} />
-      <Draw d={g.boxSides(-18, 8, 18, 40, 0, 7)} i={4} tone="faint" />
-      <Draw d={g.quad(-18, 8, 18, 40, 7)} i={4} tone="glow" fill={FACE} />
+      {[
+        [46, 22],
+        [374, 22],
+        [46, 198],
+        [374, 198],
+      ].map(([cx, cy], idx) => (
+        <g key={idx} stroke="rgba(255,255,255,0.24)" strokeWidth="1">
+          <line x1={cx - 4} y1={cy} x2={cx + 4} y2={cy} />
+          <line x1={cx} y1={cy - 4} x2={cx} y2={cy + 4} />
+        </g>
+      ))}
 
-      {/* raised hero block */}
-      <Draw d={g.boxSides(-60, -28, 18, -4, 0, 16)} i={5} tone="dim" />
-      <Draw d={g.quad(-60, -28, 18, -4, 16)} i={5} tone="primary" fill={FACE} />
-      <Draw d={g.line([-52, -20, 16], [6, -20, 16])} i={6} tone="bright" />
-      <Draw d={g.line([-52, -12, 16], [-14, -12, 16])} i={6} tone="dim" />
-    </>
-  );
-}
-
-/* ── Handset — used by the Product drawing ───────────── */
-
-function Handset({
-  g,
-  x0,
-  x1,
-  y0,
-  y1,
-  h,
-  i,
-  front,
-}: {
-  g: ReturnType<typeof iso>;
-  x0: number;
-  x1: number;
-  y0: number;
-  y1: number;
-  h: number;
-  i: number;
-  front: boolean;
-}) {
-  const screen: Tone = front ? "primary" : "dim";
-  return (
-    <>
-      {/* body: right side, top edge, front face (painted back → front) */}
-      <Draw d={g.faceX(x1, y0, y1, 0, h)} i={i} tone="faint" fill={FACE} />
-      <Draw d={g.quad(x0, y0, x1, y1, h)} i={i} tone="faint" fill={FACE} />
-      <Draw d={g.faceY(x0, x1, y1, 0, h)} i={i} tone={front ? "bright" : "dim"} fill={FACE} />
-      {/* screen + earpiece */}
-      <Draw
-        d={g.faceY(x0 + 5, x1 - 5, y1, 9, h - 12)}
-        i={i + 1}
-        tone={screen}
-        fill={front ? FACE_BLUE : undefined}
-      />
-      <Draw d={g.line([x0 + 18, y1, h - 6], [x1 - 18, y1, h - 6])} i={i + 1} tone="dim" />
-      {/* UI: header bars + media card */}
-      <Draw d={g.line([x0 + 11, y1, h - 22], [x1 - 15, y1, h - 22])} i={i + 2} tone={front ? "bright" : "dim"} />
-      <Draw d={g.line([x0 + 11, y1, h - 30], [x1 - 24, y1, h - 30])} i={i + 2} tone="dim" />
-      <Draw d={g.faceY(x0 + 11, x1 - 11, y1, 18, h - 42)} i={i + 2} tone={front ? "glow" : "faint"} />
-    </>
-  );
-}
-
-/* ── Product · browser slab + a handset in front ─────── */
-
-function ProductArt({ live }: ArtProps) {
-  const g = iso(150, 80, 1.15);
-  return (
-    <>
-      <BrowserSlab g={g} />
-      <g className={live ? "svc-float" : undefined}>
-        <Handset g={g} x0={70} x1={114} y0={56} y1={62} h={80} i={6} front />
+      <g
+        className={live ? "sg-guide-flash" : undefined}
+        style={cssVars({ "--dur": "5.2s" })}
+      >
+        <line x1="146" y1="30" x2="146" y2="192" stroke="#52acff" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="278" y1="30" x2="278" y2="192" stroke="#52acff" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="56" y1="142" x2="364" y2="142" stroke="#7c9aff" strokeWidth="1" strokeDasharray="3 3" />
       </g>
-    </>
-  );
-}
 
-/* ── Testing · test-run board + sweeping scanner ─────── */
+      {/* Top Navigation Bar */}
+      <g>
+        <rect
+          x="64"
+          y="34"
+          width="292"
+          height="26"
+          rx="6"
+          fill={`url(#${uid}-card)`}
+          stroke="rgba(255,255,255,0.16)"
+          strokeWidth="1"
+        />
+        <rect x="74" y="43" width="16" height="8" rx="2.5" fill="#52acff" />
+        <rect x="164" y="45" width="24" height="3.5" rx="1.75" fill="rgba(255,255,255,0.34)" />
+        <rect x="198" y="45" width="24" height="3.5" rx="1.75" fill="rgba(255,255,255,0.22)" />
+        <rect x="232" y="45" width="24" height="3.5" rx="1.75" fill="rgba(255,255,255,0.22)" />
+        <rect x="316" y="42" width="30" height="10" rx="5" fill="rgba(255,255,255,0.14)" />
+      </g>
 
-function TestingArt({ live }: ArtProps) {
-  const g = iso(160, 100, 1.35);
-  const X = 70;
-  const Y = 48;
-  const ROWS = [-30, -10, 10, 30];
-  const BAR_END = [36, 20, 44, 28];
-  const ACTIVE = 1;
+      {/* Left Sidebar Rail */}
+      <g
+        className={live ? "sg-snap-x" : undefined}
+        style={cssVars({ "--dur": "5.2s", "--dx": "-14px", "--dy": "0px" })}
+      >
+        <rect
+          x="64"
+          y="70"
+          width="74"
+          height="116"
+          rx="7"
+          fill={`url(#${uid}-card)`}
+          stroke="rgba(255,255,255,0.14)"
+          strokeWidth="1"
+        />
+        <rect x="74" y="82" width="54" height="12" rx="3.5" fill="rgba(82,172,255,0.18)" stroke="rgba(82,172,255,0.45)" strokeWidth="0.8" />
+        {[104, 118, 132, 146, 160].map((y, idx) => (
+          <rect
+            key={y}
+            x="76"
+            y={y}
+            width={idx === 2 ? 46 : 36}
+            height="3.5"
+            rx="1.75"
+            fill="rgba(255,255,255,0.22)"
+          />
+        ))}
+      </g>
 
-  return (
-    <>
-      {/* board */}
-      <Draw d={g.boxSides(-X, -Y, X, Y, -8, 0)} i={0} tone="faint" />
-      <Draw d={g.quad(-X, -Y, X, Y, 0)} i={0} tone="dim" fill={FACE} />
+      {/* Primary Focus Card */}
+      <g>
+        <rect
+          x="148"
+          y="70"
+          width="124"
+          height="64"
+          rx="7"
+          fill={`url(#${uid}-hero)`}
+          stroke="rgba(82,172,255,0.52)"
+          strokeWidth="1.15"
+        />
+        <line x1="158" y1="70.6" x2="262" y2="70.6" stroke="rgba(255,255,255,0.55)" strokeWidth="1" />
+        <rect x="160" y="84" width="44" height="4" rx="2" fill="#7c9aff" />
+        <rect x="160" y="95" width="92" height="6" rx="2" fill="#ffffff" />
+        <rect x="160" y="107" width="68" height="3.5" rx="1.75" fill="rgba(255,255,255,0.34)" />
+        <rect x="160" y="116" width="38" height="9" rx="4.5" fill="#2997ff" />
+      </g>
 
-      {/* test rows: checkbox tile, check, result bar, status dot */}
-      {ROWS.map((y, k) => {
-        const active = k === ACTIVE;
-        return (
-          <g key={y}>
-            <Draw d={g.boxSides(-58, y - 6, -46, y + 6, 0, 3)} i={1 + k} tone="faint" />
-            <Draw
-              d={g.quad(-58, y - 6, -46, y + 6, 3)}
-              i={1 + k}
-              tone={active ? "primary" : "dim"}
-              fill={active ? FACE_BLUE : FACE}
+      {/* Bottom Telemetry Strip */}
+      <g
+        className={live ? "sg-snap-x" : undefined}
+        style={cssVars({ "--dur": "5.2s", "--d": "180ms", "--dx": "0px", "--dy": "12px" })}
+      >
+        <rect
+          x="148"
+          y="144"
+          width="124"
+          height="42"
+          rx="7"
+          fill={`url(#${uid}-card)`}
+          stroke="rgba(255,255,255,0.14)"
+          strokeWidth="1"
+        />
+        {[160, 198, 236].map((x, idx) => (
+          <g key={x}>
+            <rect x={x} y="154" width="24" height="3" rx="1.5" fill="rgba(255,255,255,0.22)" />
+            <rect
+              x={x}
+              y="163"
+              width={idx === 1 ? 26 : 20}
+              height="12"
+              rx="2.5"
+              fill={idx === 1 ? "rgba(82,172,255,0.28)" : "rgba(255,255,255,0.08)"}
             />
-            <Draw
-              d={g.chain([
-                [-55, y - 1, 3],
-                [-52, y + 3, 3],
-                [-49, y - 4, 3],
-              ])}
-              i={2 + k}
-              tone={active ? "glow" : "bright"}
-            />
-            <Draw
-              d={g.line([-38, y, 0], [BAR_END[k], y, 0])}
-              i={2 + k}
-              tone={active ? "bright" : "faint"}
-            />
-            <Dot at={g.pt([56, y, 0])} i={3 + k} r={2} tone={active ? "primary" : "glow"} />
           </g>
-        );
-      })}
+        ))}
+      </g>
 
-      {/* scanner plane — sweeps along the rows while open */}
-      <g className={live ? "svc-scan" : undefined}>
-        <Draw d={g.faceX(-24, -Y, Y, 0, 14)} i={7} tone="glow" fill={FACE_BLUE} />
-        <Draw d={g.line([-24, -Y, 14], [-24, Y, 14])} i={8} tone="primary" />
+      {/* Right Inspector Panel */}
+      <g
+        className={live ? "sg-snap-x" : undefined}
+        style={cssVars({ "--dur": "5.2s", "--d": "120ms", "--dx": "14px", "--dy": "0px" })}
+      >
+        <rect
+          x="282"
+          y="70"
+          width="74"
+          height="116"
+          rx="7"
+          fill={`url(#${uid}-card)`}
+          stroke="rgba(255,255,255,0.14)"
+          strokeWidth="1"
+        />
+        <rect x="292" y="82" width="34" height="3.5" rx="1.75" fill="rgba(255,255,255,0.52)" />
+        <rect x="292" y="94" width="16" height="16" rx="4" fill="#2997ff" />
+        <rect x="312" y="94" width="16" height="16" rx="4" fill="#7c9aff" />
+        <rect x="332" y="94" width="14" height="16" rx="4" fill="rgba(255,255,255,0.16)" />
+
+        <line x1="292" y1="128" x2="346" y2="128" stroke="rgba(255,255,255,0.14)" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="292" y1="128" x2="326" y2="128" stroke="#52acff" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="326" cy="128" r="3.5" fill="#ffffff" />
+
+        <line x1="292" y1="148" x2="346" y2="148" stroke="rgba(255,255,255,0.14)" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="292" y1="148" x2="314" y2="148" stroke="#7c9aff" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="314" cy="148" r="3.5" fill="#ffffff" />
+
+        <rect x="292" y="164" width="54" height="10" rx="5" fill="rgba(255,255,255,0.08)" />
       </g>
     </>
   );
 }
 
-/* ── SEO · search bar + a climbing ranking chart ─────── */
+/* ── 03 · Software Testing & QA · Optical Verification Scanner ── */
 
-function SeoArt({ live }: ArtProps) {
-  const g = iso(160, 110, 1.2);
-  const X = 64;
-  const Y = 40;
-  const lens = g.pt([-50, 27, 0]);
-
-  /* rank columns, left → right (back → front), last one is #1 */
-  const COLS: [number, number][] = [
-    [-54, 10],
-    [-26, 20],
-    [2, 31],
-    [30, 44],
+function TestingArt({ uid, live }: ArtProps) {
+  const rows = [
+    { y: 70, barW: 132, spark: [12, 18, 14, 22], delay: "250ms" },
+    { y: 100, barW: 158, spark: [18, 14, 24, 16], delay: "550ms" },
+    { y: 130, barW: 118, spark: [10, 16, 20, 18], delay: "850ms" },
+    { y: 160, barW: 146, spark: [16, 22, 18, 24], delay: "1150ms" },
   ];
-  const W = 13;
-  const D0 = -28;
-  const D1 = -15;
-
-  const column = (x0: number, h: number, k: number, top: boolean) => (
-    <>
-      <Draw d={g.faceX(x0 + W, D0, D1, 0, h)} i={3 + k} tone="faint" fill={FACE} />
-      <Draw d={g.faceY(x0, x0 + W, D1, 0, h)} i={3 + k} tone={top ? "glow" : "dim"} fill={FACE} />
-      <Draw
-        d={g.quad(x0, D0, x0 + W, D1, h)}
-        i={3 + k}
-        tone={top ? "primary" : "dim"}
-        fill={top ? FACE_BLUE : FACE}
-      />
-    </>
-  );
 
   return (
     <>
-      {/* page slab */}
-      <Draw d={g.boxSides(-X, -Y, X, Y, -8, 0)} i={0} tone="faint" />
-      <Draw d={g.quad(-X, -Y, X, Y, 0)} i={0} tone="dim" fill={FACE} />
+      <defs>
+        <radialGradient id={`${uid}-glow`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#2997ff" stopOpacity="0.2" />
+          <stop offset="100%" stopColor="#09090b" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-panel`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#191d27" stopOpacity="0.96" />
+          <stop offset="100%" stopColor="#0d0f15" stopOpacity="0.98" />
+        </linearGradient>
+        <linearGradient id={`${uid}-laser`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#2997ff" stopOpacity="0" />
+          <stop offset="78%" stopColor="#52acff" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.65" />
+        </linearGradient>
+        <clipPath id={`${uid}-clip`}>
+          <rect x="42" y="54" width="336" height="136" rx="0" />
+        </clipPath>
+      </defs>
 
-      {/* search bar along the front edge */}
-      <Draw d={g.boxSides(-56, 20, 44, 34, 0, 3)} i={1} tone="faint" />
-      <Draw d={g.quad(-56, 20, 44, 34, 3)} i={1} tone="bright" fill={FACE} />
-      <Draw d={circle([lens[0], lens[1] - 3.6], 3)} i={2} tone="glow" />
-      <Draw d={g.line([-42, 27, 3], [18, 27, 3])} i={2} tone="dim" />
+      <ellipse cx="210" cy="112" rx="168" ry="86" fill={`url(#${uid}-glow)`} />
 
-      {/* trend line through the column tops */}
-      <Draw
-        d={g.chain(COLS.map(([x, h]) => [x + W / 2, (D0 + D1) / 2, h + 6] as V3))}
-        i={7}
-        tone="glow"
-        dashed
+      <rect
+        x="42"
+        y="26"
+        width="336"
+        height="168"
+        rx="12"
+        fill={`url(#${uid}-panel)`}
+        stroke="rgba(255,255,255,0.16)"
+        strokeWidth="1.1"
       />
+      <line x1="56" y1="26.6" x2="364" y2="26.6" stroke="rgba(255,255,255,0.34)" strokeWidth="1" />
 
-      {/* columns — #1 lifts, sparkle marks the AI answer */}
-      {COLS.map(([x, h], k) => {
-        const top = k === COLS.length - 1;
-        return top ? (
-          <g key={x} className={live ? "svc-lift" : undefined}>
-            {column(x, h, k, true)}
-            <g className={live ? "svc-blink" : undefined}>
-              <m.path
-                d={sparkle(g.pt([x + W / 2, (D0 + D1) / 2, h + 16]), 7)}
-                custom={8}
-                variants={popV}
-                className={TONE.primary}
-                fill="currentColor"
-                stroke="none"
-                style={{ transformBox: "fill-box", transformOrigin: "center" }}
-              />
-            </g>
+      <line x1="42" y1="54" x2="378" y2="54" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+      <rect x="58" y="37" width="66" height="5" rx="2.5" fill="rgba(255,255,255,0.52)" />
+      <rect x="132" y="38" width="34" height="3.5" rx="1.75" fill="rgba(255,255,255,0.2)" />
+      <rect
+        x="306"
+        y="33"
+        width="56"
+        height="14"
+        rx="7"
+        fill="rgba(41,151,255,0.14)"
+        stroke="rgba(82,172,255,0.52)"
+        strokeWidth="0.9"
+      />
+      <path
+        d="M316 40 L318.8 42.6 L324 37.6"
+        stroke="#52acff"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="329" y="38.5" width="24" height="3" rx="1.5" fill="rgba(255,255,255,0.72)" />
+
+      {rows.map((row, idx) => (
+        <g key={row.y}>
+          {idx > 0 && (
+            <line x1="58" y1={row.y - 6} x2="362" y2={row.y - 6} stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+          )}
+
+          <rect
+            x="58"
+            y={row.y}
+            width="18"
+            height="18"
+            rx="4.5"
+            fill="rgba(41,151,255,0.12)"
+            stroke="rgba(82,172,255,0.48)"
+            strokeWidth="1"
+          />
+          <path
+            d={`M63 ${row.y + 9.2} L66 ${row.y + 12.2} L71.5 ${row.y + 6.4}`}
+            stroke="#ffffff"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={live ? "sg-check-pop" : undefined}
+            style={cssVars({ "--dur": "4.8s", "--d": row.delay })}
+          />
+
+          <rect x="88" y={row.y + 4} width="192" height="4" rx="2" fill="rgba(255,255,255,0.08)" />
+          <rect
+            x="88"
+            y={row.y + 4}
+            width={row.barW}
+            height="4"
+            rx="2"
+            fill={idx === 1 ? "#52acff" : "rgba(185,195,255,0.58)"}
+            className={live ? "sg-origin-left sg-bar-reveal" : "sg-origin-left"}
+            style={cssVars({ "--dur": "4.8s", "--d": row.delay })}
+          />
+          <rect x="88" y={row.y + 12} width={Math.round(row.barW * 0.56)} height="2.5" rx="1.25" fill="rgba(255,255,255,0.18)" />
+
+          {row.spark.map((h, k) => (
+            <rect
+              key={k}
+              x={312 + k * 12}
+              y={row.y + 18 - Math.round(h * 0.6)}
+              width="6"
+              height={Math.round(h * 0.6)}
+              rx="1.5"
+              fill={k === 3 ? "rgba(82,172,255,0.65)" : "rgba(255,255,255,0.18)"}
+            />
+          ))}
+        </g>
+      ))}
+
+      {live && (
+        <g clipPath={`url(#${uid}-clip)`}>
+          <g className="sg-scan-x" style={cssVars({ "--dur": "4.8s" })}>
+            <rect x="34" y="54" width="46" height="136" fill={`url(#${uid}-laser)`} />
+            <line x1="80" y1="54" x2="80" y2="190" stroke="#7c9aff" strokeWidth="1.4" opacity="0.9" />
           </g>
-        ) : (
-          <g key={x}>{column(x, h, k, false)}</g>
+        </g>
+      )}
+    </>
+  );
+}
+
+/* ── 04 · SEO & AI Search · Precision Ranking Ascent ──────── */
+
+function SeoArt({ uid, live }: ArtProps) {
+  const pillars = [
+    { x: 64, h: 38 },
+    { x: 122, h: 58 },
+    { x: 180, h: 82 },
+    { x: 238, h: 108 },
+    { x: 296, h: 140, top: true },
+  ];
+  const base = 188;
+
+  return (
+    <>
+      <defs>
+        <radialGradient id={`${uid}-glow`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#52acff" stopOpacity="0.34" />
+          <stop offset="55%" stopColor="#1d5cff" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#09090b" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-col`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#232836" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#101218" stopOpacity="0.32" />
+        </linearGradient>
+        <linearGradient id={`${uid}-col-top`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#52acff" stopOpacity="0.46" />
+          <stop offset="48%" stopColor="#1d5cff" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#0d2b6b" stopOpacity="0.06" />
+        </linearGradient>
+        <linearGradient id={`${uid}-curve`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#7c9aff" stopOpacity="0.2" />
+          <stop offset="65%" stopColor="#52acff" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+        </linearGradient>
+      </defs>
+
+      <ellipse cx="304" cy="92" rx="108" ry="82" fill={`url(#${uid}-glow)`} />
+
+      {[56, 100, 144].map((y) => (
+        <line key={y} x1="46" y1={y} x2="374" y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 5" />
+      ))}
+      <line x1="46" y1={base} x2="374" y2={base} stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+
+      <g>
+        <rect
+          x="56"
+          y="30"
+          width="136"
+          height="26"
+          rx="13"
+          fill="#141822"
+          stroke="rgba(255,255,255,0.14)"
+          strokeWidth="1"
+        />
+        <circle cx="72" cy="42.5" r="4.2" stroke="#7c9aff" strokeWidth="1.25" />
+        <line x1="75" y1="45.6" x2="78" y2="48.5" stroke="#7c9aff" strokeWidth="1.25" strokeLinecap="round" />
+        <rect x="86" y="41" width="58" height="3.5" rx="1.75" fill="rgba(255,255,255,0.52)" />
+        <rect x="150" y="41" width="26" height="3.5" rx="1.75" fill="rgba(255,255,255,0.18)" />
+      </g>
+
+      {pillars.map((col) => {
+        const y = base - col.h;
+        return (
+          <g
+            key={col.x}
+            className={col.top && live ? "sg-float-slow" : undefined}
+            style={col.top ? cssVars({ "--dur": "4.6s" }) : undefined}
+          >
+            <rect
+              x={col.x}
+              y={y}
+              width="42"
+              height={col.h}
+              rx="6"
+              fill={col.top ? `url(#${uid}-col-top)` : `url(#${uid}-col)`}
+              stroke={col.top ? "rgba(82,172,255,0.68)" : "rgba(255,255,255,0.14)"}
+              strokeWidth={col.top ? "1.2" : "1"}
+            />
+            <line
+              x1={col.x + 6}
+              y1={y + 0.8}
+              x2={col.x + 36}
+              y2={y + 0.8}
+              stroke={col.top ? "#ffffff" : "rgba(255,255,255,0.34)"}
+              strokeWidth={col.top ? "1.6" : "1"}
+              strokeLinecap="round"
+            />
+            {col.top && (
+              <>
+                <text
+                  x={col.x + 21}
+                  y={y + 22}
+                  textAnchor="middle"
+                  fill="#ffffff"
+                  fontSize="10"
+                  fontFamily="var(--font-mono), monospace"
+                  fontWeight="600"
+                >
+                  01
+                </text>
+                <circle
+                  cx={col.x + 21}
+                  cy={y - 16}
+                  r="7"
+                  fill="rgba(82,172,255,0.18)"
+                  stroke="rgba(185,195,255,0.7)"
+                  strokeWidth="1"
+                  className={live ? "sg-origin sg-pulse-soft" : "sg-origin"}
+                  style={cssVars({ "--dur": "3.2s" })}
+                />
+                <circle cx={col.x + 21} cy={y - 16} r="2.5" fill="#ffffff" />
+              </>
+            )}
+          </g>
         );
       })}
+
+      <path
+        d="M85 138 C142 128 214 96 317 34"
+        stroke="rgba(255,255,255,0.16)"
+        strokeWidth="1.2"
+        strokeDasharray="3 5"
+        fill="none"
+      />
+      <path
+        d="M85 138 C142 128 214 96 317 34"
+        stroke={`url(#${uid}-curve)`}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        fill="none"
+        strokeDasharray="48 240"
+        className={live ? "sg-flow" : undefined}
+        style={cssVars({
+          "--dur": "3.8s",
+          "--dash-start": "240",
+          "--dash-end": "-64",
+        })}
+      />
     </>
   );
 }
@@ -616,20 +688,21 @@ export default function ServiceGraphic({
   open: boolean;
   reduceMotion: boolean;
 }) {
+  const uid = useId().replace(/:/g, "");
   const Art = ART[art];
+  const visible = reduceMotion || open;
+
   return (
     <m.svg
-      viewBox="0 0 320 210"
+      viewBox="0 0 420 220"
       className="h-full w-full"
       fill="none"
-      strokeWidth="1.3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      initial={reduceMotion ? "visible" : "hidden"}
-      animate={reduceMotion || open ? "visible" : "hidden"}
+      initial={reduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
+      animate={visible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.65, ease: EASE_OUT }}
       aria-hidden
     >
-      <Art live={open && !reduceMotion} />
+      <Art uid={uid} live={open && !reduceMotion} />
     </m.svg>
   );
 }

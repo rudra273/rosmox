@@ -234,90 +234,102 @@ body {
   animation-delay: var(--delay, 0ms);
 }
 
-/* ── Services: per-illustration idle loops + node ping ────
-   Applied only while a card is focused (see ServiceGraphics). */
-@keyframes svc-blink {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-@keyframes svc-lift {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-@keyframes svc-float {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(2px, -7px); }
-}
-@keyframes svc-scan {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(62px, 36px); }
-}
+/* ── Services: timeline node ping + SVG card animations ────
+   Idle loops applied only while a card is open (see ServiceGraphics). */
 @keyframes svc-ping {
   from { transform: scale(1); opacity: 0.7; }
   to { transform: scale(3.4); opacity: 0; }
 }
-.svc-blink {
-  animation: svc-blink 2.4s var(--ease-in-out) infinite;
-  animation-delay: var(--d, 0ms);
-}
-.svc-lift { animation: svc-lift 3.6s var(--ease-in-out) infinite; }
-.svc-float { animation: svc-float 4.8s var(--ease-in-out) infinite; }
-.svc-scan { animation: svc-scan 4.2s var(--ease-in-out) infinite; }
 .svc-ping { animation: svc-ping 0.9s var(--ease-out-expo) forwards; }
 
-/* AI inference loop — every beat shares one 3.6s cycle and is
-   placed in it by --d, so data in → layer 1 → layer 2 → fire
-   stay in step. `both` keeps each beat hidden until its turn. */
-@keyframes svc-ai-feed {
-  0% { transform: translate(0, 0); opacity: 0; }
-  4% { opacity: 1; }
-  13% { transform: translate(var(--tx), var(--ty)); opacity: 1; }
-  16%, 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
+@keyframes sg-flow {
+  0% { stroke-dashoffset: var(--dash-start, 180); opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { stroke-dashoffset: var(--dash-end, -180); opacity: 0; }
 }
-@keyframes svc-ai-pulse {
-  0% { transform: translate(0, 0); opacity: 0; }
-  3% { opacity: 1; }
-  19% { transform: translate(var(--tx), var(--ty)); opacity: 1; }
-  23%, 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
+@keyframes sg-pulse-soft {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
 }
-@keyframes svc-ai-glow {
-  0%, 100% { opacity: 0; }
-  7% { opacity: 1; }
-  30% { opacity: 0; }
+@keyframes sg-float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
 }
-@keyframes svc-ai-node {
-  0%, 100% { opacity: 0.45; }
-  6% { opacity: 1; }
-  32% { opacity: 0.45; }
+@keyframes sg-scan-x {
+  0% { transform: translateX(0px); opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(286px); opacity: 0; }
 }
-@keyframes svc-ai-fire {
-  0% { transform: scale(0.2); opacity: 0; }
-  3% { opacity: 0.9; }
-  30%, 100% { transform: scale(1.9); opacity: 0; }
+@keyframes sg-step-light {
+  0%, 100% { opacity: 0.28; }
+  22%, 44% { opacity: 1; }
+  62% { opacity: 0.28; }
 }
-@keyframes svc-ai-out {
-  0% { transform: translateY(6px) scale(0.4); opacity: 0; }
-  8%, 30% { transform: translateY(0) scale(1); opacity: 1; }
-  40%, 100% { transform: translateY(-4px) scale(0.85); opacity: 0; }
+@keyframes sg-snap-x {
+  0%, 18% { transform: translateX(var(--dx, 0px)) translateY(var(--dy, 0px)); opacity: 0.72; }
+  36%, 76% { transform: translateX(0px) translateY(0px); opacity: 1; }
+  92%, 100% { transform: translateX(var(--dx, 0px)) translateY(var(--dy, 0px)); opacity: 0.72; }
 }
-.svc-ai-feed,
-.svc-ai-pulse,
-.svc-ai-glow,
-.svc-ai-node,
-.svc-ai-fire,
-.svc-ai-out {
-  animation-duration: 3.6s;
-  animation-timing-function: var(--ease-in-out);
-  animation-iteration-count: infinite;
-  animation-fill-mode: both;
+@keyframes sg-guide-flash {
+  0%, 28%, 82%, 100% { opacity: 0; }
+  38%, 68% { opacity: 0.85; }
+}
+@keyframes sg-bar-reveal {
+  0%, 10% { transform: scaleX(0.35); opacity: 0.45; }
+  35%, 78% { transform: scaleX(1); opacity: 1; }
+  95%, 100% { transform: scaleX(0.35); opacity: 0.45; }
+}
+@keyframes sg-check-pop {
+  0%, 14% { stroke-dashoffset: 18; opacity: 0.25; }
+  30%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 18; opacity: 0.25; }
+}
+
+.sg-origin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sg-origin-left {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.sg-flow {
+  animation: sg-flow var(--dur, 3.6s) var(--ease-in-out) infinite;
   animation-delay: var(--d, 0ms);
 }
-.svc-ai-feed { animation-name: svc-ai-feed; }
-.svc-ai-pulse { animation-name: svc-ai-pulse; }
-.svc-ai-glow { animation-name: svc-ai-glow; }
-.svc-ai-node { animation-name: svc-ai-node; }
-.svc-ai-fire { animation-name: svc-ai-fire; animation-timing-function: var(--ease-out-expo); }
-.svc-ai-out { animation-name: svc-ai-out; animation-timing-function: var(--ease-out-expo); }
+.sg-pulse-soft {
+  animation: sg-pulse-soft var(--dur, 3.6s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+.sg-float-slow {
+  animation: sg-float-slow var(--dur, 4.8s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+.sg-scan-x {
+  animation: sg-scan-x var(--dur, 4.8s) var(--ease-in-out) infinite;
+}
+.sg-step-light {
+  animation: sg-step-light var(--dur, 4.2s) var(--ease-in-out) infinite;
+  animation-delay: var(--d, 0ms);
+}
+.sg-snap-x {
+  animation: sg-snap-x var(--dur, 5.2s) var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+.sg-guide-flash {
+  animation: sg-guide-flash var(--dur, 5.2s) var(--ease-in-out) infinite;
+}
+.sg-bar-reveal {
+  animation: sg-bar-reveal var(--dur, 4.6s) var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
+.sg-check-pop {
+  stroke-dasharray: 18;
+  animation: sg-check-pop var(--dur, 4.8s) var(--ease-out-expo) infinite;
+  animation-delay: var(--d, 0ms);
+}
 
 /* Card spotlight: a soft blue light under the pointer (--mx/--my) */
 .tile-spot {
@@ -583,28 +595,26 @@ body {
   .reveal-lift,
   .line-mask > .line,
   .page-enter,
-  .svc-blink,
-  .svc-lift,
-  .svc-float,
-  .svc-scan,
-  .svc-ai-feed,
-  .svc-ai-pulse,
-  .svc-ai-glow,
-  .svc-ai-node,
-  .svc-ai-fire,
-  .svc-ai-out,
   .btn-fx::before,
   .svc-ping,
+  .sg-flow,
+  .sg-pulse-soft,
+  .sg-float-slow,
+  .sg-scan-x,
+  .sg-step-light,
+  .sg-snap-x,
+  .sg-guide-flash,
+  .sg-bar-reveal,
+  .sg-check-pop,
   .atmo-drift-a,
   .atmo-drift-b {
     animation: none;
   }
-  .svc-ping,
-  .svc-ai-feed,
-  .svc-ai-pulse,
-  .svc-ai-glow,
-  .svc-ai-fire,
-  .svc-ai-out {
+  .svc-ping {
     opacity: 0;
+  }
+  .sg-check-pop {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }

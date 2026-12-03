@@ -243,11 +243,15 @@ function ServiceCard({
 }) {
   const { n, title, desc, slug } = service;
 
-  /* The illustration (dozens of animated paths) mounts the first
-     time the card opens — it draws in at that moment anyway, and
+  /* The illustration mounts the first time the card opens —
      skipping it at load keeps hydration light. */
-  const [graphicMounted, setGraphicMounted] = useState(false);
-  if (open && !graphicMounted) setGraphicMounted(true);
+  const [graphicMounted, setGraphicMounted] = useState(open || reduceMotion);
+  useEffect(() => {
+    if (open && !graphicMounted) {
+      const id = requestAnimationFrame(() => setGraphicMounted(true));
+      return () => cancelAnimationFrame(id);
+    }
+  }, [open, graphicMounted]);
 
   const progress = useMotionValue(reduceMotion ? 1 : 0);
   useEffect(() => {
@@ -287,46 +291,36 @@ function ServiceCard({
       >
         {/* header */}
         <div
-          className={`flex h-[var(--hh)] items-center gap-4 border-b px-4 transition-colors duration-500 md:px-5 ${frame}`}
+          className={`flex h-[var(--hh)] items-center gap-3.5 border-b px-4 transition-colors duration-500 md:gap-4 md:px-5 ${frame}`}
         >
           <span
-            className={`flex h-9 w-9 shrink-0 items-center justify-center border font-mono text-xs transition-colors duration-500 ${
+            className={`flex h-8 w-8 shrink-0 items-center justify-center border font-mono text-[11px] tabular-nums tracking-[0.06em] transition-colors duration-500 ${
               open ? "border-primary/50 text-glow" : "border-white/15 text-white/60"
             }`}
           >
             {n}
           </span>
           <h3
-            className={`font-mono text-sm uppercase tracking-[0.12em] transition-colors duration-500 ${
+            className={`font-display text-[1.0625rem] font-medium tracking-[-0.015em] transition-colors duration-500 md:text-[1.125rem] ${
               open ? "text-white" : "text-white/50"
             }`}
           >
             <ScrambleTitle text={title} play={open} reduceMotion={reduceMotion} />
           </h3>
-          <span
-            aria-hidden
-            className={`ml-auto h-1.5 w-1.5 rounded-full transition-[background-color,box-shadow] duration-500 ${
-              focused
-                ? "bg-glow shadow-[0_0_10px_rgba(130,190,255,0.9)]"
-                : open
-                  ? "bg-white/30"
-                  : "bg-white/10"
-            }`}
-          />
         </div>
 
         {/* illustration on a faint blueprint dot-grid — inert while
             folded so hidden content never takes keyboard focus */}
-        <div className="relative h-[200px] md:h-[230px]" inert={!open && !reduceMotion}>
+        <div className="relative h-[205px] md:h-[235px]" inert={!open && !reduceMotion}>
           <div
             aria-hidden
-            className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
+            className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
           />
           <m.div
             initial={false}
-            animate={{ opacity: focused || reduceMotion ? 1 : 0.6 }}
+            animate={{ opacity: focused || reduceMotion ? 1 : 0.68 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
-            className="absolute inset-0 px-4 py-2.5"
+            className="absolute inset-0 px-3 py-2"
           >
             {(graphicMounted || reduceMotion) && (
               <ServiceGraphic
@@ -350,7 +344,7 @@ function ServiceCard({
           className="border-t border-white/10 p-4 md:p-5"
           inert={!open && !reduceMotion}
         >
-          <p className="min-h-[2lh] text-sm leading-relaxed text-white/65 md:text-[0.9375rem]">{desc}</p>
+          <p className="min-h-[2lh] text-[0.9375rem] leading-[1.6] text-white/75">{desc}</p>
         </m.div>
       </m.article>
 
