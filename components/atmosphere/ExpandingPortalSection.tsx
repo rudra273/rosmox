@@ -55,7 +55,7 @@ export default function ExpandingPortalSection({
       <section
         id={id}
         data-theme="dark"
-        className="relative scroll-mt-16 bg-ink text-white"
+        className="relative scroll-mt-16 bg-ink text-white dark:border-t dark:border-white/10 dark:bg-surface"
       >
         <div className="container-page pb-14 pt-20 md:text-center lg:pb-20 lg:pt-28">
           <h2 className="mx-auto max-w-4xl font-display text-h2 font-semibold tracking-tight text-white lg:text-display">
@@ -73,13 +73,13 @@ export default function ExpandingPortalSection({
   }
 
   return (
-    <div ref={triggerRef} className="relative bg-paper">
-      {/* Pure-black expanding obsidian portal — widens smoothly edge-to-edge on natural scroll */}
+    <div ref={triggerRef} className="relative bg-paper dark:bg-ink">
+      {/* Dark expanding obsidian portal — pure ink in light mode, raised dark surface in dark mode so the arch remains crisp */}
       <m.section
         id={id}
         data-theme="dark"
         style={{ clipPath: portalClip }}
-        className="relative isolate scroll-mt-16 overflow-x-clip bg-ink text-white"
+        className="relative isolate scroll-mt-16 overflow-x-clip bg-ink text-white dark:border-t dark:border-white/10 dark:bg-surface"
       >
         {/* Heading framed right inside the opening portal */}
         <m.div

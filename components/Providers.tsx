@@ -4,9 +4,12 @@ import type { ReactNode } from "react";
 import { LazyMotion, MotionConfig } from "framer-motion";
 
 import SmoothScroll from "@/components/SmoothScroll";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 /* Root client providers.
 
+   · ThemeProvider — syncs light/dark appearance with localStorage and
+     `html[data-appearance]` (initialized before first paint in layout).
    · LazyMotion — components use the slim `m` component, and Framer's
      feature bundle (lib/motion-features.ts) loads as its own chunk
      after hydration, keeping it out of the critical JS. `strict`
@@ -20,10 +23,12 @@ const loadMotionFeatures = () => import("@/lib/motion-features").then((mod) => m
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
-      <MotionConfig reducedMotion="user">
-        <SmoothScroll>{children}</SmoothScroll>
-      </MotionConfig>
-    </LazyMotion>
+    <ThemeProvider>
+      <LazyMotion features={loadMotionFeatures} strict>
+        <MotionConfig reducedMotion="user">
+          <SmoothScroll>{children}</SmoothScroll>
+        </MotionConfig>
+      </LazyMotion>
+    </ThemeProvider>
   );
 }

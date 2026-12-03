@@ -22,12 +22,12 @@ export default function Home() {
     <>
       <DiscussProjectButton />
 
-      {/* Hero — dark, Codex Sky atmosphere dissolving into ink */}
+      {/* Hero — auto Light / Dark Codex Sky atmosphere */}
       <Hero />
 
       <About />
 
-      {/* Services — zero-pause expanding obsidian portal into dark scroll timeline */}
+      {/* Services — always-dark zero-pause expanding obsidian portal into dark scroll timeline */}
       <ExpandingPortalSection
         id="services"
         heading="Expertise that moves you forward."
@@ -36,13 +36,13 @@ export default function Home() {
         <Services embedded />
       </ExpandingPortalSection>
 
-      {/* Products — light, card grid */}
+      {/* Products — interactive tabbed showcase with Light / Dark Codex Sky frames */}
       <Products />
 
-      {/* Case Studies — light, expanding photo panels */}
+      {/* Case Studies — expanding photo panels */}
       <CaseStudies />
 
-      {/* Contact — light, FAQ + CTA */}
+      {/* Contact — FAQ + compact inline form */}
       <Contact />
     </>
   );

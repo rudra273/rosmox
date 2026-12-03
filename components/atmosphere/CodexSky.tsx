@@ -93,7 +93,7 @@ export function CodexSkyCardFrame({
   className = "",
   children,
 }: {
-  tone?: AtmosphereTone;
+  tone?: AtmosphereTone | "auto";
   flushBottom?: boolean;
   className?: string;
   children: ReactNode;
@@ -102,27 +102,56 @@ export function CodexSkyCardFrame({
     ? "px-4 pt-4 sm:px-6 sm:pt-6"
     : "p-4 sm:p-6";
 
+  const shellClass =
+    tone === "auto"
+      ? "bg-paper-2 dark:bg-ink"
+      : tone === "dark"
+        ? "bg-ink"
+        : "bg-paper-2";
+
   return (
     <div
-      className={`relative overflow-hidden rounded-lg ${
-        tone === "dark"
-          ? "bg-ink"
-          : "border border-ink/8 bg-paper-2"
-      } ${pad} ${className}`}
+      className={`relative overflow-hidden rounded-lg ${shellClass} ${pad} ${className}`}
     >
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 ${
-          tone === "dark" ? "atmo-codex-dark-base" : "atmo-codex-card-plate"
-        }`}
-      />
-      <div
-        aria-hidden="true"
-        className={`atmo-drift-a pointer-events-none absolute -inset-8 opacity-75 ${
-          tone === "dark" ? "atmo-codex-dark-veil" : "atmo-codex-light-veil"
-        }`}
-      />
-      <FilmGrain tone={tone} />
+      {tone === "auto" ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="atmo-codex-card-plate pointer-events-none absolute inset-0 dark:hidden"
+          />
+          <div
+            aria-hidden="true"
+            className="atmo-codex-light-veil atmo-drift-a pointer-events-none absolute -inset-8 opacity-75 dark:hidden"
+          />
+          <FilmGrain tone="light" className="dark:hidden" />
+
+          <div
+            aria-hidden="true"
+            className="atmo-codex-dark-base pointer-events-none absolute inset-0 hidden dark:block"
+          />
+          <div
+            aria-hidden="true"
+            className="atmo-codex-dark-veil atmo-drift-a pointer-events-none absolute -inset-8 hidden opacity-75 dark:block"
+          />
+          <FilmGrain tone="dark" className="hidden dark:block" />
+        </>
+      ) : (
+        <>
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 ${
+              tone === "dark" ? "atmo-codex-dark-base" : "atmo-codex-card-plate"
+            }`}
+          />
+          <div
+            aria-hidden="true"
+            className={`atmo-drift-a pointer-events-none absolute -inset-8 opacity-75 ${
+              tone === "dark" ? "atmo-codex-dark-veil" : "atmo-codex-light-veil"
+            }`}
+          />
+          <FilmGrain tone={tone} />
+        </>
+      )}
       <div className="relative z-10">{children}</div>
     </div>
   );
@@ -133,16 +162,19 @@ export function CodexSkyText({
   className = "",
   children,
 }: {
-  tone?: AtmosphereTone;
+  tone?: AtmosphereTone | "auto";
   className?: string;
   children: ReactNode;
 }) {
+  const toneClass =
+    tone === "auto"
+      ? "atmo-codex-text-auto"
+      : tone === "dark"
+        ? "atmo-codex-text-dark"
+        : "atmo-codex-text-light";
+
   return (
-    <span
-      className={`bg-clip-text text-transparent ${
-        tone === "dark" ? "atmo-codex-text-dark" : "atmo-codex-text-light"
-      } ${className}`}
-    >
+    <span className={`bg-clip-text text-transparent ${toneClass} ${className}`}>
       {children}
     </span>
   );

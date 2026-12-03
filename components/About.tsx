@@ -38,12 +38,16 @@ export default function About() {
   const cardsInView = useInView(railRef, VIEWPORT);
 
   return (
-    <section id="about" data-theme="light" className="bg-paper text-ink">
+    <section
+      id="about"
+      data-theme="auto"
+      className="bg-paper text-ink dark:bg-ink dark:text-white"
+    >
       {/* ── Positioning statement ── */}
       <div className="container-page pb-16 pt-20 lg:pb-24 lg:pt-28">
         <h2
           ref={statementRef}
-          className="mx-auto max-w-5xl text-center font-statement text-statement font-light text-balance text-ink"
+          className="mx-auto max-w-5xl text-center font-statement text-statement font-light text-balance text-ink dark:text-white"
         >
           {STATEMENT_WORDS.map((word, i) => {
             const isAccent = GRADIENT_WORD_INDICES.has(i);
@@ -68,7 +72,7 @@ export default function About() {
                   className={`inline-block ${isAccent ? "font-semibold" : ""}`}
                 >
                   {isAccent ? (
-                    <CodexSkyText tone="light" className="pb-[0.04em]">
+                    <CodexSkyText tone="auto" className="pb-[0.04em]">
                       {word}
                     </CodexSkyText>
                   ) : (
@@ -108,20 +112,20 @@ export default function About() {
               >
                 <Link
                   href={p.href}
-                  className="group flex h-full flex-col rounded-lg bg-paper-2 p-6 transition-colors duration-300 hover:bg-ink/[0.06] lg:p-7"
+                  className="group flex h-full flex-col rounded-lg bg-paper-2 p-6 transition-colors duration-300 hover:bg-ink/[0.06] dark:border dark:border-white/[0.06] dark:bg-surface dark:hover:bg-elevated lg:p-7"
                 >
-                  <div className="flex aspect-[4/3] items-center justify-center py-4 text-ink">
-                    <Illustration className="h-full w-full max-w-56" />
+                  <div className="flex aspect-[4/3] items-center justify-center py-4 text-ink dark:text-white">
+                    <Illustration tone="auto" className="h-full w-full max-w-56" />
                   </div>
 
                   <div className="mt-6 flex flex-1 flex-col">
-                    <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-ink dark:text-white">
                       {p.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                    <p className="mt-2 text-sm leading-relaxed text-ink/60 dark:text-white/60">
                       {p.desc}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-ink transition-colors duration-200 group-hover:text-primary-ink">
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-ink transition-colors duration-200 group-hover:text-primary-ink dark:text-white dark:group-hover:text-primary">
                       {p.ctaLabel}
                       <IconArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>

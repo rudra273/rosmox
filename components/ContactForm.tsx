@@ -31,7 +31,7 @@ import { SITE } from "@/lib/site";
    come from useId, so more than one form can share a page.
    ────────────────────────────────────────────────────────── */
 
-type Tone = "dark" | "light";
+type Tone = "dark" | "light" | "auto";
 
 /* every colour the form uses, per surface */
 const TONES = {
@@ -43,6 +43,7 @@ const TONES = {
     compactInput:
       "border-white/20 text-white placeholder:text-white/35 hover:border-white/40 focus:border-white",
     compactInvalid: "border-red-400 focus:border-red-400",
+    compactSubmit: "bg-white text-ink hover:bg-white/90",
     invalid: "border-red-400/60 focus:shadow-[0_0_0_4px_rgba(248,113,113,0.14)]",
     fieldError: "text-red-300",
     over: "text-red-300",
@@ -63,6 +64,7 @@ const TONES = {
     compactInput:
       "border-ink/20 text-ink placeholder:text-ink/40 hover:border-ink/40 focus:border-ink",
     compactInvalid: "border-red-600 focus:border-red-600",
+    compactSubmit: "bg-ink text-white hover:bg-ink/90",
     invalid: "border-red-600/60 focus:shadow-[0_0_0_4px_rgba(220,38,38,0.12)]",
     fieldError: "text-red-700",
     over: "text-red-700",
@@ -74,6 +76,32 @@ const TONES = {
     body: "text-ink/65",
     bodyLink: "text-ink",
     again: "border-ink/15 bg-transparent text-ink hover:border-ink/25 hover:bg-ink/[0.04]",
+  },
+  auto: {
+    label: "text-ink/80 dark:text-white/80",
+    muted: "text-ink/60 dark:text-white/50",
+    input:
+      "border-ink/15 bg-white text-ink placeholder:text-ink/40 hover:border-ink/30 focus:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:text-white dark:placeholder:text-white/30 dark:hover:border-white/20 dark:focus:bg-white/[0.05]",
+    compactInput:
+      "border-ink/20 text-ink placeholder:text-ink/40 hover:border-ink/40 focus:border-ink dark:border-white/20 dark:text-white dark:placeholder:text-white/35 dark:hover:border-white/40 dark:focus:border-white",
+    compactInvalid:
+      "border-red-600 focus:border-red-600 dark:border-red-400 dark:focus:border-red-400",
+    compactSubmit:
+      "bg-ink text-white hover:bg-ink/90 dark:bg-white dark:text-ink dark:hover:bg-white/90",
+    invalid:
+      "border-red-600/60 focus:shadow-[0_0_0_4px_rgba(220,38,38,0.12)] dark:border-red-400/60 dark:focus:shadow-[0_0_0_4px_rgba(248,113,113,0.14)]",
+    fieldError: "text-red-700 dark:text-red-300",
+    over: "text-red-700 dark:text-red-300",
+    chip: "border-ink/15 bg-white text-ink/70 hover:border-ink/30 hover:text-ink peer-checked:border-primary-ink/60 peer-checked:bg-primary/10 peer-checked:text-ink dark:border-white/10 dark:bg-white/[0.02] dark:text-white/70 dark:hover:border-white/25 dark:hover:text-white dark:peer-checked:border-primary/70 dark:peer-checked:bg-primary/15 dark:peer-checked:text-white",
+    alert:
+      "border-red-600/25 bg-red-50 text-red-800 dark:border-red-400/30 dark:bg-red-400/[0.06] dark:text-red-200",
+    note: "text-ink/60 dark:text-white/55",
+    noteLink: "text-ink/80 hover:text-ink dark:text-white/65 dark:hover:text-white",
+    title: "text-ink dark:text-white",
+    body: "text-ink/65 dark:text-white/60",
+    bodyLink: "text-ink dark:text-white",
+    again:
+      "border-ink/15 bg-transparent text-ink hover:border-ink/25 hover:bg-ink/[0.04] dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-white/25 dark:hover:bg-white/[0.09]",
   },
 } satisfies Record<Tone, Record<string, string>>;
 
@@ -310,7 +338,7 @@ export default function ContactForm({
                 disabled={pending}
                 className={
                   compact
-                    ? "group/btn inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-ink px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-ink/90 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-70"
+                    ? `group/btn inline-flex h-11 items-center justify-center gap-2 rounded-sm px-5 text-sm font-medium transition-colors duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-70 ${t.compactSubmit}`
                     : "group/btn btn-fx btn-fx-on-primary inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-[0.9375rem] font-semibold text-ink transition-[background-color,box-shadow,transform,opacity] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-70"
                 }
               >

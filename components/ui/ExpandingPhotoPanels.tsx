@@ -50,7 +50,7 @@ export default function ExpandingPhotoPanels({
             href={item.href}
             onMouseEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
-            className="group relative flex min-h-96 flex-col justify-between overflow-hidden rounded-lg bg-paper-2 ring-1 ring-ink/10 lg:min-h-0"
+            className="group relative flex min-h-96 flex-col justify-between overflow-hidden rounded-lg bg-paper-2 ring-1 ring-ink/10 dark:bg-surface dark:ring-white/10 lg:min-h-0"
           >
             {/* Full-bleed photograph */}
             <Image

@@ -10,19 +10,26 @@ export default function Logo({
   decorative = false,
   className = "h-5",
 }: {
-  tone?: "dark" | "light";
+  tone?: "dark" | "light" | "auto";
   accentDots?: boolean;
   /** Subtle top-to-bottom architectural fade (used for the giant footer wordmark) */
   fade?: boolean;
   decorative?: boolean;
   className?: string;
 }) {
-  const toneClass = tone === "dark" ? "text-white" : "text-ink";
+  const toneClass =
+    tone === "auto"
+      ? "text-ink dark:text-white"
+      : tone === "dark"
+        ? "text-white"
+        : "text-ink";
   const dotClass =
     !fade && accentDots
-      ? tone === "dark"
-        ? "text-primary"
-        : "text-primary-ink"
+      ? tone === "auto"
+        ? "text-primary-ink dark:text-primary"
+        : tone === "dark"
+          ? "text-primary"
+          : "text-primary-ink"
       : "";
   const fillValue = fade ? "url(#rosmox-logo-fade)" : "currentColor";
 

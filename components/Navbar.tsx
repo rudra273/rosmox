@@ -9,8 +9,11 @@ import {
   IconArrowRight,
   IconArrowUpRight,
   IconChevronDown,
+  IconMoon,
+  IconSun,
 } from "@/components/icons";
 import { useLenis } from "@/components/SmoothScroll";
+import { useAppearance } from "@/components/ThemeProvider";
 import Logo from "@/components/ui/Logo";
 import { DURATION, EASE_OUT, SPRING } from "@/lib/motion";
 import { PRODUCTS } from "@/lib/products";
@@ -47,14 +50,22 @@ const SCROLL_THRESHOLD = 24; // px before the bar condenses
 const SQUEEZE = 8; // px — 72px (h-18) at top → 64px (h-16) scrolled
 const SQUEEZE_TRANSITION = { duration: DURATION.slow, ease: EASE_OUT } as const;
 
+/* Active page appearance (set synchronously on <html data-appearance>) */
+function pageAppearance(): Theme {
+  return document.documentElement.dataset.appearance === "light"
+    ? "light"
+    : "dark";
+}
+
 /* Theme of the surface at (x, y), skipping header chrome */
 function themeAt(x: number, y: number): Theme {
   for (const el of document.elementsFromPoint(x, y)) {
     if (el.closest("[data-site-header]")) continue;
     const t = el.closest<HTMLElement>("[data-theme]")?.dataset.theme;
     if (t === "light" || t === "dark") return t;
+    if (t === "auto") return pageAppearance();
   }
-  return "dark";
+  return pageAppearance();
 }
 
 /* id of the topmost <section> at (x, y) */
@@ -111,10 +122,16 @@ function useSurface(pathname: string) {
       attributes: true,
       attributeFilter: ["data-theme"],
     });
+    const rootMo = new MutationObserver(schedule);
+    rootMo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-appearance"],
+    });
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       mo.disconnect();
+      rootMo.disconnect();
       cancelAnimationFrame(raf);
     };
   }, [pathname]);
@@ -125,6 +142,7 @@ function useSurface(pathname: string) {
 export default function Navbar() {
   const pathname = usePathname();
   const { theme, active, scrolled } = useSurface(pathname);
+  const { appearance, toggleAppearance } = useAppearance();
 
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -394,7 +412,26 @@ export default function Navbar() {
             </nav>
 
             {/* ── Right action (desktop) ── */}
-            <div className="hidden justify-self-end lg:flex lg:items-center">
+            <div className="hidden justify-self-end lg:flex lg:items-center lg:gap-2">
+              <button
+                type="button"
+                onClick={toggleAppearance}
+                aria-label={
+                  appearance === "dark"
+                    ? "Switch to light mode"
+                    : "Switch to dark mode"
+                }
+                title={appearance === "dark" ? "Light mode" : "Dark mode"}
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-sm transition-colors duration-200 ${
+                  isDark
+                    ? "text-white/80 hover:bg-white/10 hover:text-white"
+                    : "text-ink/80 hover:bg-ink/[0.06] hover:text-ink"
+                }`}
+              >
+                <IconSun className="hidden h-4 w-4 dark:block" />
+                <IconMoon className="h-4 w-4 dark:hidden" />
+              </button>
+
               <Link
                 href={NAV_CTA.href}
                 aria-current={active === "contact" ? "true" : undefined}
@@ -412,35 +449,55 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* ── Mobile menu toggle ── */}
-            <button
-              ref={mobileBtn}
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
-              className="-mr-2 flex h-10 w-10 items-center justify-center rounded-sm lg:hidden"
-            >
-              <span className="relative block h-3 w-5">
-                <m.span
-                  className="absolute left-0 top-1/2 h-0.5 w-5 rounded-full bg-current"
-                  initial={false}
-                  animate={
-                    mobileOpen ? { y: 0, rotate: 45 } : { y: -3.5, rotate: 0 }
-                  }
-                  transition={{ duration: DURATION.base, ease: EASE_OUT }}
-                />
-                <m.span
-                  className="absolute left-0 top-1/2 h-0.5 w-5 rounded-full bg-current"
-                  initial={false}
-                  animate={
-                    mobileOpen ? { y: 0, rotate: -45 } : { y: 3.5, rotate: 0 }
-                  }
-                  transition={{ duration: DURATION.base, ease: EASE_OUT }}
-                />
-              </span>
-            </button>
+            {/* ── Mobile actions: theme toggle + menu toggle ── */}
+            <div className="-mr-2 flex items-center gap-0.5 lg:hidden">
+              <button
+                type="button"
+                onClick={toggleAppearance}
+                aria-label={
+                  appearance === "dark"
+                    ? "Switch to light mode"
+                    : "Switch to dark mode"
+                }
+                className={`flex h-10 w-10 items-center justify-center rounded-sm transition-colors duration-200 ${
+                  isDark
+                    ? "text-white/80 hover:bg-white/10 hover:text-white"
+                    : "text-ink/80 hover:bg-ink/[0.06] hover:text-ink"
+                }`}
+              >
+                <IconSun className="hidden h-[18px] w-[18px] dark:block" />
+                <IconMoon className="h-[18px] w-[18px] dark:hidden" />
+              </button>
+
+              <button
+                ref={mobileBtn}
+                type="button"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
+                className="flex h-10 w-10 items-center justify-center rounded-sm"
+              >
+                <span className="relative block h-3 w-5">
+                  <m.span
+                    className="absolute left-0 top-1/2 h-0.5 w-5 rounded-full bg-current"
+                    initial={false}
+                    animate={
+                      mobileOpen ? { y: 0, rotate: 45 } : { y: -3.5, rotate: 0 }
+                    }
+                    transition={{ duration: DURATION.base, ease: EASE_OUT }}
+                  />
+                  <m.span
+                    className="absolute left-0 top-1/2 h-0.5 w-5 rounded-full bg-current"
+                    initial={false}
+                    animate={
+                      mobileOpen ? { y: 0, rotate: -45 } : { y: 3.5, rotate: 0 }
+                    }
+                    transition={{ duration: DURATION.base, ease: EASE_OUT }}
+                  />
+                </span>
+              </button>
+            </div>
           </m.div>
 
           {/* ── Compact floating popover windows (desktop) ── */}

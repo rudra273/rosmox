@@ -15,7 +15,7 @@ import type { PrincipleSlug } from "@/lib/about";
 
 export type IllustrationProps = {
   className?: string;
-  tone?: "light" | "dark";
+  tone?: "light" | "dark" | "auto";
 };
 
 const SVG_BASE = {
@@ -26,7 +26,14 @@ const SVG_BASE = {
   "aria-hidden": true,
 };
 
-function accentClasses(tone: "light" | "dark") {
+function accentClasses(tone: "light" | "dark" | "auto") {
+  if (tone === "auto") {
+    return {
+      fill: "fill-current transition-colors duration-300 group-hover:fill-primary-ink dark:group-hover:fill-primary",
+      stroke:
+        "stroke-current transition-colors duration-300 group-hover:stroke-primary-ink dark:group-hover:stroke-primary",
+    };
+  }
   return tone === "dark"
     ? {
         fill: "fill-current transition-colors duration-300 group-hover:fill-primary",

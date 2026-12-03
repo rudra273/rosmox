@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-appearance="dark"], [data-appearance="dark"] *));
 
 /* ── ROSMOX design tokens ─────────────────────────────────
    Single source of truth. Components use these tokens — no
@@ -131,7 +132,7 @@ html {
 }
 
 body {
-  @apply bg-ink font-sans text-white antialiased;
+  @apply bg-paper font-sans text-ink antialiased dark:bg-ink dark:text-white;
   text-rendering: optimizeLegibility;
 }
 
@@ -550,6 +551,25 @@ body {
     var(--color-atmo-sapphire) 42%,
     var(--color-atmo-cobalt) 76%,
     var(--color-atmo-iris) 100%
+  );
+}
+
+.atmo-codex-text-auto {
+  background-image: linear-gradient(
+    112deg,
+    var(--color-ink) 0%,
+    var(--color-atmo-sapphire) 42%,
+    var(--color-atmo-cobalt) 76%,
+    var(--color-atmo-iris) 100%
+  );
+}
+
+[data-appearance="dark"] .atmo-codex-text-auto {
+  background-image: linear-gradient(
+    112deg,
+    var(--color-paper) 8%,
+    var(--color-atmo-lavender) 52%,
+    var(--color-accent) 96%
   );
 }
 

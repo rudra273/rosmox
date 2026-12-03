@@ -43,16 +43,20 @@ export default function Products() {
   return (
     <section
       id="products"
-      data-theme="light"
-      className="section-y relative scroll-mt-16 bg-paper text-ink"
+      data-theme="auto"
+      className="section-y relative scroll-mt-16 bg-paper text-ink dark:border-t dark:border-white/10 dark:bg-ink dark:text-white"
     >
       <div className="container-page">
         <div className="max-w-2xl">
           <RevealText
             text="Making AI products for everyday work."
-            className="font-display text-h2 font-semibold text-ink"
+            className="font-display text-h2 font-semibold text-ink dark:text-white"
           />
-          <Reveal as="p" delay={0.08} className="mt-4 text-lead text-ink/60">
+          <Reveal
+            as="p"
+            delay={0.08}
+            className="mt-4 text-lead text-ink/60 dark:text-white/60"
+          >
             Focused solutions for real businesses, designed and built by ROSMOX.
           </Reveal>
         </div>
@@ -63,20 +67,20 @@ export default function Products() {
             <li key={product.slug}>
               <Link href={`/products/${product.slug}`} className="group block">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-ink dark:text-white">
                     {product.name}
                   </h3>
                   <IconArrowRight
                     aria-hidden
-                    className="h-4 w-4 shrink-0 text-ink/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
+                    className="h-4 w-4 shrink-0 text-ink/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink dark:text-white/40 dark:group-hover:text-white"
                   />
                 </div>
-                <p className="mt-1.5 max-w-md text-base leading-relaxed text-ink/60">
+                <p className="mt-1.5 max-w-md text-base leading-relaxed text-ink/60 dark:text-white/60">
                   {product.tagline}
                 </p>
 
-                <CodexSkyCardFrame tone="dark" flushBottom className="mt-4">
-                  <div className="overflow-hidden rounded-t-md bg-paper shadow-xl shadow-black/35">
+                <CodexSkyCardFrame tone="auto" flushBottom className="mt-4">
+                  <div className="overflow-hidden rounded-t-md bg-paper shadow-xl shadow-ink/10 dark:shadow-black/35">
                     <Image
                       src={product.image}
                       alt={product.imageAlt ?? `${product.name} interface`}
@@ -98,7 +102,7 @@ export default function Products() {
           <div
             role="tablist"
             aria-label="ROSMOX products"
-            className="inline-flex items-center gap-1 rounded-md bg-paper-2 p-1"
+            className="inline-flex items-center gap-1 rounded-md bg-paper-2 p-1 dark:bg-surface"
           >
             {PRODUCTS.map((product, i) => {
               const isActive = active === i;
@@ -110,7 +114,9 @@ export default function Products() {
                   aria-selected={isActive}
                   onClick={() => setActive(i)}
                   className={`relative rounded-sm px-4 py-2 text-sm font-medium transition-colors duration-200 ${
-                    isActive ? "text-ink" : "text-ink/60 hover:text-ink"
+                    isActive
+                      ? "text-ink dark:text-white"
+                      : "text-ink/60 hover:text-ink dark:text-white/60 dark:hover:text-white"
                   }`}
                 >
                   {isActive && (
@@ -118,7 +124,7 @@ export default function Products() {
                       layoutId="products-tab-pill"
                       transition={SPRING}
                       aria-hidden
-                      className="absolute inset-0 rounded-sm bg-paper shadow-sm"
+                      className="absolute inset-0 rounded-sm bg-paper shadow-sm dark:bg-elevated"
                     />
                   )}
                   <span className="relative z-10">{product.name}</span>
@@ -128,7 +134,7 @@ export default function Products() {
           </div>
 
           {/* Matte showcase stage */}
-          <div className="mt-5 overflow-hidden rounded-lg bg-paper-2 p-6 md:p-8 lg:p-10">
+          <div className="mt-5 overflow-hidden rounded-lg bg-paper-2 p-6 dark:bg-surface md:p-8 lg:p-10">
             <AnimatePresence mode="wait">
               <m.div
                 key={current.slug}
@@ -140,31 +146,33 @@ export default function Products() {
               >
                 {/* Copy + key capabilities */}
                 <div className="flex flex-col lg:col-span-5">
-                  <p className="text-xs font-medium text-primary-ink">
+                  <p className="text-xs font-medium text-primary-ink dark:text-primary">
                     {categoryOf(current)}
                   </p>
-                  <h3 className="mt-2 font-display text-h3 font-semibold text-ink">
+                  <h3 className="mt-2 font-display text-h3 font-semibold text-ink dark:text-white">
                     {current.name}
                   </h3>
-                  <p className="mt-3 text-base leading-relaxed text-ink/65">
+                  <p className="mt-3 text-base leading-relaxed text-ink/65 dark:text-white/65">
                     {current.tagline}
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-ink/10 pt-5">
+                  <ul className="mt-6 space-y-2.5 border-t border-ink/10 pt-5 dark:border-white/10">
                     {current.features.slice(0, 3).map((feat) => (
                       <li
                         key={feat.title}
-                        className="flex items-start gap-2.5 text-sm text-ink/80"
+                        className="flex items-start gap-2.5 text-sm text-ink/80 dark:text-white/80"
                       >
                         <IconCheck
                           aria-hidden
-                          className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink dark:text-primary"
                         />
                         <span>
-                          <strong className="font-medium text-ink">
+                          <strong className="font-medium text-ink dark:text-white">
                             {feat.title}:
                           </strong>{" "}
-                          <span className="text-ink/65">{feat.desc}</span>
+                          <span className="text-ink/65 dark:text-white/65">
+                            {feat.desc}
+                          </span>
                         </span>
                       </li>
                     ))}
@@ -173,7 +181,7 @@ export default function Products() {
                   <div className="mt-8">
                     <Link
                       href={`/products/${current.slug}`}
-                      className="group inline-flex items-center gap-2 rounded-sm bg-ink px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-ink/90"
+                      className="group inline-flex items-center gap-2 rounded-sm bg-ink px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-ink/90 dark:bg-white dark:text-ink dark:hover:bg-white/90"
                     >
                       <span>Explore {current.name}</span>
                       <IconArrowRight
@@ -184,12 +192,12 @@ export default function Products() {
                   </div>
                 </div>
 
-                {/* Clean uncropped product UI on flush-bottom dark Codex Sky frame */}
+                {/* Clean uncropped product UI on flush-bottom Codex Sky frame (light/dark auto) */}
                 <div className="lg:col-span-7">
-                  <CodexSkyCardFrame tone="dark" flushBottom>
+                  <CodexSkyCardFrame tone="auto" flushBottom>
                     <Link
                       href={`/products/${current.slug}`}
-                      className="block overflow-hidden rounded-t-md bg-paper shadow-2xl shadow-black/40"
+                      className="block overflow-hidden rounded-t-md bg-paper shadow-2xl shadow-ink/12 dark:shadow-black/40"
                     >
                       <Image
                         src={current.image}

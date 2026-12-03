@@ -64,11 +64,21 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      data-theme="dark"
-      className="relative w-full overflow-hidden border-t border-white/10 bg-ink"
+      data-theme="auto"
+      className="relative w-full overflow-hidden border-t border-ink/10 bg-paper text-ink dark:border-white/10 dark:bg-ink dark:text-white"
     >
-      {/* Quiet nocturnal Codex Sky Dark horizon at rest so the elastic overscroll aurora blooms cleanly */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      {/* Quiet Codex Sky horizon at rest (light in Light Mode, nocturnal in Dark Mode) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 dark:hidden"
+      >
+        <CodexSkyBackdrop tone="light" className="scale-y-[-1] opacity-65" />
+        <EdgeDissolve position="top" to="paper" size="half" />
+      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 hidden dark:block"
+      >
         <CodexSkyBackdrop tone="dark" className="scale-y-[-1] opacity-40" />
         <EdgeDissolve position="top" to="ink" size="half" />
       </div>
@@ -90,14 +100,14 @@ export default function Footer() {
             transition={{ duration: DURATION.reveal, ease: EASE_OUT }}
             className="col-span-2 md:col-span-1"
           >
-            <Logo className="h-4 sm:h-5 md:h-6" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+            <Logo tone="auto" className="h-4 sm:h-5 md:h-6" />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink/60 dark:text-white/60">
               We design and build AI-native products, platforms and the
               experiences around them.
             </p>
             <Link
               href={PRIMARY_CTA.href}
-              className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors duration-200 hover:text-glow"
+              className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-ink transition-colors duration-200 hover:text-primary-ink/80 dark:text-primary dark:hover:text-glow"
             >
               {PRIMARY_CTA.label}
               <IconArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -117,7 +127,7 @@ export default function Footer() {
                 ease: EASE_OUT,
               }}
             >
-              <h2 className="font-mono text-label uppercase text-white/50">
+              <h2 className="font-mono text-label uppercase text-ink/50 dark:text-white/50">
                 {col.title}
               </h2>
               <ul className="mt-5 space-y-3">
@@ -130,7 +140,7 @@ export default function Footer() {
                         {...(external
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}
-                        className="link-underline text-sm text-white/65 hover:text-white"
+                        className="link-underline text-sm text-ink/65 hover:text-ink dark:text-white/65 dark:hover:text-white"
                       >
                         {link.label}
                       </Link>
@@ -144,30 +154,30 @@ export default function Footer() {
       </div>
 
       {/* ── Lower: legal bar + custom ROSMOX vector wordmark ── */}
-      <div className="relative z-10 w-full border-t border-white/10">
+      <div className="relative z-10 w-full border-t border-ink/10 dark:border-white/10">
         <div className="container-page flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
           <p
             suppressHydrationWarning
-            className="font-mono text-label uppercase text-white/55"
+            className="font-mono text-label uppercase text-ink/55 dark:text-white/55"
           >
             © {new Date().getFullYear()} {SITE.name} — All rights reserved
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               href="/privacy"
-              className="link-underline text-sm text-white/55 hover:text-white"
+              className="link-underline text-sm text-ink/55 hover:text-ink dark:text-white/55 dark:hover:text-white"
             >
               Privacy
             </Link>
             <a
               href={`mailto:${SITE.email}`}
-              className="link-underline text-sm text-white/55 hover:text-white"
+              className="link-underline text-sm text-ink/55 hover:text-ink dark:text-white/55 dark:hover:text-white"
             >
               {SITE.email}
             </a>
             <a
               href={`mailto:${SITE.successEmail}`}
-              className="link-underline text-sm text-white/55 hover:text-white"
+              className="link-underline text-sm text-ink/55 hover:text-ink dark:text-white/55 dark:hover:text-white"
             >
               {SITE.successEmail}
             </a>
@@ -186,7 +196,7 @@ export default function Footer() {
               viewport={FOOTER_VIEWPORT}
               transition={{ duration: DURATION.reveal, ease: EASE_OUT }}
             >
-              <Logo tone="dark" fade decorative className="h-auto w-full" />
+              <Logo tone="auto" fade decorative className="h-auto w-full" />
             </m.div>
           </m.div>
         </div>

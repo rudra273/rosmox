@@ -175,30 +175,56 @@ export default function OverscrollHorizon({
         style={{ y: riseY, scaleY: riseScaleY }}
         className="absolute inset-0 origin-bottom"
       >
-        {/* Primary full-bleed vertical gradient: ice-sky -> primary -> cobalt -> sapphire -> transparent */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(to top, color-mix(in srgb, var(--color-atmo-sky) 86%, var(--color-primary)) 0%, color-mix(in srgb, var(--color-primary) 82%, transparent) 18%, color-mix(in srgb, var(--color-atmo-cobalt) 72%, transparent) 42%, color-mix(in srgb, var(--color-atmo-sapphire) 56%, transparent) 68%, transparent 100%)",
-          }}
-        />
+        {/* ── Light mode Codex Sky horizon ── */}
+        <div className="absolute inset-0 dark:hidden">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(to top, color-mix(in srgb, var(--color-atmo-periwinkle) 72%, var(--color-atmo-lavender)) 0%, color-mix(in srgb, var(--color-atmo-lavender) 64%, transparent) 24%, color-mix(in srgb, var(--color-atmo-sky) 56%, transparent) 54%, color-mix(in srgb, var(--color-atmo-ice) 34%, transparent) 78%, transparent 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-60"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, color-mix(in srgb, var(--color-atmo-periwinkle) 50%, transparent) 0%, color-mix(in srgb, var(--color-atmo-sky) 60%, transparent) 30%, color-mix(in srgb, var(--color-primary) 34%, transparent) 52%, color-mix(in srgb, var(--color-atmo-lavender) 62%, transparent) 78%, color-mix(in srgb, var(--color-atmo-periwinkle) 50%, transparent) 100%)",
+              maskImage:
+                "linear-gradient(to top, black 0%, black 42%, transparent 92%)",
+              WebkitMaskImage:
+                "linear-gradient(to top, black 0%, black 42%, transparent 92%)",
+            }}
+          />
+          <FilmGrain tone="light" className="opacity-[0.06]" />
+        </div>
 
-        {/* Subtle horizontal periwinkle / iris sheen across the full width */}
-        <div
-          className="absolute inset-0 opacity-55"
-          style={{
-            backgroundImage:
-              "linear-gradient(90deg, color-mix(in srgb, var(--color-atmo-cobalt) 45%, transparent) 0%, color-mix(in srgb, var(--color-atmo-periwinkle) 55%, transparent) 32%, color-mix(in srgb, var(--color-atmo-sky) 45%, transparent) 54%, color-mix(in srgb, var(--color-atmo-iris) 50%, transparent) 80%, color-mix(in srgb, var(--color-atmo-cobalt) 45%, transparent) 100%)",
-            maskImage:
-              "linear-gradient(to top, black 0%, black 38%, transparent 92%)",
-            WebkitMaskImage:
-              "linear-gradient(to top, black 0%, black 38%, transparent 92%)",
-          }}
-        />
+        {/* ── Dark mode Codex Sky horizon ── */}
+        <div className="absolute inset-0 hidden dark:block">
+          {/* Primary full-bleed vertical gradient: ice-sky -> primary -> cobalt -> sapphire -> transparent */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(to top, color-mix(in srgb, var(--color-atmo-sky) 86%, var(--color-primary)) 0%, color-mix(in srgb, var(--color-primary) 82%, transparent) 18%, color-mix(in srgb, var(--color-atmo-cobalt) 72%, transparent) 42%, color-mix(in srgb, var(--color-atmo-sapphire) 56%, transparent) 68%, transparent 100%)",
+            }}
+          />
 
-        {/* Fine photographic film grain for rich tactile finish */}
-        <FilmGrain tone="dark" className="opacity-[0.14]" />
+          {/* Subtle horizontal periwinkle / iris sheen across the full width */}
+          <div
+            className="absolute inset-0 opacity-55"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, color-mix(in srgb, var(--color-atmo-cobalt) 45%, transparent) 0%, color-mix(in srgb, var(--color-atmo-periwinkle) 55%, transparent) 32%, color-mix(in srgb, var(--color-atmo-sky) 45%, transparent) 54%, color-mix(in srgb, var(--color-atmo-iris) 50%, transparent) 80%, color-mix(in srgb, var(--color-atmo-cobalt) 45%, transparent) 100%)",
+              maskImage:
+                "linear-gradient(to top, black 0%, black 38%, transparent 92%)",
+              WebkitMaskImage:
+                "linear-gradient(to top, black 0%, black 38%, transparent 92%)",
+            }}
+          />
+
+          {/* Fine photographic film grain for rich tactile finish */}
+          <FilmGrain tone="dark" className="opacity-[0.14]" />
+        </div>
       </m.div>
 
       {/* Full-width luminous horizon gleam along the bottom floor */}
@@ -206,9 +232,17 @@ export default function OverscrollHorizon({
         style={{
           opacity: rimOpacity,
           backgroundImage:
+            "linear-gradient(90deg, color-mix(in srgb, var(--color-atmo-periwinkle) 75%, transparent) 0%, color-mix(in srgb, var(--color-atmo-iris) 80%, transparent) 32%, var(--color-primary) 50%, color-mix(in srgb, var(--color-atmo-iris) 80%, transparent) 68%, color-mix(in srgb, var(--color-atmo-periwinkle) 75%, transparent) 100%)",
+        }}
+        className="absolute inset-x-0 bottom-0 h-[2px] dark:hidden"
+      />
+      <m.div
+        style={{
+          opacity: rimOpacity,
+          backgroundImage:
             "linear-gradient(90deg, color-mix(in srgb, var(--color-atmo-cobalt) 70%, transparent) 0%, color-mix(in srgb, var(--color-atmo-periwinkle) 85%, transparent) 28%, var(--color-atmo-ice) 50%, color-mix(in srgb, var(--color-atmo-periwinkle) 85%, transparent) 72%, color-mix(in srgb, var(--color-atmo-cobalt) 70%, transparent) 100%)",
         }}
-        className="absolute inset-x-0 bottom-0 h-[2px]"
+        className="absolute inset-x-0 bottom-0 hidden h-[2px] dark:block"
       />
     </m.div>
   );

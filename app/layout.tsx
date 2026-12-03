@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Providers from "@/components/Providers";
 import SiteChrome from "@/components/SiteChrome";
 import { SITE } from "@/lib/site";
+import { APPEARANCE_INIT_SCRIPT } from "@/lib/theme";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -51,8 +52,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
+  colorScheme: "light dark",
 };
 
 const ORGANIZATION_JSON_LD = {
@@ -71,11 +75,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       /* tells Next.js our CSS smooth-scroll is intentional, so it
          jumps (not glides) to the top on route changes */
       data-scroll-behavior="smooth"
       className={`${geist.variable} ${geistMono.variable} ${outfit.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: APPEARANCE_INIT_SCRIPT }}
+        />
+      </head>
       <body>
         <Providers>
           <a

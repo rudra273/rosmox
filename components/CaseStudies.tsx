@@ -32,20 +32,20 @@ export default function CaseStudies() {
   return (
     <section
       id="case-studies"
-      data-theme="light"
-      className="section-y relative scroll-mt-16 border-t border-ink/10 bg-paper text-ink"
+      data-theme="auto"
+      className="section-y relative scroll-mt-16 border-t border-ink/10 bg-paper text-ink dark:border-white/10 dark:bg-ink dark:text-white"
     >
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <RevealText
               text="Case studies"
-              className="font-display text-h2 font-semibold text-ink"
+              className="font-display text-h2 font-semibold text-ink dark:text-white"
             />
             <Reveal
               as="p"
               delay={0.08}
-              className="mt-4 text-lead text-ink/60"
+              className="mt-4 text-lead text-ink/60 dark:text-white/60"
             >
               A closer look at how we apply AI engineering, build our own
               products, and deliver practical systems for everyday operations.
@@ -55,7 +55,7 @@ export default function CaseStudies() {
           <Reveal delay={0.12}>
             <Link
               href="/case-studies"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink dark:text-primary"
             >
               <span>All case studies</span>
               <IconArrowRight
