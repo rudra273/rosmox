@@ -895,7 +895,11 @@ export default function Navbar() {
                 <Link
                   href={PRIMARY_CTA.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-11 items-center justify-center rounded-sm bg-primary text-sm font-semibold text-ink transition-opacity duration-200 hover:opacity-90"
+                  className={`flex h-11 items-center justify-center rounded-sm text-sm font-semibold transition-colors duration-200 ${
+                    isDark
+                      ? "bg-white text-ink hover:bg-white/90"
+                      : "bg-ink text-white hover:bg-ink/90"
+                  }`}
                 >
                   {PRIMARY_CTA.label}
                 </Link>
