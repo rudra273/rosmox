@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 /* ──────────────────────────────────────────────────────────
    AiParticleField — pure-particle 3D Canvas sculpture for
-   /about/applied-ai hero (AppliedAiHero).
+   the /about hero (AboutHero).
 
    Zero external dependencies, zero connecting lines.
    Particles stream in from a floating field and smoothly

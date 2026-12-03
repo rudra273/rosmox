@@ -17,12 +17,14 @@ export const BREAKSMITH_HERO = {
   lead: "Breaksmith explores your app, reviews pull requests, and shows your team what it found, with evidence for each bug.",
 } as const;
 
-export const APPLIED_AI_HERO = {
-  headline: ["Practical AI grounded in", "your workflows and data."],
-  lead: "Assistants, workflow automation, and custom mobile and web products — designed with clear guardrails, human review, and full ownership.",
+export const ABOUT_HERO = {
+  headline: [
+    "ROSMOX brings AI and engineering together to transform the technology you rely on.",
+  ],
+  lead: "We combine practical thinking, product engineering, and direct accountability to build AI systems, software products, and everyday business tools that hold up in real use.",
   secondaryCta: {
-    label: "Explore AI services",
-    href: "/services/artificial-intelligence",
+    label: "Common questions",
+    href: "#faq",
   },
 } as const;
 

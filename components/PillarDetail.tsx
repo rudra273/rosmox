@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import AppliedAiHero from "@/components/AppliedAiHero";
 import { IconArrowRight, IconCheck } from "@/components/icons";
 import { PILLAR_ILLUSTRATIONS } from "@/components/PillarIllustrations";
 import Button from "@/components/ui/Button";
@@ -22,83 +21,75 @@ import { PRIMARY_CTA } from "@/lib/site";
    ────────────────────────────────────────────────────────── */
 
 export default function PillarDetail({ principle }: { principle: Principle }) {
-  const isAppliedAi = principle.slug === "applied-ai";
   const Illustration = PILLAR_ILLUSTRATIONS[principle.slug];
   const others = PRINCIPLES.filter((p) => p.slug !== principle.slug);
 
   return (
     <>
-      {/* ── 1. Hero ── */}
-      {isAppliedAi ? (
-        <AppliedAiHero />
-      ) : (
-        <section data-theme="dark" className="bg-ink text-white">
-          <div className="container-page pb-20 pt-28 md:pb-24 md:pt-36">
-            <Link
-              href="/about"
-              className="reveal-rise inline-flex items-center gap-2 text-sm text-white/55 transition-colors duration-200 hover:text-white"
-            >
-              <IconArrowRight className="h-3.5 w-3.5 rotate-180" />
-              About ROSMOX
-            </Link>
+      {/* ── 1. Hero (dark) ── */}
+      <section data-theme="dark" className="bg-ink text-white">
+        <div className="container-page pb-20 pt-28 md:pb-24 md:pt-36">
+          <Link
+            href="/about"
+            className="reveal-rise inline-flex items-center gap-2 text-sm text-white/55 transition-colors duration-200 hover:text-white"
+          >
+            <IconArrowRight className="h-3.5 w-3.5 rotate-180" />
+            About ROSMOX
+          </Link>
 
-            <div className="mt-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-7">
-                <h1 className="font-display text-display font-semibold text-white">
-                  <span className="line-mask">
-                    <span className="line" style={cssDelay(60)}>
-                      {principle.title}
-                    </span>
+          <div className="mt-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <h1 className="font-display text-display font-semibold text-white">
+                <span className="line-mask">
+                  <span className="line" style={cssDelay(60)}>
+                    {principle.title}
                   </span>
-                </h1>
-                <p
-                  className="reveal-rise mt-6 max-w-2xl font-display text-h3 font-medium text-white/85"
-                  style={cssDelay(140)}
-                >
-                  {principle.lead}
-                </p>
-                <p
-                  className="reveal-rise mt-5 max-w-xl text-lead text-white/60"
-                  style={cssDelay(220)}
-                >
-                  {principle.body}
-                </p>
+                </span>
+              </h1>
+              <p
+                className="reveal-rise mt-6 max-w-2xl font-display text-h3 font-medium text-white/85"
+                style={cssDelay(140)}
+              >
+                {principle.lead}
+              </p>
+              <p
+                className="reveal-rise mt-5 max-w-xl text-lead text-white/60"
+                style={cssDelay(220)}
+              >
+                {principle.body}
+              </p>
 
-                <div
-                  className="reveal-rise mt-9 flex flex-wrap items-center gap-3"
-                  style={cssDelay(300)}
-                >
-                  <Button href={PRIMARY_CTA.href} size="lg" arrow="right">
-                    {PRIMARY_CTA.label}
+              <div
+                className="reveal-rise mt-9 flex flex-wrap items-center gap-3"
+                style={cssDelay(300)}
+              >
+                <Button href={PRIMARY_CTA.href} size="lg" arrow="right">
+                  {PRIMARY_CTA.label}
+                </Button>
+                {principle.link && (
+                  <Button
+                    href={principle.link.href}
+                    size="lg"
+                    variant="secondary"
+                    arrow="right"
+                  >
+                    {principle.link.label}
                   </Button>
-                  {principle.link && (
-                    <Button
-                      href={principle.link.href}
-                      size="lg"
-                      variant="secondary"
-                      arrow="right"
-                    >
-                      {principle.link.label}
-                    </Button>
-                  )}
-                </div>
+                )}
               </div>
+            </div>
 
-              <div className="reveal-fade lg:col-span-5" style={cssDelay(180)}>
-                <div className="group flex aspect-[4/3] items-center justify-center rounded-lg border border-white/10 bg-surface p-8 text-white/85 lg:p-10">
-                  <Illustration tone="dark" className="h-full w-full max-w-72" />
-                </div>
+            <div className="reveal-fade lg:col-span-5" style={cssDelay(180)}>
+              <div className="group flex aspect-[4/3] items-center justify-center rounded-lg border border-white/10 bg-surface p-8 text-white/85 lg:p-10">
+                <Illustration tone="dark" className="h-full w-full max-w-72" />
               </div>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* ── 2. Core practices (light — matte architectural tiles) ── */}
-      <section
-        data-theme="light"
-        className={`section-y bg-paper text-ink ${isAppliedAi ? "border-t border-ink/10" : ""}`}
-      >
+      <section data-theme="light" className="section-y bg-paper text-ink">
         <div className="container-page">
           <RevealText
             text="What this looks like in practice"

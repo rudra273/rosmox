@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import AboutHero from "@/components/AboutHero";
 import Faq from "@/components/Faq";
 import { IconArrowRight, IconArrowUpRight, IconCheck } from "@/components/icons";
 import { PILLAR_ILLUSTRATIONS } from "@/components/PillarIllustrations";
@@ -7,14 +8,14 @@ import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
 import { PRINCIPLES, TEAM } from "@/lib/about";
-import { cssDelay, STAGGER } from "@/lib/motion";
+import { STAGGER } from "@/lib/motion";
 import { PRODUCTS } from "@/lib/products";
 import { PRIMARY_CTA, SITE } from "@/lib/site";
 
 /* ──────────────────────────────────────────────────────────
    AboutPage — body of /about.
 
-     1. Hero (dark)               — company positioning + quick CTAs
+     1. Hero (light)              — company positioning + 3D particle canvas
      2. Commitments (light)       — 2×2 matte tiles with original SVGs
                                     linking to /about/[slug]
      3. Team (dark)               — founders behind ROSMOX
@@ -96,72 +97,14 @@ const RESOURCE_GROUPS: { title: string; desc: string; links: ResourceLink[] }[] 
 export default function AboutPage() {
   return (
     <>
-      {/* ── 1. Hero (dark) ── */}
-      <section data-theme="dark" className="bg-ink text-white">
-        <div className="container-page pb-20 pt-32 md:pb-24 md:pt-40">
-          <h1 className="max-w-4xl font-display text-display font-semibold text-white">
-            <span className="line-mask">
-              <span className="line" style={cssDelay(60)}>
-                ROSMOX brings AI and engineering together to transform the
-                technology you rely on.
-              </span>
-            </span>
-          </h1>
-
-          <p
-            className="reveal-rise mt-6 max-w-2xl text-lead text-white/60"
-            style={cssDelay(160)}
-          >
-            We combine practical thinking, product engineering, and direct
-            accountability to build AI systems, software products, and everyday
-            business tools that hold up in real use.
-          </p>
-
-          <div
-            className="reveal-rise mt-9 flex flex-wrap items-center gap-3"
-            style={cssDelay(240)}
-          >
-            <Button href={PRIMARY_CTA.href} size="lg" arrow="right">
-              {PRIMARY_CTA.label}
-            </Button>
-            <Button href="#faq" size="lg" variant="secondary">
-              Common questions
-            </Button>
-          </div>
-
-          <dl
-            className="reveal-rise mt-14 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-3"
-            style={cssDelay(300)}
-          >
-            <div>
-              <dt className="text-xs text-white/45">Focus</dt>
-              <dd className="mt-1.5 text-sm font-medium text-white/90">
-                Applied AI, Platforms, QA &amp; Search Visibility
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-white/45">Products</dt>
-              <dd className="mt-1.5 text-sm font-medium text-white/90">
-                {PRODUCTS.map((p) => p.name).join(" · ")}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-white/45">Direct enquiries</dt>
-              <dd className="mt-1.5 text-sm font-medium text-white/90">
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="transition-colors duration-200 hover:text-glow"
-                >
-                  {SITE.email}
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
+      {/* ── 1. Hero (light) ── */}
+      <AboutHero />
 
       {/* ── 2. Core Commitments (light) ── */}
-      <section data-theme="light" className="section-y bg-paper text-ink">
+      <section
+        data-theme="light"
+        className="section-y border-t border-ink/10 bg-paper text-ink"
+      >
         <div className="container-page">
           <div className="max-w-2xl">
             <RevealText
