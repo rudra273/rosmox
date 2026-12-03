@@ -39,7 +39,7 @@ export type CaseStudy = {
   summary: string;
   /** Detail page opening lead */
   lead: string;
-  /** Editorial photography for homepage cards and detail hero */
+  /** Editorial cover for homepage cards and detail hero */
   editorialImage: {
     src: string;
     alt: string;
@@ -88,10 +88,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Designing an AI layer that reads context across existing business tools, drafts next actions, and executes safely inside human approval checkpoints.",
     lead: "Most teams already have capable software — the real friction sits in the repetitive coordination between tools. We engineered an operational AI copilot architecture that connects to existing workflows, acts with clear guardrails, and keeps humans in control of every critical decision.",
     editorialImage: {
-      src: "/case-studies/ai-workflow-engineering.webp",
-      alt: "Engineers reviewing AI system architecture in a glass-walled engineering studio at dusk",
+      src: "/case-studies/ai-workflow-engineering-v2.webp",
+      alt: "Glass paths connect documents and work tools to an AI copilot and a human approval step",
       width: 1200,
-      height: 896,
+      height: 900,
     },
     challenge: {
       headline: "Moving AI past isolated chat answers into dependable daily execution.",
@@ -184,10 +184,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Engineering an autonomous testing platform that maps codebases, discovers API routes, explores live flows, and ships verifiable proof for every bug.",
     lead: "Maintaining brittle end-to-end test scripts slows down fast-moving engineering teams — and still misses the odd sequences real users stumble into. We built Breaksmith as an autonomous AI QA engineer that understands both the live application and its underlying codebase.",
     editorialImage: {
-      src: "/case-studies/breaksmith.webp",
-      alt: "Minimal dark engineering workstation displaying an abstract software architecture and testing workspace",
+      src: "/case-studies/breaksmith-v2.webp",
+      alt: "Branching test routes carved into graphite, with one failing route highlighted in red",
       width: 1200,
-      height: 896,
+      height: 900,
     },
     challenge: {
       headline: "Traditional test suites break on UI changes while edge cases slip through.",
@@ -309,10 +309,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Replacing handwritten bills, stock guesswork, and scattered registers with one connected mobile workspace for billing, live inventory, and daily profit visibility.",
     lead: "Busy retail counters cannot slow down for complicated back-office software — yet disconnected billing books and stock registers quietly leak margin every day. We designed and engineered a focused mobile billing and product management system built around real shop-floor speed.",
     editorialImage: {
-      src: "/case-studies/retail-billing-management.webp",
-      alt: "Shop manager checking inventory and billing on a mobile device at a modern sunlit retail counter",
+      src: "/case-studies/retail-billing-management-v2.webp",
+      alt: "A phone displaying a billing screen beside a receipt and packaged groceries on a green counter",
       width: 1200,
-      height: 896,
+      height: 900,
     },
     challenge: {
       headline: "Connecting fast counter checkout with accurate stock and tax records.",
