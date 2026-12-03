@@ -16,11 +16,13 @@ import {
 export function CodexSkyBackdrop({
   tone = "light",
   dissolveTo,
+  dissolveSize = "default",
   animated = true,
   className = "",
 }: {
   tone?: AtmosphereTone;
   dissolveTo?: SurfaceToken;
+  dissolveSize?: "default" | "half";
   animated?: boolean;
   className?: string;
 }) {
@@ -37,7 +39,9 @@ export function CodexSkyBackdrop({
         } ${animated ? "atmo-drift-a" : ""}`}
       />
       <FilmGrain tone={tone} />
-      {dissolveTo ? <EdgeDissolve position="bottom" to={dissolveTo} /> : null}
+      {dissolveTo ? (
+        <EdgeDissolve position="bottom" to={dissolveTo} size={dissolveSize} />
+      ) : null}
     </div>
   );
 }

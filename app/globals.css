@@ -433,7 +433,7 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, transparent 72%, black 100%);
 }
 
-/* ── Option 1: Codex Sky (Fluid Periwinkle & Cobalt Silk) ── */
+/* ── Option 1: Codex Sky ── */
 .atmo-codex-light-base {
   background-color: var(--color-atmo-ice);
   background-image:

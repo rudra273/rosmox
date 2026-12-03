@@ -221,8 +221,7 @@ export default function Navbar() {
   }, [mobileOpen, lenis]);
 
   const isDark = theme === "dark";
-  const hasOpenPanel = openMenu !== null;
-  const isTransparent = !scrolled && !hasOpenPanel && !mobileOpen;
+  const isTransparent = !scrolled && !mobileOpen;
 
   const barSurface = isTransparent
     ? "border-transparent bg-transparent"

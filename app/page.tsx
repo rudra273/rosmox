@@ -22,7 +22,7 @@ export default function Home() {
     <>
       <DiscussProjectButton />
 
-      {/* Hero — light, Codex Sky atmosphere dissolving into paper */}
+      {/* Hero — dark, Codex Sky atmosphere dissolving into ink */}
       <Hero />
 
       <About />
