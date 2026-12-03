@@ -55,6 +55,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
+    /* Prevent Vercel's persisted .next/cache from serving stale compiled
+       globals.css chunks across deploys when Tailwind v4 rules change. */
+    turbopackFileSystemCacheForBuild: false,
   },
   /* the old per-discipline service pages, folded into the
      four service categories */
