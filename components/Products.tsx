@@ -36,9 +36,45 @@ const PRODUCT_IMAGE_SIZE: Record<string, { width: number; height: number }> = {
 
 const categoryOf = (p: Product) => PRODUCT_CATEGORY[p.slug] ?? p.tag;
 
+/* Directional horizontal swipe for the desktop showcase stage:
+   · Next product (direction > 0): enters from the right, outgoing exits left.
+   · Previous product (direction < 0): enters from the left, outgoing exits right. */
+const SLIDE_VARIANTS = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? "8%" : "-8%",
+    opacity: 0,
+    scale: 0.985,
+  }),
+  center: {
+    x: "0%",
+    opacity: 1,
+    scale: 1,
+    transition: {
+      x: { duration: DURATION.slow, ease: EASE_OUT },
+      scale: { duration: DURATION.slow, ease: EASE_OUT },
+      opacity: { duration: DURATION.base, ease: EASE_OUT },
+    },
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? "-8%" : "8%",
+    opacity: 0,
+    scale: 0.985,
+    transition: {
+      x: { duration: DURATION.base, ease: EASE_OUT },
+      scale: { duration: DURATION.base, ease: EASE_OUT },
+      opacity: { duration: DURATION.fast, ease: EASE_OUT },
+    },
+  }),
+};
+
 export default function Products() {
-  const [active, setActive] = useState(0);
+  const [[active, direction], setPage] = useState<[number, number]>([0, 1]);
   const current = PRODUCTS[active];
+
+  const selectProduct = (nextIndex: number) => {
+    if (nextIndex === active) return;
+    setPage([nextIndex, nextIndex > active ? 1 : -1]);
+  };
 
   return (
     <section
@@ -112,7 +148,7 @@ export default function Products() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActive(i)}
+                  onClick={() => selectProduct(i)}
                   className={`relative rounded-sm px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                     isActive
                       ? "text-ink dark:text-white"
@@ -134,14 +170,15 @@ export default function Products() {
           </div>
 
           {/* Matte showcase stage */}
-          <div className="mt-5 overflow-hidden rounded-lg bg-paper-2 p-6 dark:bg-surface md:p-8 lg:p-10">
-            <AnimatePresence mode="wait">
+          <div className="relative mt-5 overflow-hidden rounded-lg bg-paper-2 p-6 dark:bg-surface md:p-8 lg:p-10">
+            <AnimatePresence mode="popLayout" initial={false} custom={direction}>
               <m.div
                 key={current.slug}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: DURATION.base, ease: EASE_OUT }}
+                custom={direction}
+                variants={SLIDE_VARIANTS}
+                initial="enter"
+                animate="center"
+                exit="exit"
                 className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
               >
                 {/* Copy + key capabilities */}
