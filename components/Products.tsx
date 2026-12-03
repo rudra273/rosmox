@@ -76,7 +76,7 @@ export default function Products() {
                 </p>
 
                 <CodexSkyCardFrame tone="dark" flushBottom className="mt-4">
-                  <div className="overflow-hidden rounded-t-md border-x border-t border-white/15 bg-paper shadow-xl shadow-black/35">
+                  <div className="overflow-hidden rounded-t-md bg-paper shadow-xl shadow-black/35">
                     <Image
                       src={product.image}
                       alt={product.imageAlt ?? `${product.name} interface`}
@@ -189,7 +189,7 @@ export default function Products() {
                   <CodexSkyCardFrame tone="dark" flushBottom>
                     <Link
                       href={`/products/${current.slug}`}
-                      className="block overflow-hidden rounded-t-md border-x border-t border-white/15 bg-paper shadow-2xl shadow-black/40"
+                      className="block overflow-hidden rounded-t-md bg-paper shadow-2xl shadow-black/40"
                     >
                       <Image
                         src={current.image}

@@ -96,15 +96,15 @@ export default function Faq() {
                       </span>
                       <span
                         aria-hidden
-                        className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
+                        className={`relative flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full transition-colors duration-300 ${
                           isOpen
-                            ? "bg-primary-ink text-white"
+                            ? "atmo-codex-dark-base text-white"
                             : "bg-ink/[0.05] text-ink/70 group-hover:bg-ink/[0.09]"
                         }`}
                       >
-                        <span className="absolute h-[1.5px] w-3 rounded-full bg-current" />
+                        <span className="absolute z-10 h-[1.5px] w-3 rounded-full bg-current" />
                         <span
-                          className={`absolute h-3 w-[1.5px] rounded-full bg-current transition-transform duration-300 ease-out ${
+                          className={`absolute z-10 h-3 w-[1.5px] rounded-full bg-current transition-transform duration-300 ease-out ${
                             isOpen ? "scale-y-0" : "scale-y-100"
                           }`}
                         />

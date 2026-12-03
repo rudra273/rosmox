@@ -106,10 +106,10 @@ export default function ExpandingPhotoPanels({
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="max-w-md text-sm leading-relaxed text-white/80">
+                  <p className="hidden max-w-md text-sm leading-relaxed text-white/80 lg:block">
                     {item.summary}
                   </p>
-                  <div className="mt-5 inline-flex items-center gap-1.5 rounded-sm bg-paper px-3.5 py-2 text-sm font-medium text-ink transition-colors duration-200 group-hover:bg-paper-2">
+                  <div className="mt-1 inline-flex items-center gap-1.5 rounded-sm bg-paper px-3.5 py-2 text-sm font-medium text-ink transition-colors duration-200 group-hover:bg-paper-2 lg:mt-5">
                     <span>{item.ctaLabel ?? defaultCta}</span>
                     <IconArrowRight
                       aria-hidden

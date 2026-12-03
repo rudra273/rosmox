@@ -106,7 +106,7 @@ export function CodexSkyCardFrame({
     <div
       className={`relative overflow-hidden rounded-lg ${
         tone === "dark"
-          ? "border border-white/10 bg-ink"
+          ? "bg-ink"
           : "border border-ink/8 bg-paper-2"
       } ${pad} ${className}`}
     >
