@@ -1,8 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { m } from "framer-motion";
+import { m, useTransform } from "framer-motion";
 
+import {
+  CodexSkyBackdrop,
+  EdgeDissolve,
+  OverscrollHorizon,
+  useBottomOverscroll,
+} from "@/components/atmosphere";
 import { IconArrowRight } from "@/components/icons";
 import Logo from "@/components/ui/Logo";
 import { DURATION, EASE_OUT, STAGGER } from "@/lib/motion";
@@ -52,24 +58,23 @@ const COLUMNS: { title: string; links: NavLink[] }[] = [
 ];
 
 export default function Footer() {
+  const { pull, reduceMotion } = useBottomOverscroll();
+  const wordmarkLift = useTransform(pull, [0, 1], [0, -18]);
+
   return (
     <footer
       id="footer"
       data-theme="dark"
       className="relative w-full overflow-hidden border-t border-white/10 bg-ink"
     >
-      {/* blue ambience */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(900px 500px at 50% 100%, rgba(77,162,255,0.10), transparent 70%)",
-        }}
-      />
+      {/* Quiet nocturnal Codex Sky Dark horizon at rest so the elastic overscroll aurora blooms cleanly */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <CodexSkyBackdrop tone="dark" className="scale-y-[-1] opacity-40" />
+        <EdgeDissolve position="top" to="ink" size="half" />
+      </div>
 
       {/* ── Upper: brand + link columns ── */}
-      <div className="container-page relative py-16 md:py-24">
+      <div className="container-page relative z-10 py-16 md:py-24">
         <div
           className={`grid grid-cols-2 gap-x-8 gap-y-12 ${
             COLUMNS.length === 4
@@ -139,7 +144,7 @@ export default function Footer() {
       </div>
 
       {/* ── Lower: legal bar + custom ROSMOX vector wordmark ── */}
-      <div className="relative w-full border-t border-white/10">
+      <div className="relative z-10 w-full border-t border-white/10">
         <div className="container-page flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
           <p
             suppressHydrationWarning
@@ -169,21 +174,26 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Full-width custom ROSMOX SVG wordmark */}
+        {/* Full-width custom ROSMOX SVG wordmark — buoys gently on elastic bottom overscroll */}
         <div
           aria-hidden
-          className="w-full overflow-hidden px-4 pb-4 pt-2 md:px-8 md:pb-6 md:pt-4"
+          className="relative z-10 w-full overflow-hidden px-4 pb-4 pt-2 md:px-8 md:pb-6 md:pt-4"
         >
-          <m.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={FOOTER_VIEWPORT}
-            transition={{ duration: DURATION.reveal, ease: EASE_OUT }}
-          >
-            <Logo tone="dark" fade decorative className="h-auto w-full" />
+          <m.div style={reduceMotion ? undefined : { y: wordmarkLift }}>
+            <m.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={FOOTER_VIEWPORT}
+              transition={{ duration: DURATION.reveal, ease: EASE_OUT }}
+            >
+              <Logo tone="dark" fade decorative className="h-auto w-full" />
+            </m.div>
           </m.div>
         </div>
       </div>
+
+      {/* Elastic Codex Sky aurora that rises when scrolling past the bottom and springs back on release */}
+      {!reduceMotion && <OverscrollHorizon pull={pull} />}
     </footer>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -18,6 +18,13 @@ const geist = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "500", "600"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -67,7 +74,7 @@ export default function RootLayout({
       /* tells Next.js our CSS smooth-scroll is intentional, so it
          jumps (not glides) to the top on route changes */
       data-scroll-behavior="smooth"
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${outfit.variable}`}
     >
       <body>
         <Providers>

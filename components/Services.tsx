@@ -40,7 +40,7 @@ import { SERVICES, type Service } from "@/lib/services";
 const SCRAMBLE = "ABCDEFGHIJKLMNPQRSTUVWXYZ0123456789#%&/<>*+=";
 const NODE_OFFSET = 36; // px — node sits at top-9 of each row
 
-export default function Services() {
+export default function Services({ embedded = false }: { embedded?: boolean }) {
   const reduceMotion = useReducedMotion() ?? false;
   const listRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -80,6 +80,61 @@ export default function Services() {
 
   const opened = reduceMotion ? SERVICES.length : openCount;
 
+  const timeline = (
+    <div ref={listRef} className={embedded ? "relative" : "relative mt-16 lg:mt-24"}>
+      {/* Centre dashed line + progress + marker */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 left-[11px] w-px -translate-x-1/2 md:left-1/2"
+      >
+        <div className="absolute inset-0 [background-image:repeating-linear-gradient(to_bottom,rgba(255,255,255,0.28)_0_2px,transparent_2px_12px)]" />
+        {!reduceMotion && (
+          <>
+            <m.div
+              style={{ scaleY: scrollYProgress }}
+              className="absolute inset-0 origin-top bg-gradient-to-b from-primary/30 via-primary/80 to-primary"
+            />
+            {/* full-height carrier, translated by % of its own height */}
+            <m.div style={{ y: markerY }} className="absolute inset-x-0 top-0 h-full">
+              {/* comet tail */}
+              <span className="absolute -top-16 left-1/2 h-16 w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent to-glow/70 blur-[1px]" />
+              <span className="absolute left-1/2 top-0 h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 bg-white shadow-[0_0_18px_rgba(130,190,255,0.95)]" />
+            </m.div>
+          </>
+        )}
+      </div>
+
+      {/* Rows — on desktop the zigzag is a staircase: each card
+          starts exactly where the previous one ends */}
+      <div className="flex flex-col gap-10 md:gap-0">
+        {SERVICES.map((s, i) => (
+          <div
+            key={s.slug}
+            ref={(el) => {
+              rowRefs.current[i] = el;
+            }}
+          >
+            <ServiceRow
+              service={s}
+              side={i % 2 === 0 ? "right" : "left"}
+              open={i < opened}
+              focused={!reduceMotion && i === opened - 1}
+              reduceMotion={reduceMotion}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  if (embedded) {
+    return (
+      <div className="container-page pb-24 pt-2 lg:pb-32">
+        {timeline}
+      </div>
+    );
+  }
+
   return (
     <section id="services" data-theme="dark" className="bg-ink text-white">
       <div className="container-page section-y">
@@ -93,50 +148,7 @@ export default function Services() {
         </Reveal>
 
         {/* ── Timeline ── */}
-        <div ref={listRef} className="relative mt-16 lg:mt-24">
-          {/* Centre dashed line + progress + marker */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-[11px] w-px -translate-x-1/2 md:left-1/2"
-          >
-            <div className="absolute inset-0 [background-image:repeating-linear-gradient(to_bottom,rgba(255,255,255,0.28)_0_2px,transparent_2px_12px)]" />
-            {!reduceMotion && (
-              <>
-                <m.div
-                  style={{ scaleY: scrollYProgress }}
-                  className="absolute inset-0 origin-top bg-gradient-to-b from-primary/30 via-primary/80 to-primary"
-                />
-                {/* full-height carrier, translated by % of its own height */}
-                <m.div style={{ y: markerY }} className="absolute inset-x-0 top-0 h-full">
-                  {/* comet tail */}
-                  <span className="absolute -top-16 left-1/2 h-16 w-[3px] -translate-x-1/2 bg-gradient-to-b from-transparent to-glow/70 blur-[1px]" />
-                  <span className="absolute left-1/2 top-0 h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 bg-white shadow-[0_0_18px_rgba(130,190,255,0.95)]" />
-                </m.div>
-              </>
-            )}
-          </div>
-
-          {/* Rows — on desktop the zigzag is a staircase: each card
-              starts exactly where the previous one ends */}
-          <div className="flex flex-col gap-10 md:gap-0">
-            {SERVICES.map((s, i) => (
-              <div
-                key={s.slug}
-                ref={(el) => {
-                  rowRefs.current[i] = el;
-                }}
-              >
-                <ServiceRow
-                  service={s}
-                  side={i % 2 === 0 ? "right" : "left"}
-                  open={i < opened}
-                  focused={!reduceMotion && i === opened - 1}
-                  reduceMotion={reduceMotion}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+        {timeline}
       </div>
     </section>
   );

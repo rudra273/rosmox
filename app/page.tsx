@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import About from "@/components/About";
-import { AtmosphereShowcase } from "@/components/atmosphere";
+import { ExpandingPortalSection } from "@/components/atmosphere";
 import CaseStudies from "@/components/CaseStudies";
 import Contact from "@/components/Contact";
 import DiscussProjectButton from "@/components/DiscussProjectButton";
@@ -27,17 +27,20 @@ export default function Home() {
 
       <About />
 
-      {/* Services — dark, scroll timeline */}
-      <Services />
+      {/* Services — zero-pause expanding obsidian portal into dark scroll timeline */}
+      <ExpandingPortalSection
+        id="services"
+        heading="Expertise that moves you forward."
+        lead="We bring the skills and perspective to help your business take its next step."
+      >
+        <Services embedded />
+      </ExpandingPortalSection>
 
       {/* Products — light, card grid */}
       <Products />
 
       {/* Case Studies — light, expanding photo panels */}
       <CaseStudies />
-
-      {/* Temporary Atmospheric Gradient Preview Lab (Option 1–3 validation) */}
-      <AtmosphereShowcase />
 
       {/* Contact — light, FAQ + CTA */}
       <Contact />

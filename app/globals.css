@@ -55,9 +55,9 @@
   --text-display--line-height: 1.1;
   --text-display--letter-spacing: -0.025em;
 
-  --text-statement: clamp(1.625rem, 2.8vw, 2.75rem); /* 26px → 44px */
-  --text-statement--line-height: 1.22;
-  --text-statement--letter-spacing: -0.025em;
+  --text-statement: clamp(1.875rem, 3.3vw, 3.25rem); /* 30px → 52px */
+  --text-statement--line-height: 1.24;
+  --text-statement--letter-spacing: -0.02em;
 
   --text-h2: clamp(1.5rem, 2.5vw, 2.25rem); /* section titles (24px → 36px) */
   --text-h2--line-height: 1.15;
@@ -79,6 +79,7 @@
   --font-display: var(--font-geist);
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
+  --font-statement: var(--font-outfit);
 }
 
 /* ── Layout ───────────────────────────────────────────── */
@@ -123,16 +124,6 @@
   border: 1px solid rgb(255 255 255 / 0.1);
   backdrop-filter: blur(20px) saturate(1.4);
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
-}
-
-/* ── Deck panel (Work cards) ──
-   The page's own ink, outlined with a cool blue hairline —
-   opaque, so the stacked card below is hidden. A soft shadow
-   above lifts each card as it slides up. */
-@utility deck-panel {
-  background: var(--color-ink);
-  border: 1px solid color-mix(in srgb, var(--color-glow) 18%, transparent);
-  box-shadow: 0 -20px 50px -24px rgb(0 0 0 / 0.9);
 }
 
 html {
@@ -399,18 +390,6 @@ body {
   }
 }
 
-@keyframes atmo-breathe {
-  0%,
-  100% {
-    opacity: 0.86;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.035);
-  }
-}
-
 .atmo-drift-a {
   animation: atmo-drift-a 24s var(--ease-in-out) infinite alternate;
   will-change: transform;
@@ -419,11 +398,6 @@ body {
 .atmo-drift-b {
   animation: atmo-drift-b 30s var(--ease-in-out) infinite alternate;
   will-change: transform;
-}
-
-.atmo-breathe {
-  animation: atmo-breathe 14s var(--ease-in-out) infinite;
-  will-change: transform, opacity;
 }
 
 /* Micro film-grain overlay to eliminate 8-bit gradient banding */
@@ -572,220 +546,10 @@ body {
 .atmo-codex-text-light {
   background-image: linear-gradient(
     112deg,
-    var(--color-ink) 4%,
-    var(--color-atmo-sapphire) 48%,
-    var(--color-atmo-cobalt) 96%
-  );
-}
-
-/* ── Option 2: Volumetric Aura (DeepMind Sapphire & Optical Halo) ── */
-.atmo-aura-dark-base {
-  background-color: var(--color-ink);
-  background-image:
-    radial-gradient(
-      88% 72% at 50% 42%,
-      color-mix(in srgb, var(--color-atmo-cobalt) 36%, transparent) 0%,
-      color-mix(in srgb, var(--color-atmo-sapphire) 56%, transparent) 40%,
-      color-mix(in srgb, var(--color-ink) 92%, transparent) 78%
-    ),
-    radial-gradient(
-      60% 45% at 50% 100%,
-      color-mix(in srgb, var(--color-atmo-sapphire) 26%, transparent) 0%,
-      transparent 72%
-    );
-}
-
-.atmo-aura-halo-ring {
-  background-image: radial-gradient(
-    circle at 50% 50%,
-    transparent 26%,
-    color-mix(in srgb, var(--color-atmo-sapphire) 55%, transparent) 41%,
-    color-mix(in srgb, var(--color-atmo-cobalt) 82%, transparent) 50%,
-    color-mix(in srgb, var(--color-accent) 68%, transparent) 55%,
-    color-mix(in srgb, var(--color-atmo-sapphire) 40%, transparent) 63%,
-    transparent 76%
-  );
-  filter: blur(20px);
-}
-
-.atmo-aura-light-base {
-  background-color: var(--color-paper-2);
-  background-image:
-    radial-gradient(
-      82% 70% at 50% 34%,
-      color-mix(in srgb, var(--color-atmo-sky) 84%, transparent) 0%,
-      color-mix(in srgb, var(--color-atmo-periwinkle) 24%, transparent) 42%,
-      transparent 74%
-    ),
-    radial-gradient(
-      70% 60% at 50% 50%,
-      color-mix(in srgb, var(--color-paper) 90%, transparent) 0%,
-      transparent 68%
-    );
-}
-
-.atmo-aura-halo-ring-light {
-  background-image: radial-gradient(
-    circle at 50% 50%,
-    transparent 28%,
-    color-mix(in srgb, var(--color-atmo-sky) 65%, transparent) 44%,
-    color-mix(in srgb, var(--color-primary) 34%, transparent) 53%,
-    color-mix(in srgb, var(--color-atmo-periwinkle) 24%, transparent) 62%,
-    transparent 76%
-  );
-  filter: blur(22px);
-}
-
-.atmo-aura-horizon {
-  background-image:
-    radial-gradient(
-      74% 92% at 50% 52%,
-      color-mix(in srgb, var(--color-accent) 44%, transparent) 0%,
-      color-mix(in srgb, var(--color-atmo-cobalt) 36%, transparent) 30%,
-      color-mix(in srgb, var(--color-atmo-sapphire) 26%, transparent) 56%,
-      transparent 80%
-    );
-}
-
-.atmo-aura-rim-dark {
-  background: linear-gradient(
-    90deg,
-    transparent 6%,
-    color-mix(in srgb, var(--color-accent) 48%, transparent) 34%,
-    color-mix(in srgb, var(--color-paper) 70%, transparent) 50%,
-    color-mix(in srgb, var(--color-accent) 48%, transparent) 66%,
-    transparent 94%
-  );
-}
-
-.atmo-aura-rim-light {
-  background: linear-gradient(
-    90deg,
-    transparent 8%,
-    color-mix(in srgb, var(--color-primary-ink) 32%, transparent) 36%,
-    color-mix(in srgb, var(--color-atmo-cobalt) 46%, transparent) 50%,
-    color-mix(in srgb, var(--color-primary-ink) 32%, transparent) 64%,
-    transparent 92%
-  );
-}
-
-.atmo-aura-text-dark {
-  background-image: linear-gradient(
-    180deg,
-    var(--color-paper) 12%,
-    var(--color-atmo-sky) 58%,
-    var(--color-accent) 100%
-  );
-}
-
-.atmo-aura-text-light {
-  background-image: linear-gradient(
-    180deg,
-    var(--color-ink) 14%,
-    var(--color-atmo-sapphire) 62%,
-    var(--color-primary-ink) 100%
-  );
-}
-
-/* ── Option 3: Pastel Prism (Antigravity Air & Spectral Edge) ── */
-.atmo-prism-light-base {
-  background-color: var(--color-paper);
-  background-image:
-    radial-gradient(
-      68% 62% at 10% 10%,
-      color-mix(in srgb, var(--color-atmo-sky) 94%, transparent) 0%,
-      color-mix(in srgb, var(--color-atmo-periwinkle) 28%, transparent) 38%,
-      transparent 74%
-    ),
-    radial-gradient(
-      64% 62% at 92% 14%,
-      color-mix(in srgb, var(--color-atmo-mint) 92%, transparent) 0%,
-      color-mix(in srgb, var(--color-atmo-sky) 42%, transparent) 44%,
-      transparent 76%
-    ),
-    radial-gradient(
-      72% 66% at 88% 92%,
-      color-mix(in srgb, var(--color-atmo-pearl) 96%, transparent) 0%,
-      color-mix(in srgb, var(--color-atmo-lavender) 24%, transparent) 46%,
-      transparent 78%
-    ),
-    radial-gradient(
-      60% 56% at 14% 88%,
-      color-mix(in srgb, var(--color-atmo-ice) 92%, transparent) 0%,
-      transparent 72%
-    );
-}
-
-.atmo-prism-light-veil {
-  background-image:
-    radial-gradient(
-      52% 48% at 24% 26%,
-      color-mix(in srgb, var(--color-primary) 16%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      54% 48% at 78% 74%,
-      color-mix(in srgb, var(--color-atmo-pearl) 72%, transparent) 0%,
-      transparent 70%
-    );
-}
-
-.atmo-prism-dark-base {
-  background-color: var(--color-ink);
-  background-image:
-    radial-gradient(
-      70% 64% at 12% 14%,
-      color-mix(in srgb, var(--color-atmo-cobalt) 34%, transparent) 0%,
-      color-mix(in srgb, var(--color-atmo-sapphire) 24%, transparent) 40%,
-      transparent 74%
-    ),
-    radial-gradient(
-      64% 58% at 90% 18%,
-      color-mix(in srgb, var(--color-atmo-mint) 18%, transparent) 0%,
-      color-mix(in srgb, var(--color-atmo-iris) 20%, transparent) 42%,
-      transparent 76%
-    ),
-    radial-gradient(
-      68% 60% at 84% 92%,
-      color-mix(in srgb, var(--color-atmo-pearl) 18%, transparent) 0%,
-      transparent 72%
-    ),
-    radial-gradient(
-      55% 50% at 16% 86%,
-      color-mix(in srgb, var(--color-atmo-periwinkle) 16%, transparent) 0%,
-      transparent 72%
-    );
-}
-
-.atmo-prism-dark-veil {
-  background-image:
-    radial-gradient(
-      50% 45% at 70% 34%,
-      color-mix(in srgb, var(--color-atmo-lavender) 18%, transparent) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      48% 44% at 26% 68%,
-      color-mix(in srgb, var(--color-accent) 16%, transparent) 0%,
-      transparent 70%
-    );
-}
-
-.atmo-prism-text-light {
-  background-image: linear-gradient(
-    105deg,
-    var(--color-ink) 8%,
-    var(--color-primary-ink) 52%,
-    var(--color-atmo-iris) 94%
-  );
-}
-
-.atmo-prism-text-dark {
-  background-image: linear-gradient(
-    105deg,
-    var(--color-paper) 12%,
-    var(--color-atmo-sky) 56%,
-    var(--color-atmo-pearl) 96%
+    var(--color-ink) 0%,
+    var(--color-atmo-sapphire) 42%,
+    var(--color-atmo-cobalt) 76%,
+    var(--color-atmo-iris) 100%
   );
 }
 
@@ -812,8 +576,7 @@ body {
   .btn-fx::before,
   .svc-ping,
   .atmo-drift-a,
-  .atmo-drift-b,
-  .atmo-breathe {
+  .atmo-drift-b {
     animation: none;
   }
   .svc-ping,

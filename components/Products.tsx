@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, m } from "framer-motion";
 
+import { CodexSkyCardFrame } from "@/components/atmosphere";
 import { IconArrowRight, IconCheck } from "@/components/icons";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
@@ -74,8 +75,8 @@ export default function Products() {
                   {product.tagline}
                 </p>
 
-                <div className="mt-4 overflow-hidden rounded-lg border border-ink/[0.08] bg-paper-2 px-3 pt-3 sm:px-4 sm:pt-4">
-                  <div className="overflow-hidden rounded-t-md border-x border-t border-ink/10 bg-paper">
+                <CodexSkyCardFrame tone="dark" flushBottom className="mt-4">
+                  <div className="overflow-hidden rounded-t-md border-x border-t border-white/15 bg-paper shadow-xl shadow-black/35">
                     <Image
                       src={product.image}
                       alt={product.imageAlt ?? `${product.name} interface`}
@@ -85,7 +86,7 @@ export default function Products() {
                       className="block h-auto w-full"
                     />
                   </div>
-                </div>
+                </CodexSkyCardFrame>
               </Link>
             </li>
           ))}
@@ -183,21 +184,23 @@ export default function Products() {
                   </div>
                 </div>
 
-                {/* Clean uncropped product UI */}
+                {/* Clean uncropped product UI on flush-bottom dark Codex Sky frame */}
                 <div className="lg:col-span-7">
-                  <Link
-                    href={`/products/${current.slug}`}
-                    className="block overflow-hidden rounded-md border border-ink/10 bg-paper"
-                  >
-                    <Image
-                      src={current.image}
-                      alt={current.imageAlt ?? `${current.name} interface`}
-                      width={PRODUCT_IMAGE_SIZE[current.slug]?.width ?? 1672}
-                      height={PRODUCT_IMAGE_SIZE[current.slug]?.height ?? 941}
-                      sizes="(min-width: 1280px) 740px, (min-width: 1024px) 56vw, 94vw"
-                      className="block h-auto w-full"
-                    />
-                  </Link>
+                  <CodexSkyCardFrame tone="dark" flushBottom>
+                    <Link
+                      href={`/products/${current.slug}`}
+                      className="block overflow-hidden rounded-t-md border-x border-t border-white/15 bg-paper shadow-2xl shadow-black/40"
+                    >
+                      <Image
+                        src={current.image}
+                        alt={current.imageAlt ?? `${current.name} interface`}
+                        width={PRODUCT_IMAGE_SIZE[current.slug]?.width ?? 1672}
+                        height={PRODUCT_IMAGE_SIZE[current.slug]?.height ?? 941}
+                        sizes="(min-width: 1280px) 740px, (min-width: 1024px) 56vw, 94vw"
+                        className="block h-auto w-full"
+                      />
+                    </Link>
+                  </CodexSkyCardFrame>
                 </div>
               </m.div>
             </AnimatePresence>
