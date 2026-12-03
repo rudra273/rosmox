@@ -41,15 +41,17 @@ const ThemeContext = createContext<ThemeContextValue>({
 
 function applyAppearance(next: Appearance) {
   const root = document.documentElement;
+  root.classList.toggle("dark", next === "dark");
   root.dataset.appearance = next;
   root.style.colorScheme = next;
 }
 
 function readDomAppearance(): Appearance {
   if (typeof document === "undefined") return "dark";
-  return document.documentElement.dataset.appearance === "light"
-    ? "light"
-    : "dark";
+  const root = document.documentElement;
+  if (root.dataset.appearance === "light") return "light";
+  if (root.dataset.appearance === "dark") return "dark";
+  return root.classList.contains("dark") ? "dark" : "light";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

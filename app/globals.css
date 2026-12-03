@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@custom-variant dark (&:where([data-appearance="dark"], [data-appearance="dark"] *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ── ROSMOX design tokens ─────────────────────────────────
    Single source of truth. Components use these tokens — no
@@ -576,7 +576,7 @@ body {
   );
 }
 
-[data-appearance="dark"] .atmo-codex-text-auto {
+.dark .atmo-codex-text-auto {
   background-image: linear-gradient(
     112deg,
     var(--color-paper) 8%,

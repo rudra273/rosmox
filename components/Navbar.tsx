@@ -50,11 +50,12 @@ const SCROLL_THRESHOLD = 24; // px before the bar condenses
 const SQUEEZE = 8; // px — 72px (h-18) at top → 64px (h-16) scrolled
 const SQUEEZE_TRANSITION = { duration: DURATION.slow, ease: EASE_OUT } as const;
 
-/* Active page appearance (set synchronously on <html data-appearance>) */
+/* Active page appearance (set synchronously on <html class="dark" data-appearance>) */
 function pageAppearance(): Theme {
-  return document.documentElement.dataset.appearance === "light"
-    ? "light"
-    : "dark";
+  const root = document.documentElement;
+  if (root.dataset.appearance === "light") return "light";
+  if (root.dataset.appearance === "dark") return "dark";
+  return root.classList.contains("dark") ? "dark" : "light";
 }
 
 /* Theme of the surface at (x, y), skipping header chrome */
@@ -125,7 +126,7 @@ function useSurface(pathname: string) {
     const rootMo = new MutationObserver(schedule);
     rootMo.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-appearance"],
+      attributeFilter: ["class", "data-appearance"],
     });
     return () => {
       window.removeEventListener("scroll", schedule);
@@ -459,10 +460,10 @@ export default function Navbar() {
                     ? "Switch to light mode"
                     : "Switch to dark mode"
                 }
-                className={`flex h-10 w-10 items-center justify-center rounded-sm transition-colors duration-200 ${
+                className={`flex h-10 w-10 touch-manipulation items-center justify-center rounded-sm transition-colors duration-200 active:scale-95 ${
                   isDark
-                    ? "text-white/80 hover:bg-white/10 hover:text-white"
-                    : "text-ink/80 hover:bg-ink/[0.06] hover:text-ink"
+                    ? "text-white/85 active:bg-white/10"
+                    : "text-ink/85 active:bg-ink/[0.06]"
                 }`}
               >
                 <IconSun className="hidden h-[18px] w-[18px] dark:block" />

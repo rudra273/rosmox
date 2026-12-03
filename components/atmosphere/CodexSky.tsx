@@ -174,7 +174,9 @@ export function CodexSkyText({
         : "atmo-codex-text-light";
 
   return (
-    <span className={`bg-clip-text text-transparent ${toneClass} ${className}`}>
+    <span
+      className={`inline-block bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] ${toneClass} ${className}`}
+    >
       {children}
     </span>
   );

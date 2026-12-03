@@ -4,7 +4,6 @@ import { Fragment, useRef } from "react";
 import Link from "next/link";
 import { m, useInView, useReducedMotion } from "framer-motion";
 
-import { CodexSkyText } from "@/components/atmosphere";
 import { IconArrowRight } from "@/components/icons";
 import { PILLAR_ILLUSTRATIONS } from "@/components/PillarIllustrations";
 import { PRINCIPLES } from "@/lib/about";
@@ -69,15 +68,13 @@ export default function About() {
                     delay: reduced ? 0 : i * 0.055,
                     ease: EASE_OUT,
                   }}
-                  className={`inline-block ${isAccent ? "font-semibold" : ""}`}
+                  className={
+                    isAccent
+                      ? "inline-block pb-[0.04em] font-semibold bg-clip-text text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] atmo-codex-text-auto"
+                      : "inline-block"
+                  }
                 >
-                  {isAccent ? (
-                    <CodexSkyText tone="auto" className="pb-[0.04em]">
-                      {word}
-                    </CodexSkyText>
-                  ) : (
-                    word
-                  )}
+                  {word}
                 </m.span>
                 {i < STATEMENT_WORDS.length - 1 ? " " : null}
               </Fragment>
