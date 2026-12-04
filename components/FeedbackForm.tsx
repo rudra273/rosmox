@@ -7,7 +7,10 @@ import { sendFeedback } from "@/app/actions/feedback";
 import { IconCheck, IconChevronDown } from "@/components/icons";
 import {
   FEEDBACK_LIMITS,
+  MAY_PUBLISH_OPTIONS,
   REFERRAL_OPTIONS,
+  ROLE_OPTIONS,
+  ROLE_OTHER,
   SATISFACTION_OPTIONS,
   type FeedbackField,
   type FeedbackState,
@@ -18,9 +21,12 @@ const INITIAL: FeedbackState = { status: "idle" };
 const EMPTY_FIELDS: Record<FeedbackField, string> = {
   name: "",
   project: "",
+  role: "",
+  customRole: "",
   satisfaction: "",
   referral: "",
   highlight: "",
+  mayPublish: "",
 };
 const CONTROL =
   "w-full rounded-sm border border-ink/35 bg-paper px-3 py-2 text-base placeholder:text-ink/60 aria-invalid:border-ink";
@@ -28,18 +34,27 @@ const CONTROL =
 export default function FeedbackForm() {
   const [state, action, pending] = useActionState(sendFeedback, INITIAL);
   const [values, setValues] = useState(EMPTY_FIELDS);
-  const [mayPublish, setMayPublish] = useState(false);
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
+  const customRoleRef = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
   const errors = state.status === "invalid" ? state.errors : undefined;
+  const isOtherRole = values.role === ROLE_OTHER;
 
   useEffect(() => {
     if (state.status === "success") successRef.current?.focus();
     if (state.status === "invalid") {
-      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      const invalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      const target = invalid?.matches("input, select, textarea")
+        ? invalid
+        : invalid?.querySelector<HTMLElement>("input, select, textarea");
+      target?.focus();
     }
   }, [state]);
+
+  useEffect(() => {
+    if (isOtherRole) customRoleRef.current?.focus();
+  }, [isOtherRole]);
 
   function inputProps(name: FeedbackField) {
     return {
@@ -48,7 +63,11 @@ export default function FeedbackForm() {
       value: values[name],
       onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { value } = event.currentTarget;
-        setValues((current) => ({ ...current, [name]: value }));
+        setValues((current) => ({
+          ...current,
+          [name]: value,
+          ...(name === "role" && value !== ROLE_OTHER ? { customRole: "" } : {}),
+        }));
       },
       "aria-invalid": !!errors?.[name],
       "aria-describedby": errors?.[name] ? `${id}-${name}-error` : undefined,
@@ -86,6 +105,22 @@ export default function FeedbackForm() {
         <Field id={`${id}-project`} label="Project or company name" error={errors?.project}>
           <input {...inputProps("project")} placeholder="Northline Studio" maxLength={FEEDBACK_LIMITS.project} className={CONTROL} />
         </Field>
+        <Field id={`${id}-role`} label="Role or designation" error={errors?.role} wide={!isOtherRole}>
+          <FeedbackSelect {...inputProps("role")} prompt="Select your role" options={ROLE_OPTIONS} />
+        </Field>
+        {isOtherRole && (
+          <Field id={`${id}-customRole`} label="Specify your role" error={errors?.customRole} required>
+            <input
+              ref={customRoleRef}
+              {...inputProps("customRole")}
+              required
+              autoComplete="organization-title"
+              placeholder="e.g. Head of Growth"
+              maxLength={FEEDBACK_LIMITS.customRole}
+              className={CONTROL}
+            />
+          </Field>
+        )}
         <Field id={`${id}-satisfaction`} label="Overall, how was it?" error={errors?.satisfaction} required>
           <FeedbackSelect {...inputProps("satisfaction")} prompt="Select a rating" options={SATISFACTION_OPTIONS} required />
         </Field>
@@ -102,17 +137,48 @@ export default function FeedbackForm() {
           />
         </Field>
 
-        <label className="flex items-start gap-3 text-sm leading-relaxed sm:col-span-2">
-          <input
-            type="checkbox"
-            name="mayPublish"
-            value="yes"
-            checked={mayPublish}
-            onChange={(event) => setMayPublish(event.currentTarget.checked)}
-            className="mt-0.5 size-4 shrink-0 accent-primary-ink"
-          />
-          <span>ROSMOX may publish my feedback on its website. <span className="text-ink/70">(optional)</span></span>
-        </label>
+        <fieldset className="flex min-w-0 flex-col gap-2 sm:col-span-2">
+          <legend id={`${id}-mayPublish-legend`} className="text-sm font-semibold">
+            May ROSMOX publish your feedback on its website?<span aria-hidden="true"> *</span>
+          </legend>
+          <div
+            role="radiogroup"
+            aria-labelledby={`${id}-mayPublish-legend`}
+            aria-invalid={!!errors?.mayPublish}
+            aria-describedby={errors?.mayPublish ? `${id}-mayPublish-error` : undefined}
+            className="flex flex-wrap gap-3"
+          >
+            {MAY_PUBLISH_OPTIONS.map((option) => (
+              <label
+                key={option}
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-sm border px-3.5 py-2 text-sm transition-colors ${
+                  values.mayPublish === option
+                    ? "border-primary-ink bg-primary/10 font-medium text-ink"
+                    : "border-ink/35 bg-paper text-ink/80 hover:border-ink/60"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="mayPublish"
+                  value={option}
+                  checked={values.mayPublish === option}
+                  onChange={(event) => {
+                    const { value } = event.currentTarget;
+                    setValues((current) => ({ ...current, mayPublish: value }));
+                  }}
+                  required
+                  className="size-4 shrink-0 accent-primary-ink"
+                />
+                <span>{option}</span>
+              </label>
+            ))}
+          </div>
+          {errors?.mayPublish && (
+            <p id={`${id}-mayPublish-error`} className="text-sm">
+              {errors.mayPublish}
+            </p>
+          )}
+        </fieldset>
 
         {state.status === "unavailable" && (
           <p role="alert" className="text-sm sm:col-span-2">

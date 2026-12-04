@@ -3,7 +3,10 @@
 import { parseSender } from "@/lib/brevo";
 import {
   FEEDBACK_LIMITS,
+  MAY_PUBLISH_OPTIONS,
   REFERRAL_OPTIONS,
+  ROLE_OPTIONS,
+  ROLE_OTHER,
   SATISFACTION_OPTIONS,
   type FeedbackErrors,
   type FeedbackField,
@@ -23,23 +26,34 @@ export async function sendFeedback(
   };
   const name = read("name");
   const project = read("project");
+  const role = read("role");
+  const customRole = read("customRole");
   const satisfaction = read("satisfaction");
   const referral = read("referral");
   const highlight = read("highlight");
-  const mayPublish = formData.get("mayPublish") === "yes";
+  const mayPublish = read("mayPublish");
   const errors: FeedbackErrors = {};
 
-  const textFields = { name, project, highlight };
+  const textFields = { name, project, customRole, highlight };
   for (const field of Object.keys(textFields) as (keyof typeof textFields)[]) {
     const limit = FEEDBACK_LIMITS[field];
     if (textFields[field].length > limit) errors[field] = `Use ${limit} characters or fewer.`;
   }
   if (!name) errors.name = "Enter your name.";
+  if (role && !ROLE_OPTIONS.some((option) => option === role)) {
+    errors.role = "Choose a role from the list.";
+  }
+  if (role === ROLE_OTHER && !customRole) {
+    errors.customRole = "Enter your role or designation.";
+  }
   if (!SATISFACTION_OPTIONS.some((option) => option === satisfaction)) {
     errors.satisfaction = "Choose an overall rating.";
   }
   if (referral && !REFERRAL_OPTIONS.some((option) => option === referral)) {
     errors.referral = "Choose Yes, Maybe, or No.";
+  }
+  if (!MAY_PUBLISH_OPTIONS.some((option) => option === mayPublish)) {
+    errors.mayPublish = "Choose Yes or No.";
   }
   if (Object.keys(errors).length) return { status: "invalid", errors };
 
@@ -49,10 +63,12 @@ export async function sendFeedback(
     return { status: "unavailable" };
   }
 
+  const resolvedRole = role === ROLE_OTHER ? customRole : role;
   const sender = parseSender(process.env.CONTACT_FROM_EMAIL ?? SITE.email, "ROSMOX Website");
   const textContent = [
-    `Permission to publish feedback on the ROSMOX website: ${mayPublish ? "Yes" : "No"}`,
+    `Permission to publish feedback on the ROSMOX website: ${mayPublish}`,
     `Name: ${name}`,
+    `Role / designation: ${resolvedRole || "Not provided"}`,
     `Project / company: ${project || "Not provided"}`,
     `Overall experience: ${satisfaction}`,
     `Would refer us: ${referral || "Not answered"}`,
