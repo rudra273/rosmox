@@ -4,116 +4,97 @@
    Single source of truth for the copy rendered at
    /products/daykit/privacy-policy. This is the hosted, public
    version of the policy that ships inside the DayKit Android app
-   (see PrivacyPolicyScreen.kt). Keep the two in sync — Google
-   Play fetches this page for the store listing.
+   (see app/src/main/res/raw/daykit_privacy.md and PrivacyPolicyScreen.kt).
+   Keep the two in sync — Google Play fetches this page for the
+   store listing.
    ────────────────────────────────────────────────────────── */
 
 import type { PrivacyPolicyContent } from "@/lib/policy";
 
 export const DAYKIT_PRIVACY: PrivacyPolicyContent = {
   product: "DayKit",
-  effectiveDate: "December 8, 2026",
-  intro: "This policy is written for the DayKit Android app.",
+  effectiveDate: "December 13, 2026",
+  intro:
+    "DayKit for Android by ROSMOX stores your records on your device. You choose whether to use Google Drive, request weather, export files or share content. DayKit does not sell your data or use advertising IDs to target ads.",
   sections: [
     {
-      title: "Overview",
+      title: "Personal records and files",
       body: [
-        "DayKit is a local-first privacy utility. The app is designed to keep user-created data on the device unless the user intentionally creates an encrypted local backup or connects Google Drive backup.",
-        "This policy explains what data the app accesses, how the data is used, what is stored locally, what may be placed into encrypted backup files, and how optional permissions are used.",
+        "The encrypted database holds Key Store entries, Secure Notes and images, expenses and bills, habits, reminders and Focus settings. Dayflow can include plans, journal entries, moods, timers and personal logs such as sleep, weight, blood pressure, medication and menstrual cycles.",
+        "File Vault encrypts imported photos and videos with separate file keys. An original can remain outside the vault if DayKit cannot remove it. Check the original location and any synced copies.",
+        "Ordinary app storage also holds settings, app selections, editor drafts, recent file references, scan history, wallpaper images and widget caches. These do not all have the extra encryption used by File Vault. Home screen widgets and notifications can show information outside DayKit.",
       ],
     },
     {
-      title: "Data Stored On The Device",
+      title: "Unlocking and encryption",
       body: [
-        "Master credential: DayKit is unlocked with a numeric PIN or an alphanumeric password chosen by the user. The app stores only a salted, hardware-bound hash for verifying it. The original PIN or password is not stored.",
-        "Key Store: saved key names, labels, and values are stored in the encrypted local database.",
-        "Secure Notes: note titles, content, attached images, labels, and timestamps are stored in the encrypted local database.",
-        "Dayflow: daily plans, journal entries, moods, Pomodoro sessions, and optional wellness or life-event logs (such as hydration, sleep, weight, blood pressure, medication, or cycle tracking) are stored locally in the encrypted database.",
-        "Expenses, Habits, Reminders, and Focus: tracker entries, monthly bills, habit logs, reminder schedules, Focus blocks, routines, daily limits, and Short Video Blocker rules are stored locally on your device.",
-        "App Lock: selected locked package names and app labels are stored locally so App Lock can continue working after app restart or device reboot.",
-        "Canvas, Weather, Steps, and Wallpapers: selected city/rounded coordinates and cached forecasts for the Glass Weather widget, daily step counts/sessions for the Steps Tracker widget, and user-chosen wallpaper photos (re-encoded without EXIF metadata) are stored locally on the device.",
-        "Settings: tool-lock preferences, backup preferences, selected Google account email for Drive backup, theme preferences, widget preferences, and local app configuration may be stored on the device.",
-        "File Vault: selected media files are encrypted with AES-256 and stored in the app's private storage on the device, where other apps and file managers cannot read them. Each file has its own key, and those keys are protected by a key derived from the master PIN or password, so vault files cannot be decrypted without it.",
+        "DayKit stores a salted verifier and a protected copy of the key that unlocks your sensitive data. It does not save your original master PIN or password. Android Keystore protects the SQLCipher database key. Hardware protection for your credential varies by device and upgrade status.",
+        "On supported upgrades, entering your existing master credential can update its protection. DayKit can retain the older protected records until a later unlock confirms the upgrade. Optional fingerprint unlock uses Android authentication. DayKit receives no fingerprint image or template.",
+        "DayKit clears its cached key on lock. Key Store, Secure Notes and File Vault also lock on leaving the app and restrict screen capture. You can require an extra identity check when opening Key Store, control screenshots elsewhere and set a timer to clear copied secrets. Other apps may read copied text before it clears.",
+        "DayKit records timestamps for up to 20 failed unlock attempts locally. You can clear the history in Security & Privacy.",
       ],
     },
     {
-      title: "Backup And Google Drive",
+      title: "Local and Google Drive backups",
       body: [
-        "Backups are encrypted on the device before they are saved or uploaded. The backup password is used to derive the backup encryption key, and backup content is encrypted before it leaves the device.",
-        "Key Store and Secure Notes (including note images) are always included in encrypted backup files. Dayflow, Focus, Expenses, Habits, Reminders, App Lock selections, Event Light settings, app preferences, and File Vault are optional toggles—all off by default in Backup & Restore—so you control exactly what is backed up.",
-        "Restoring a backup requires both your DayKit master PIN or password and the backup decryption password, because restoring merges or updates data on the device.",
-        "DNS choices, step-counter history, weather cache, and editor files are not included. App Lock backups contain selections, not the master PIN or Android permission grants. Restoring preferences does not enable backup options or connect a Google account.",
-        "When Google Drive backup is enabled, DayKit requests access to create and manage its own backup files in the user's Google Drive. The app uploads encrypted backup files; it does not upload plaintext Key Store values, notes, Dayflow logs, expenses, or habits.",
-        "Google account authorization is used only for the backup and restore actions chosen by the user or for automatic backup when the user enables it.",
+        "DayKit encrypts backups on your phone with a separate backup password before saving or uploading them. For repeat or scheduled backups, DayKit stores an encrypted copy of the password locally. Keep your own copy safe. Changing the password does not change older files.",
+        "Backups include Key Store and Secure Notes with images. Dayflow, Focus, expenses, habits, reminders, App Lock selections, app preferences and vault files are optional and off by default. Enabling Dayflow includes your personal logs. Focus and App Lock can include app names or identifiers and your rules.",
+        "Backups exclude your master credential, Android permission grants, recently deleted records, scanner history, editor drafts, DNS settings, step history, weather cache and short-video usage counters. New backups exclude Event Light. Restoring preferences does not connect a Google account or turn on backups.",
+        "You can save an encrypted file without Google Drive. If you connect Drive, DayKit stores the selected email and backup status locally. Google handles authorization. DayKit requests access to Drive files it creates or you open or share with it, to list, upload, download and manage backups. Google can see file metadata such as names, sizes and dates.",
+        "Scheduled backups run when due after you unlock DayKit. Turn off automatic backup or remove the saved backup password to stop future scheduled uploads. After checking a new upload by downloading it, DayKit tries to keep the three newest backups. Older files may remain if cleanup fails.",
       ],
     },
     {
-      title: "Accessibility Service (DayKit Short Video Blocker)",
+      title: "Verification and restore",
       body: [
-        "DayKit includes an optional Accessibility Service named \"DayKit Short Video Blocker\" (off by default) for users who choose to block or set a daily time allowance for YouTube Shorts, Instagram Reels, or Facebook Reels while keeping the rest of those apps usable.",
-        "When enabled by the user after an explicit in-app disclosure, Android grants the service access to view IDs and on-screen structure strictly inside the selected target apps (YouTube, Instagram, and Facebook) solely to recognize when a Shorts or Reels viewer is open, measure the user's daily short-video allowance on-device, and automatically tap Home or perform Back navigation when blocked or when the daily allowance runs out.",
-        "No screen content, messages, typed text, passwords, or personal information is ever recorded, logged, stored, or transmitted off the device. DayKit does not use Accessibility to read notifications, perform actions in other apps, or bypass system security.",
+        "Verification downloads or reads the selected file, decrypts it with its backup password and tests it in temporary storage on the phone. The trial uses an in-memory database and temporary encrypted vault files. DayKit removes trial files after the check and retries cleanup at startup. The preview is encrypted in memory. Tap Done to leave your records unchanged.",
+        "Applying a restore requires a fresh identity check. DayKit adds missing records, keeps existing and recently deleted records, and replaces supported preferences only if you choose. Older backups can include Event Light settings.",
+        "During restore, DayKit keeps an encrypted recovery file with preference changes and new vault filenames. A database transaction protects record changes. After completion or an interruption, DayKit uses the recovery file to finish cleanup or roll back changes, then removes it. Keep your backup until you have checked the result.",
       ],
     },
     {
-      title: "Usage Access, Overlay, Activity Recognition, Notifications, And Alarms",
+      title: "App Lock, Focus and Accessibility",
       body: [
-        "Usage Access is optional and used only on the device, for three features: App Lock (to detect which app is currently open so a lock challenge can be shown for locked apps), Focus (to measure today's time in apps the user put under a daily limit, suggest limits from recent usage, and return non-allowed apps to the Minimal Focus screen during an active Minimal Focus session), and Device Manager (to show the user their most-used and least recently used apps, based on the usage history Android keeps, up to about 90 days).",
-        "App usage information is never uploaded, shared, or included in backups. Focus stores only the allowed-app list, limits, and schedules the user sets.",
-        "Overlay permission is optional and used to display a lock challenge over selected locked apps and, for Event Light, a colored border on screen during video calls.",
-        "Physical Activity Recognition (ACTIVITY_RECOGNITION) is optional and requested only if you enable the Steps Tracker widget or live-wallpaper step counter. Step counts are read from the device's hardware step sensor and stay strictly on your device.",
-        "Wallpaper permission (SET_WALLPAPER) is used only when you choose to apply a wallpaper or DayKit Live Canvas from Wallpaper Studio.",
-        "App Lock is a deterrent, not a guarantee. Because Android limits what one app can do to another, a determined person with physical access may bypass App Lock (for example via the recent-apps screen, safe mode, by revoking DayKit's permissions, or during the brief moment an app opens). App Lock does not encrypt the locked apps' own data. For strongest protection, also use your device's screen lock and, where available, per-app protections such as Secure Folder.",
-        "Notification permission is used for reminders, habits, Focus alerts, and optional Event Light camera prompts when the user enables those features. DayKit keeps a local 30-day log of its own alerts in the encrypted database so you can review them in the in-app Notification Center; Key Store expiry alerts never record card or document names.",
-        "Exact alarms and full-screen notifications are used only to fire reminders and Focus schedules at the time the user chose. Full-screen reminder alerts can be turned off in DayKit's notification settings.",
+        "Optional Usage Access lets DayKit identify foreground apps for App Lock, measure time and enforce limits or Minimal Focus, and show recent usage in Device Manager. Android usage history stays on your phone. App Lock adds an access check without encrypting other apps. You can turn off Usage Access and overlay access in Android settings.",
+        "The optional DayKit Short Video Blocker Accessibility service is off by default. After the in-app disclosure, you can enable it in Android Accessibility settings and select supported apps. It examines visible screen structure, view IDs, labels and descriptions in YouTube, Instagram or Facebook to detect Shorts or Reels.",
+        "The service counts viewing time locally. When a rule blocks viewing or your allowance runs out, it can select the app’s Home tab or perform Back. It does not save or send screen text, messages or passwords. Disable the service in Android Accessibility settings at any time.",
+        "Overlay access allows lock prompts and the Event Light border. Event Light uses Android front camera availability signals for optional prompts. It does not capture camera images.",
       ],
     },
     {
-      title: "Network And Third Parties",
+      title: "Weather, location and steps",
       body: [
-        "DayKit uses internet access for optional Google Drive backup and restore, and for weather forecasts and city search from Open-Meteo (api.open-meteo.com and geocoding-api.open-meteo.com). Weather Studio fetches weather when you request it. Background refreshes run while a Glass Weather widget, Solar Arc widget, or weather-enabled live wallpaper is active.",
-        "DayKit requests optional approximate location (ACCESS_COARSE_LOCATION) when you tap Use current location in Weather Studio. Rounded city-level coordinates (~1 km precision) go to Android's Geocoder service to resolve the city name and to Open-Meteo to fetch forecasts. Open-Meteo says its free API logs may contain coordinates and are deleted after 90 days. DayKit does not store coordinates on its own servers or share them for advertising. You can select a city without granting location access.",
-        "The app uses Google sign-in/authorization components and Google Drive APIs for Drive backup operations.",
-        "The Document Scanner uses Google Play services' ML Kit document scanner. Pages are captured and processed on the device, and DayKit does not upload scanned documents.",
-        "The app does not sell user data. The app does not use advertising identifiers for ad targeting. The app does not intentionally share user-created vault data with third parties except when the user stores an encrypted backup in Google Drive.",
+        "City searches send your query to Open-Meteo. Forecast requests send coordinates rounded to two decimal places. Use current location requests approximate location and can pass rounded coordinates to Android’s geocoder for a city name. You can select a city without granting location permission.",
+        "DayKit stores your selection and cached forecast locally. Weather and Solar Arc widgets and weather-enabled live wallpapers can refresh in the background. Open-Meteo says its free service logs may include coordinates and are deleted after 90 days.",
+        "Optional physical activity access reads the step sensor for widgets and live wallpapers. Step counts and sessions stay on the device. Wallpaper access lets DayKit apply a wallpaper you select.",
       ],
     },
     {
-      title: "Security Measures",
+      title: "Documents, exports and sharing",
       body: [
-        "The local database is encrypted with SQLCipher. The database passphrase is randomly generated and protected using Android Keystore.",
-        "Key Store entries, Secure Notes, and File Vault keys are additionally encrypted with a key derived from the master PIN or password, which is removed from memory shortly after DayKit is closed or the screen turns off.",
-        "Backup files are encrypted with a password chosen by the user. If the backup password is forgotten, the backup cannot be restored.",
-        "The app sets secure window flags on the main activity to reduce screenshots of sensitive screens where supported by Android.",
+        "Google Play services provides the ML Kit document scanner. Pages are processed on the device. DayKit saves scanned PDFs and their index in app storage. You can remove scans from history.",
+        "DayKit uses files and folders you select for editing, image processing, storage tools and exports. Sharing can create temporary copies. Exported or shared files, including media restored to your gallery, may be readable outside DayKit. Your chosen apps, cloud providers or sync settings determine what happens to those copies.",
       ],
     },
     {
-      title: "Retention And Deletion",
+      title: "Notifications and alarms",
       body: [
-        "Data remains on the device until the user deletes it inside the app, clears app data, or uninstalls the app.",
-        "Encrypted Google Drive backup files remain in the user's Google Drive until deleted by the user or by backup retention behavior. DayKit keeps only recent backup files when it creates new Drive backups.",
-        "Uninstalling the app or clearing app data removes local app data from the device. It does not automatically delete backup files already stored in Google Drive.",
+        "Notifications can show reminders, habits, Focus alerts, backup status, key expiry and Event Light prompts. DayKit keeps a local history of its own alerts in the encrypted database for up to 30 days before cleanup. Key expiry alerts omit card and document names.",
+        "Exact alarms support reminders, Focus schedules and Dayflow timers. You can turn off full-screen reminder alerts in DayKit. Review permissions and special access in Android settings.",
       ],
     },
     {
-      title: "User Choices",
+      title: "Retention and deletion",
       body: [
-        "Users can choose whether to enable the optional DayKit Short Video Blocker accessibility service, Usage Access, Overlay permission, Physical Activity Recognition, Approximate Location for weather, notifications, exact alarms, Google Drive backup, automatic backup, and optional backup toggles for Dayflow, Focus, Expenses, Habits, Reminders, File Vault, App Lock selections, Event Light settings, and app preferences.",
-        "Users can use local encrypted backup without Google Drive by creating a local backup file.",
-        "Users can stop future Drive backups by turning automatic backup off or removing the backup password.",
+        "Local records remain until you delete them or remove app data, subject to the cleanup periods described here. Recently Deleted keeps trashed Key Store entries, Secure Notes and vault files for 30 days. DayKit purges expired items on a later startup. You can permanently delete them sooner.",
+        "Clearing app storage or uninstalling removes local app data. This does not erase saved backups, exports, shared copies or files in Google Drive. Delete those separately from their destinations. An older backup can still contain records you later deleted.",
       ],
     },
     {
-      title: "Children",
+      title: "Children and contact",
       body: [
-        "DayKit is a general utility app and is not directed to children. The app does not knowingly collect children's personal information.",
-      ],
-    },
-    {
-      title: "Changes And Contact",
-      body: [
-        "This privacy policy may be updated as the app changes. The current policy should be available inside the app and through the Google Play listing.",
-        "For privacy questions, use the developer contact information provided on the Google Play Store listing for DayKit.",
+        "DayKit is a general utility for Android and is not directed to children. DayKit does not knowingly collect children’s personal information.",
+        "This policy may change as DayKit evolves. For privacy questions or deletion help, use the developer contact under App support on DayKit’s Google Play listing. Never send a PIN, password, backup or private document with your request.",
       ],
     },
   ],
