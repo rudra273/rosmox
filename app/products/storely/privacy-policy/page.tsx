@@ -9,7 +9,7 @@ import { STORELY_PRIVACY } from "@/lib/storely-privacy";
 export const metadata: Metadata = {
   title: "Storely Privacy Policy",
   description:
-    "Privacy policy for the Storely Android app and Storely web app: local and cloud inventory and billing data, permissions, service providers, and data deletion.",
+    "Privacy policy for the Storely Android app and Storely web app: local and cloud inventory and billing data, Storely AI, permissions, service providers, and data deletion.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/products/storely/privacy-policy" },
 };
