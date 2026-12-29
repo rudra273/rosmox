@@ -67,6 +67,14 @@ const ORGANIZATION_JSON_LD = {
   email: SITE.email,
   logo: `${SITE.url}/icon.svg`,
   description: SITE.description,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.city,
+    addressRegion: SITE.address.region,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.country,
+  },
 };
 
 export default function RootLayout({

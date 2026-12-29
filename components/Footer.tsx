@@ -112,6 +112,9 @@ export default function Footer() {
               {PRIMARY_CTA.label}
               <IconArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
+            <address className="mt-6 max-w-xs not-italic text-xs leading-relaxed text-ink/50 dark:text-white/50">
+              {SITE.address.full}
+            </address>
           </m.div>
 
           {/* Link columns */}

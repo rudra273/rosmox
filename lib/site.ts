@@ -12,6 +12,20 @@ export const SITE = {
   email: "business@rosmox.com",
   successEmail: "success@rosmox.com",
   adminEmail: "admin@rosmox.com",
+  address: {
+    street:
+      "K N A Complex, First Floor, Near Varadarajaswamy Temple, Ammavarpet",
+    city: "Kolar",
+    region: "Karnataka",
+    postalCode: "563101",
+    country: "IN",
+    lines: [
+      "K N A Complex, First Floor",
+      "Near Varadarajaswamy Temple",
+      "Ammavarpet, Kolar – 563101",
+    ],
+    full: "K N A Complex, First Floor, Near Varadarajaswamy Temple, Ammavarpet, Kolar – 563101",
+  },
   title: "ROSMOX — AI products, web and mobile engineering",
   description:
     "ROSMOX partners with teams to turn ambitious ideas into AI products running in production — plus the web, mobile and UX work around them.",

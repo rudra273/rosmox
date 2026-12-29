@@ -79,6 +79,15 @@ export default function Contact() {
               </div>
 
               <div>
+                <p className="text-xs text-ink/50 dark:text-white/50">
+                  Office
+                </p>
+                <address className="mt-1 max-w-xs not-italic text-sm leading-relaxed text-ink/75 dark:text-white/75">
+                  {SITE.address.full}
+                </address>
+              </div>
+
+              <div>
                 <Link
                   href={PRIMARY_CTA.href}
                   className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink/70 transition-colors duration-200 hover:text-primary-ink dark:text-white/70 dark:hover:text-primary"

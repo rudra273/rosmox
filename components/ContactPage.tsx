@@ -85,6 +85,16 @@ export default function ContactPage() {
                   <IconArrowUpRight className="h-4 w-4 text-primary-ink transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px" />
                 </a>
               </div>
+              <div>
+                <p className="text-sm text-ink/60">Office</p>
+                <address className="mt-1 max-w-xs not-italic text-base leading-relaxed text-ink/80">
+                  {SITE.address.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+              </div>
             </Reveal>
           </div>
 
